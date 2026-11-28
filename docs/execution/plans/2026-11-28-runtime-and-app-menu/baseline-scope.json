@@ -1,0 +1,87 @@
+{
+  "packages/api/src/avkit_api/wiring.py": "7beb214ce6ea36cfb8f2a4fda8ade11ec2389236a3493d3b030e46361c630dc3",
+  "README.md": "5d403484fe4218633a1d40c45ba8fc62ee3611536bf7fbff31ccd82058fdf693",
+  "ui/src/renderer/src/features/settings/SettingsPage.tsx": "1e3e510db617bcc133d008db4d60dff5686bb9b259244f869b0272b5cda5474d",
+  "ui/src/main/index.ts": "4cadb4c28852beca618cfd5b2732f6df24cbd3ae5d88fc836c7bbe1da0a4c0b7",
+  "ui/src/main/ipc.ts": "f77137d6ec1324f29e876cb5300ce58ffe17113f9e704989491fbed46b5995c6",
+  "ui/src/main/preload.ts": "d4a7df5f97dc1eaf2d71651cdb269a4a64582660429cb489712cea3ea1ba9b60",
+  "ui/src/renderer/src/env.d.ts": "63d9f0927c9eab869455a4c8ce89366e6285a88014726612449fb1b590ad0243",
+  "ui/src/renderer/src/components/layout/AppShell.tsx": "47858102bb53101753befa06926a67916493a95dab9c94a16d0146bf9544d27e",
+  "tests/unit/test_fetch_deno.py": "4c21f19756312883c62d2787ce31472c5f5a483afe585ca78fa8ee9701df9fbb",
+  "ui/tests/e2e/settings.test.ts": "794a15a5fc57c77b65e19b6b0fabe7ac21a8de3e99ae89dd6050ba433df3c7fd",
+  "ui/tests/e2e/copy-system-clipboard.test.ts": "0b75576ecc0a79be0b6d37b8b26706110d944f3f975f5c33b3c5a52cb785e7f9",
+  "ui/tests/e2e/test-ids.ts": "4550b265e647bcdcf6f3cbca146f8029d08307ddc6784da921fbaa81e0e423fc",
+  "docs/build-plan/02-infrastructure.md": "0bed5889ee0fa737618e1084d8c7d7fd196ae0fd9489ebadeb550d6a3fc8a17f",
+  "docs/build-plan/06-gui.md": "843622a7357ee5b40f610720452ff70aedb4c7273bfadb7a17520813bb9f882d",
+  "docs/build-plan/07-distribution.md": "8a1d3bd6f9100d278de34b9c80da63b01bb0b24d4d3fa6040db77a20e3b6eb5b",
+  "packages/infrastructure/src/avkit_infra/youtube/js_runtime.py": "8cc2f8a3e4a38bad6ee50c5cfe1457c52f8e8b1a96cffbb3475146e654e23c89",
+  "packages/core/src/avkit_core/services/health.py": "2d874da2e1aa69ea06f937bf33d3e82c4b807012f76bc3e30f8f9169176aed69",
+  "packages/api/src/avkit_api/schemas/health.py": "1e0d65d1845a7cbfc754c3027575e8b57d4b099236c78194130a602739b68a05",
+  "openapi.committed.json": "5d90cda007e05bce56dfb3b27eb1bf77c685adb66abab9eb77f66ca403fa1336",
+  "ui/src/renderer/src/features/settings/UpdatesCard.tsx": "14cac160ef4b84f3c55f20f341b33532767422212b495cfb5496e5e8acf8560f",
+  "ui/src/renderer/src/lib/shell-nav.ts": "762049cfb8e26de41035673e620b6aa3359c4a95433ef95f8375ca03ebb1eea7",
+  "ui/src/main/capture-tray.ts": "2e22510c3233912e350a1780e4319904e8d4471e7fedc940d53e0265e4fcc65d",
+  "ui/tests/unit/settings-runtime.test.ts": "b4f03744614f04f4bfc66e36b5ef39438ede65642edad6be1b66120c2f507183",
+  "ui/tests/unit/settings-tts-runtime.test.ts": "30a497de912cb7586a78fec70f712779b813df27560001419776e8479ad27ce8",
+  "ui/tests/unit/gui-actions-audit.test.ts": "73f13bbd6df61d98b5126570c24c16b6098e18a8583b51909962b318b671856c",
+  "ui/tests/unit/ipc-strict-census.test.ts": "e3f87b1ab954578d78f15951e35bc881d4ec5253ca0982fadde5e6f5cae859ba",
+  "ui/tests/unit/clipboard-image-main.test.ts": "b2e88bf6cc33846cee68d27b3c6bfb01009429f0886ed31d6993d6fad15b47bb",
+  "ui/tests/unit/login-item-ipc.test.ts": "a330a048e4eb2c4a8e8e88cf69bda695a54b4599997794476079e1590404fc0d",
+  "ui/tests/unit/mcp-prompt-ipc.test.ts": "fb2ca69b7963af337c8f2d305d971ac540f0d9ff6ef4089f7849445571aa4a96",
+  "ui/tests/unit/capture-paste-main.test.ts": "b63f10f1751a3be22468b6ced2c7644e4b3d89efedce7ac9ca849566466987f7",
+  "ui/tests/unit/update-ipc.test.ts": "d3f0cebc782d2244d84b293dc610cc8bd4a5d80b514079a96c42aa1849ee3d1f",
+  "ui/tests/unit/app-shell-wiring.test.ts": "9597fb86e11957887f5869cc789f47019dd423490040e30be480c6d0d53ca1d8",
+  "ui/tests/unit/capture-tray.test.ts": "f600468d69585287283aa4bab15cae166261dac1bfc811fa2a260425329d75b0",
+  "docs/execution/plans/2026-11-28-runtime-and-app-menu/implementation-plan.md": "7577cef8ec205714a3007742417cb48cb03352c025644c48ecd998e0211a39ab",
+  "docs/execution/plans/2026-11-28-runtime-and-app-menu/task.md": "9485b5d2bd3b0cfe5e1aae70b09d4f8e6f2069fdc8f67462e2fd74868f4f78d1",
+  ".agent/context/handoffs/2026-11-28-runtime-and-app-menu-plan-critical-review.md": "fae831ca44c2eea72daa9f31b2dc31b9851bfeed923a232f8cbaa43f2ecad967",
+  "ui/src/renderer/src/features/settings/CopyLinkGuidance.tsx": "absent",
+  "ui/src/renderer/src/features/settings/updates-open.ts": "absent",
+  "ui/src/main/app-menu.ts": "absent",
+  "tests/unit/test_dev_deno_fallback.py": "absent",
+  "ui/tests/unit/settings-runtime-link.test.ts": "absent",
+  "ui/tests/unit/app-menu.test.ts": "absent",
+  "ui/tests/unit/menu-open-updates.test.ts": "absent",
+  "ui/tests/e2e/app-menu.test.ts": "absent",
+  ".agent/context/handoffs/2026-11-28-runtime-and-app-menu-implementation-critical-review.md": "absent",
+  ".agent/context/handoffs/2026-11-28-runtime-and-app-menu-MEU-175-handoff.md": "absent",
+  ".agent/context/handoffs/2026-11-28-runtime-and-app-menu-MEU-176-handoff.md": "absent",
+  ".agent/context/handoffs/2026-11-28-runtime-and-app-menu-MEU-179-handoff.md": "absent",
+  "docs/execution/reflections/2026-11-28-runtime-and-app-menu-reflection.md": "absent",
+  "docs/BUILD_PLAN.md": {
+    "kind": "shared",
+    "sha256": "bad9859cf38b9cf26bd49f7e3f18b8d8ca5a647bffa42b298745f844e03f512a"
+  },
+  "docs/build-plan/build-priority-matrix.md": {
+    "kind": "shared",
+    "sha256": "1f353b028354a1993765b21378cc946849f68005ec8e0ba46d65afe5f5eba24f"
+  },
+  ".agent/context/meu-registry.md": {
+    "kind": "shared",
+    "sha256": "d4f81e001382277f9421de3c9c3b0d3e23da53f8d8af7b0fda0ee1e175c4d8da"
+  },
+  ".agent/context/meu-status.yaml": {
+    "kind": "shared",
+    "sha256": "e7977431fbdfa65eb33ef9f3d408c519261f0b6c8400aa0f251a4874781109fd"
+  },
+  ".agent/context/known-issues.yaml": {
+    "kind": "shared",
+    "sha256": "30ec93e4372f8e054bedc911c83bbf30d10b85d0043727386387a9d4f0b8b62e"
+  },
+  ".agent/context/known-issues.md": {
+    "kind": "shared",
+    "sha256": "d49fd1ce93693ae55b3555ac6cdd661abdc817d32ca48f6323b6e68ce2349308"
+  },
+  ".agent/context/current-focus.md": {
+    "kind": "shared",
+    "sha256": "4194d61cf64259fbd46a3212f713781dc8d4f468569266e0766853fa8f398c49"
+  },
+  "docs/execution/metrics.md": {
+    "kind": "shared",
+    "sha256": "094db766b887ac3cf387c7dd4b56e228744d2c89147dd4e2cf6453765e42d15e"
+  },
+  ".agent/context/grouping/2026-11-28-dev-runtime-and-ui-polish-session-grouping.md": {
+    "kind": "shared",
+    "sha256": "ae96d0084d48541e81ab96fe26b1320692c1f96f9712967e5a86feab78500ef3"
+  }
+}

@@ -206,6 +206,7 @@ You need Windows 10 or 11 (64-bit), [Node.js](https://nodejs.org),
 git clone https://github.com/matbanik/av-kit.git
 cd av-kit
 uv sync --all-packages
+pwsh tools/fetch_deno_windows.ps1
 cd ui
 npm install
 npm run build:picker

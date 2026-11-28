@@ -1168,7 +1168,7 @@ Adapt Zorivest `SettingsLayout`, `SetupReadinessPanel`, `McpServerStatusPanel` �
 
 | Card | Shows | Actions |
 |------|-------|---------|
-| Dependencies | yt-dlp + FFmpeg version/path, TTS assets (vocab, spaCy model, voice packs; ready/missing/downloading), eSpeak NG (Detected + version, or Not installed + guidance), the JavaScript runtime (name, version, source and path, or none found + what that costs; MEU-141) from `GET /health/dependencies` | Check Dependencies; Get per missing TTS asset; Copy link (eSpeak NG releases URL) |
+| Dependencies | yt-dlp + FFmpeg version/path, TTS assets (vocab, spaCy model, voice packs; ready/missing/downloading), eSpeak NG (Detected + version, or Not installed + guidance), the JavaScript runtime (name, version, source and path, or none found + what that costs; MEU-141) from `GET /health/dependencies` | Check Dependencies; Get per missing TTS asset; Copy link (eSpeak NG releases URL) and, when no JavaScript runtime is found, Copy link (Deno releases URL) |
 | Setup readiness | Backend descriptor present, port > 0, models dir writable, FFmpeg probe result | Deep-link to the failing card |
 | MCP / API access | Descriptor present (port shown, not copied), token **masked** (`mcp-token.txt` exists: yes/no). Never display the token. Client and scope selectors and a read-only setup prompt ([07 §MCP setup prompt (residual)](07-distribution.md#mcp-setup-prompt-residual)) | **Copy prompt** → `window.api.getMcpSetupPrompt({ client, scope })`, then `writeClipboardText`. **Advanced** (closed by default) holds **Copy MCP config** → `window.api.copyMcpConfig()` (default omits `AVKIT_API_BASE`) and optional **Pin current endpoint** via `copyMcpConfig({ pinEndpoint: true })` |
 
@@ -1751,6 +1751,21 @@ The following features are explicitly **deferred** to a future phase:
 | Drift | A unit test fails when a page's steps change and its images were not taken again; an Electron test proves every step target and image on the real app | Mat 2026-11-16 |
 
 > **Delivered (Session 99).** Each page's help card now holds a quick start: one intro sentence, 4 or 5 numbered steps and a marked light and dark screenshot (two on Settings), then the topics as titles you open. `npm --prefix ui run help:shots` takes the 14 WebP images again from demo data on a scratch profile (build first); a privacy guard blocks any image that shows a home or temp path, and a unit test fails when the steps change and the images were not taken again. The unpinned topics are in plain words, and `tools/help_guide_ste.py` gates the steps (Strict), intros, alt texts and topics with the vendored ASD-STE100 linter (`.agent/skills/asd-ste100/`). Mat's rulings (2026-11-20, "1289 A, 1290 A, execute"): D-1289 A keeps the card closed on a first visit with "Quick start · N steps" in its header; D-1290 A rewrote the topics, unpinned the Console topic and replaced one Save sentence in `capture:four-tools`. The four pinned topics (`downloader:pause`, `transcript:blocked`, `capture:four-tools` apart from that sentence, `capture:original-annotated`) keep their text.
+
+<a id="theme-text-and-boot-residual"></a>
+
+### Theme text and boot (residual)
+
+> **MEU-180.** Registered 2026-11-28 from `HELPCARD-TEXT-MUTED-NO-TOKEN` (triage D-1606), `LIGHT-ERROR-TEXT-BELOW-AA` (triage D-1607) and `BOOT-THEME-LATE-ANSWER-OVERRIDES` (triage D-1608), found by Session 105's plan read and its E2E run (grouping `.agent/context/grouping/2026-11-28-dev-runtime-and-ui-polish-session-grouping.md`, Session 108 `queue-toolbar-and-theme-fixes`). `HelpCard.tsx:192`, `:222` and `:226` use `text-muted`, which no token generates; the light `--color-error` `#dc2626` measures 4.47:1 on `--color-bg` `#f5f6fa`; and `useSyncDocumentTheme` (`lib/theme.ts:147-153`) settles on a retryable 503 and keeps retrying, so a later success applies the stored theme over one the user changed.
+
+| Rule | Contract | Source |
+|------|----------|--------|
+| Muted text | The How it works card's quick-start hint, topic bodies and no-match line use `text-fg-muted`. A check fails on a colour class in the renderer whose token `styles.css` does not define. | Local Canon: triage D-1606; D-1508 |
+| Light error | The light `--color-error` moves to a red that keeps 4.5:1 on `--color-bg`, `--color-surface-0` and the emphasis surface. The dark value is unchanged. | Local Canon: triage D-1607; [§Light accent contrast (residual)](#light-accent-contrast-residual) floor |
+| Boot answer | A boot theme answer that arrives late applies the stored theme only if the user has not changed the theme since the boot began. The stored setting and the cold-boot theme are unchanged. | Local Canon: triage D-1608; D-1515, D-1516 |
+| Waits | Session 105's E2E waits for the theme (D-1516) stay. | Local Canon: D-1608 |
+| Help images | The help images are taken again by script if the muted text changes them. | Human-approved: [§Help quick start (residual)](#help-quick-start-residual) Images and Drift rows |
+| Tests | Unit: the contrast test reads the light error token against the three surfaces; the class check; the theme hook with a 503 and then a success after a user change keeps the user's theme. Electron E2E on the real app: with the first settings answer delayed, a theme toggle holds after the answer arrives. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
 
 ## Validation Commands
 

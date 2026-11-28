@@ -11,6 +11,7 @@ import { join } from 'node:path'
 
 import { launchElectron } from './electron-app'
 import {
+  DEPS_JS_RUNTIME_COPY_LINK_BTN,
   MCP_ADVANCED_SUMMARY,
   MCP_CLIENT_SELECT,
   MCP_COPY_PROMPT_BTN,
@@ -154,6 +155,51 @@ test('AC-71.15 (d) Copy MCP config puts a non-empty app token on the clipboard',
     const copied = JSON.parse(copiedText) as { AVKIT_API_TOKEN?: string }
     const token = copied.AVKIT_API_TOKEN ?? ''
     expect(token.length).toBeGreaterThan(0)
+  } finally {
+    await app.close()
+  }
+})
+
+// AC-176.5 (MEU-176): the runtime row's Copy link puts the Deno releases URL on the system clipboard.
+const DENO_RELEASES_URL = 'https://github.com/denoland/deno/releases'
+
+/** AC-176.5: the file's Settings seam, with `GET /health/dependencies` giving a missing `js_runtime`. */
+async function installMissingRuntimeSeam(page: Page): Promise<void> {
+  await installSettingsSeam(page)
+  // Registered after the file's seam, so it wraps that seam's fetch.
+  await page.addInitScript(() => {
+    const seam = window.fetch
+    window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if ((init?.method ?? 'GET').toUpperCase() === 'GET' && url.includes('/health/dependencies')) {
+        const deps = {
+          yt_dlp: { available: true, version: '2026.05.15', path: 'C:/bin/yt-dlp.exe' },
+          ffmpeg: { available: true, version: '7.1.2', path: 'C:/bin/ffmpeg.exe', ffprobe_available: true },
+          js_runtime: { available: false, name: null, path: null, version: null, source: null, solver: true },
+        }
+        return new Response(JSON.stringify(deps), { status: 200, headers: { 'Content-Type': 'application/json' } })
+      }
+      return seam(input, init)
+    }
+  })
+  await page.reload()
+  await page.getByTestId('app-shell').waitFor()
+}
+
+test('AC-176.5 Copy link puts the Deno URL on the system clipboard', async () => {
+  const { app } = await launchApp()
+  try {
+    const page = await app.firstWindow()
+    await installMissingRuntimeSeam(page)
+    await openSettings(page)
+    const copy = page.getByTestId(DEPS_JS_RUNTIME_COPY_LINK_BTN)
+    await expect(copy).toBeVisible()
+    // Same clipboard-lock race as AC-71.15 (b): prime a sentinel, then click until the copy lands (D-94).
+    await app.evaluate(({ clipboard }) => clipboard.writeText('s31b-clipboard-sentinel'))
+    await expect(async () => {
+      await copy.click()
+      expect(await app.evaluate(({ clipboard }) => clipboard.readText())).toBe(DENO_RELEASES_URL)
+    }).toPass({ timeout: 10_000 })
   } finally {
     await app.close()
   }

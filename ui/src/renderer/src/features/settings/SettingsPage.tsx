@@ -14,6 +14,7 @@ import { ariaKeyshortcuts } from '../../registry/shortcuts'
 import { useConverterSettings } from '../converter/useConverterSettings'
 import { useCaptureSettings } from '../capture/useCaptureSettings'
 import { BACKUP_DIR_DEFAULT_NAME } from '../capture/capture-flatten'
+import { CopyLinkGuidance } from './CopyLinkGuidance'
 import { ANNOTATED_FORMATS, type AnnotatedFormat } from './settings-schemas'
 import {
   assetChip,
@@ -91,6 +92,7 @@ type JsRuntimeDependency = {
 type EspeakDependency = { available: boolean; version: string | null; path: string | null }
 
 const ESPEAK_RELEASES_URL = 'https://github.com/espeak-ng/espeak-ng/releases'
+const DENO_RELEASES_URL = 'https://github.com/denoland/deno/releases'
 
 // CLIENT_SET (MEU-71): mirrors MCP_CLIENTS in src/main/mcp-setup-prompt.ts, which builds the prompt text.
 const MCP_CLIENT_OPTIONS = [
@@ -135,11 +137,10 @@ function espeakVersionLabel(version: string | null): string | null {
 }
 
 /**
- * MEU-74: the user-installed eSpeak NG. av-kit never downloads or ships it, so the row has no
- * Get button. When it is absent, the guidance gives the releases URL as text with a Copy link
- * button, because the app has no external-link path (D-96).
+ * MEU-141 `RUNTIME_ROW` (D-648): the runtime yt-dlp is given, or what its absence costs.
+ * When none is found it also names the dev fetch script (MEU-175) and Deno's releases URL with
+ * Copy link (MEU-176 `DENO_LINK_WHEN_MISSING`).
  */
-/** MEU-141 `RUNTIME_ROW` (D-648): the runtime yt-dlp is given, or what its absence costs. */
 function JsRuntimeRow({ runtime }: { runtime: JsRuntimeDependency }): React.JSX.Element {
   const chip = checkChip(runtime.available, 'available', 'missing')
   const detail = [runtime.name, runtime.version, runtime.source, runtime.path].filter(
@@ -155,15 +156,28 @@ function JsRuntimeRow({ runtime }: { runtime: JsRuntimeDependency }): React.JSX.
         ) : null}
       </div>
       {runtime.available ? null : (
-        <span className="text-xs text-fg-muted">
-          No JavaScript runtime found: yt-dlp runs without one, and some YouTube formats may be missing.
-          Set a Deno path, or install Deno 2.3 or later.
-        </span>
+        <>
+          <span className="text-xs text-fg-muted">
+            No JavaScript runtime found: yt-dlp runs without one, and some YouTube formats may be missing.
+            Set a Deno path, or install Deno 2.3 or later. In a source checkout, run tools/fetch_deno_windows.ps1.
+          </span>
+          <CopyLinkGuidance
+            text="Install Deno from:"
+            url={DENO_RELEASES_URL}
+            guidanceTestId="deps-js-runtime-guidance"
+            copyTestId="deps-js-runtime-copy-link-btn"
+          />
+        </>
       )}
     </li>
   )
 }
 
+/**
+ * MEU-74: the user-installed eSpeak NG. av-kit never downloads or ships it, so the row has no
+ * Get button. When it is absent, the guidance gives the releases URL as text with a Copy link
+ * button, because the app has no external-link path (D-96).
+ */
 function EspeakRow({ espeak }: { espeak: EspeakDependency }): React.JSX.Element {
   const chip = checkChip(espeak.available, 'Detected', 'Not installed')
   const version = espeak.available ? espeakVersionLabel(espeak.version) : null
@@ -179,23 +193,12 @@ function EspeakRow({ espeak }: { espeak: EspeakDependency }): React.JSX.Element 
         ) : null}
       </div>
       {espeak.available ? null : (
-        <div data-testid="tts-espeak-guidance" className="flex min-w-0 flex-col gap-1 text-xs text-fg-muted">
-          <span>Spanish, French, Hindi, Italian and Portuguese voices need eSpeak NG. Install it from:</span>
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="min-w-0 truncate font-mono select-all">{ESPEAK_RELEASES_URL}</span>
-            <Button
-              data-testid="tts-espeak-copy-link-btn"
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                void window.api.writeClipboardText(ESPEAK_RELEASES_URL)
-              }}
-            >
-              Copy link
-            </Button>
-          </div>
-        </div>
+        <CopyLinkGuidance
+          text="Spanish, French, Hindi, Italian and Portuguese voices need eSpeak NG. Install it from:"
+          url={ESPEAK_RELEASES_URL}
+          guidanceTestId="tts-espeak-guidance"
+          copyTestId="tts-espeak-copy-link-btn"
+        />
       )}
     </li>
   )

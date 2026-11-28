@@ -3,7 +3,7 @@
 > Auto-generated from `known-issues.yaml` by `tools/issue_triage.py render`.
 > Do not edit manually. Run `uv run python tools/issue_triage.py render` to regenerate.
 
-**Total: 170** — Active: 12 | Mitigated: 2 | Resolved: 153
+**Total: 175** — Active: 17 | Mitigated: 2 | Resolved: 154
 
 ## Active Issues
 
@@ -21,6 +21,11 @@
 | 🟢 | `TOOLING-RUFF-TOOLS-UNCLEAN` | ruff check and ruff format --check fail over tools/ outside CI's lint s… | agent | ⬜ open | 2026-11-20 |
 | 🟢 | `HELPCARD-TEXT-MUTED-NO-TOKEN` | The How it works card uses a text-muted class that no theme token gener… | ui | ⬜ open | 2026-11-28 |
 | 🟢 | `LIGHT-ERROR-TEXT-BELOW-AA` | Light theme error text on the page colour measures 4.47:1, below 4.5:1 | ui | ⬜ open | 2026-11-28 |
+| 🟢 | `BOOT-THEME-LATE-ANSWER-OVERRIDES` | A late boot theme answer can override a theme already on screen | ui | ⬜ open | 2026-11-28 |
+| 🟢 | `DOWNLOADER-ADD-STATUS-BELOW-ADVANCED` | The Downloader's add status and error lines sit below the Advanced sect… | ui | ⬜ open | 2026-11-28 |
+| 🟢 | `QUEUE-TOOLBAR-RIGHT-ALIGNED` | The Convert and Downloader queue toolbars sit at the right end of the r… | ui | ⬜ open | 2026-11-28 |
+| 🟢 | `APP-MENU-NO-UPDATE-ENTRY` | The app menu has no Help or About entry to check for updates | ui | ⬜ open | 2026-11-28 |
+| 🟢 | `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK` | The missing JavaScript runtime row in Settings gives no download link,… | ui | ⬜ open | 2026-11-28 |
 
 ## Mitigated / Workaround
 
@@ -29,9 +34,9 @@
 | 🟠 | `MCP-ELICITATION-VSCODE-AUTO-DECLINE` | Claude Code VS Code auto-declines MCP elicitation, so USER_CONFIRM neve… | mcp-server | 🟢 mitigated |
 | 🟡 | `TOOLING-SHARED-REGISTRY-COUPLING` | Framework-adoption tests depend on the shared P:/.agent registry and re… | infrastructure | 🟢 mitigated |
 
-## Resolved (153)
+## Resolved (154)
 
-153 issues resolved. Query with `uv run python tools/issue_triage.py list --status resolved`.
+154 issues resolved. Query with `uv run python tools/issue_triage.py list --status resolved`.
 
 ---
 *Managed by `tools/issue_triage.py`. See `known-issues.yaml` for full details including root cause, blast radius, and verification metadata.*

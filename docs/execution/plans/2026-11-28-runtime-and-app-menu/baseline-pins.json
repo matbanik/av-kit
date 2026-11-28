@@ -1,0 +1,64 @@
+{
+  "files": {
+    "tests/unit/test_fetch_deno.py": {
+      "mode": "grows",
+      "sha256": "4c21f19756312883c62d2787ce31472c5f5a483afe585ca78fa8ee9701df9fbb"
+    },
+    "ui/tests/e2e/copy-system-clipboard.test.ts": {
+      "mode": "grows",
+      "sha256": "0b75576ecc0a79be0b6d37b8b26706110d944f3f975f5c33b3c5a52cb785e7f9"
+    },
+    "ui/tests/e2e/settings.test.ts": {
+      "mode": "grows",
+      "sha256": "794a15a5fc57c77b65e19b6b0fabe7ac21a8de3e99ae89dd6050ba433df3c7fd"
+    },
+    "ui/tests/e2e/test-ids.ts": {
+      "mode": "grows",
+      "sha256": "4550b265e647bcdcf6f3cbca146f8029d08307ddc6784da921fbaa81e0e423fc"
+    },
+    "ui/tests/unit/app-shell-wiring.test.ts": {
+      "mode": "unchanged",
+      "sha256": "9597fb86e11957887f5869cc789f47019dd423490040e30be480c6d0d53ca1d8"
+    },
+    "ui/tests/unit/capture-paste-main.test.ts": {
+      "mode": "unchanged",
+      "sha256": "b63f10f1751a3be22468b6ced2c7644e4b3d89efedce7ac9ca849566466987f7"
+    },
+    "ui/tests/unit/capture-tray.test.ts": {
+      "mode": "unchanged",
+      "sha256": "f600468d69585287283aa4bab15cae166261dac1bfc811fa2a260425329d75b0"
+    },
+    "ui/tests/unit/clipboard-image-main.test.ts": {
+      "mode": "unchanged",
+      "sha256": "b2e88bf6cc33846cee68d27b3c6bfb01009429f0886ed31d6993d6fad15b47bb"
+    },
+    "ui/tests/unit/gui-actions-audit.test.ts": {
+      "mode": "unchanged",
+      "sha256": "73f13bbd6df61d98b5126570c24c16b6098e18a8583b51909962b318b671856c"
+    },
+    "ui/tests/unit/ipc-strict-census.test.ts": {
+      "mode": "unchanged",
+      "sha256": "e3f87b1ab954578d78f15951e35bc881d4ec5253ca0982fadde5e6f5cae859ba"
+    },
+    "ui/tests/unit/login-item-ipc.test.ts": {
+      "mode": "unchanged",
+      "sha256": "a330a048e4eb2c4a8e8e88cf69bda695a54b4599997794476079e1590404fc0d"
+    },
+    "ui/tests/unit/mcp-prompt-ipc.test.ts": {
+      "mode": "unchanged",
+      "sha256": "fb2ca69b7963af337c8f2d305d971ac540f0d9ff6ef4089f7849445571aa4a96"
+    },
+    "ui/tests/unit/settings-runtime.test.ts": {
+      "mode": "unchanged",
+      "sha256": "b4f03744614f04f4bfc66e36b5ef39438ede65642edad6be1b66120c2f507183"
+    },
+    "ui/tests/unit/settings-tts-runtime.test.ts": {
+      "mode": "unchanged",
+      "sha256": "30a497de912cb7586a78fec70f712779b813df27560001419776e8479ad27ce8"
+    },
+    "ui/tests/unit/update-ipc.test.ts": {
+      "mode": "unchanged",
+      "sha256": "d3f0cebc782d2244d84b293dc610cc8bd4a5d80b514079a96c42aa1849ee3d1f"
+    }
+  }
+}

@@ -674,6 +674,55 @@ Do not hit live YouTube or Hugging Face in the default suite.
 > - Option B (D-1465): Check SABR still probes without cookies, and a detected status ends ` · Check SABR does not use cookies` (D-1466; `SABR_CHECK_SCOPE`). A forced status has no clause.
 > - The phrase set, Force SABR, Clear SABR, their log lines and `SABRStatusOut` are unchanged.
 
+## Residuals registered 2026-11-28
+
+> Registered 2026-11-28 from Mat's report of the dev app's cookie mode and his Settings screenshot of that day (triage D-1601 and D-1602). Grouping: [`2026-11-28-dev-runtime-and-ui-polish-session-grouping.md`](../../.agent/context/grouping/2026-11-28-dev-runtime-and-ui-polish-session-grouping.md), Session 107 `runtime-and-app-menu`.
+
+<a id="dev-js-runtime-residual"></a>
+
+### Dev JS runtime (residual)
+
+> **MEU-175.** From `DEV-APP-NO-JS-RUNTIME` (triage D-1601, Mat's report). `bundled_deno()` (`packages/api/src/avkit_api/wiring.py:120`) returns None unless the backend is frozen, so the dev backend never sees the repo's `packaging/deno-win64/deno.exe`. With no runtime, the cookie clients `tv`, `web_safari` and `web` cannot solve the n challenge, and an add in browser cookie mode ends "Requested format is not available", then "The page needs to be reloaded". Settings > Dependencies reads "missing JavaScript runtime".
+
+| Rule | Contract | Source |
+|------|----------|--------|
+| Fallback | When the backend is not frozen, the bundled step of the lookup returns `<repo>/packaging/deno-win64/deno.exe` if that file exists, and nothing if it does not. The repo is found from the package's own file location, not from the working directory. | Local Canon: triage D-1601 (Mat's report, 2026-11-28); [§yt-dlp JS runtime (residual)](#ytdlp-js-runtime-residual) `JS_RUNTIME_LOOKUP` |
+| Order | The lookup order is unchanged: the `downloader.deno_path` setting, then the bundled file (the frozen sibling, or the repo copy when not frozen), then `deno` on PATH. The frozen path and the installed app are unchanged. | Human-approved: grouping D-540 (Mat, 2026-11-10); Local Canon: D-1601 |
+| Pinned | The repo copy is the one `tools/fetch_deno_windows.ps1` fetches: Deno 2.9.8, checked by SHA-256. The folder stays git-ignored, and no other Deno is fetched or committed. | Local Canon: `tools/fetch_deno_windows.ps1:8`, `.gitignore:36`, `DENO_BUNDLE` (D-649) |
+| Source | The Health and Settings rows name where the runtime came from. Whether the repo copy reports as `bundled` or as a source of its own is chosen at plan time; a new value goes through the API model, the OpenAPI document and the UI schema. | Local Canon: `RUNTIME_HEALTH`, `RUNTIME_WIRE`; plan-time |
+| Dev guidance | In a dev run with no runtime found, the missing row names `tools/fetch_deno_windows.ps1`, and the developer setup text lists it as a step for a fresh clone. | Local Canon: D-1601 |
+| Error text | Whether a failed extraction with no runtime names the missing runtime, in place of YouTube's "The page needs to be reloaded", is a Decision Brief of the plan; doing nothing is one of its options. | Local Canon: `DEV-APP-NO-JS-RUNTIME` notes; plan-time |
+| Tests | Unit: not frozen with the repo file present returns it, with it absent returns nothing, and frozen is unchanged; the lookup order tests pass. A script starts the dev backend and records `GET /health/dependencies` naming the runtime, and one real extraction with no cookies; a run that the network or YouTube blocks ends `INCOMPLETE VERIFICATION`. Browser cookie mode with a real profile is Mat's to try; no agent reads a cookie or a profile. | Local Canon; D-464 A; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
+
+> **Delivered (Session 107).**
+> - `DEV_DENO_FALLBACK` and `RUNTIME_ORDER_UNCHANGED`: when the backend is not frozen, `bundled_deno()` returns `<repo>/packaging/deno-win64/deno.exe` if that file exists, with the repo found from the package file (`_REPO_ROOT`), never from the working directory. The repo copy reports `source: "bundled"` (D-1620), so the API model, the OpenAPI document and the UI schema are unchanged.
+> - `DEV_RUNTIME_GUIDANCE`: the missing runtime row adds "In a source checkout, run tools/fetch_deno_windows.ps1.", and README §Build from source lists `pwsh tools/fetch_deno_windows.ps1` after `uv sync --all-packages` (D-1621).
+> - `NO_NEW_FAILURE_TEXT`: a failed extraction keeps today's error text (D-1622).
+> - A dev backend started from the clone reported `source=bundled` with `packaging\deno-win64\deno.exe`, and one extraction with no cookies completed. Browser cookie mode with a real profile is Mat's check.
+> - AC-175.1 to AC-175.7; plan decisions D-1620 to D-1622, and the execution decisions in the MEU-175 handoff.
+> - Plan `docs/execution/plans/2026-11-28-runtime-and-app-menu/`.
+
+<a id="js-runtime-download-link-residual"></a>
+
+### JS runtime download link (residual)
+
+> **MEU-176.** From `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK` (triage D-1602, Mat's request: "there should be link to download like for eSpeak NG"). When the runtime is missing, `JsRuntimeRow` (`features/settings/SettingsPage.tsx:157-162`) shows only "Set a Deno path, or install Deno 2.3 or later." The eSpeak NG row beside it shows its releases URL as selectable text with a Copy link button.
+
+| Rule | Contract | Source |
+|------|----------|--------|
+| Link | When no runtime is found, the row shows `https://github.com/denoland/deno/releases` as selectable text with a Copy link button, under the existing sentence. When a runtime is found, the row is unchanged. | Human-approved: Mat 2026-11-28 ("there should be link to download like for eSpeak NG"); Local Canon: triage D-1602 |
+| Not opened | The app does not open the URL; Copy link writes it to the clipboard, as the eSpeak NG row does. | Local Canon: D-96; `SettingsPage.tsx:137-141` |
+| One pattern | The plan checks whether the eSpeak NG row's link and button can be one shared piece for both rows, and keeps one if they can. The eSpeak NG row's text, URL and test ids are unchanged. | Local Canon: D-1602 |
+| With MEU-175 | The dev guidance of [§Dev JS runtime (residual)](#dev-js-runtime-residual) and this link sit in the same missing row and are planned together. | Local Canon: grouping D-1610 |
+| Tests | Unit: the link and the button show only when the runtime is missing, and Copy link sends the URL to the clipboard. Electron E2E on the real app with no runtime found (through the API seam): the row shows the URL and Copy link copies it. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
+
+> **Delivered (Session 107); its Electron E2E has not run.**
+> - `COPY_LINK_GUIDANCE`: one piece, `features/settings/CopyLinkGuidance.tsx`, renders the guidance text, the URL as selectable text and Copy link. The eSpeak NG row renders through it with its text, URL and test ids unchanged (D-1623).
+> - `DENO_LINK_WHEN_MISSING`: when no runtime is found, the runtime row shows `https://github.com/denoland/deno/releases` with Copy link (`deps-js-runtime-guidance`, `deps-js-runtime-copy-link-btn`). The app opens no URL (D-96).
+> - The unit tests AC-176.1 to AC-176.3 pass. The Electron E2E specs (AC-176.4, AC-176.5) are written and have not run, because the E2E host refused its Node version precondition (task.md B-6 and B-9). `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK` stays open, and MEU-176 stays `pending` until they pass. A `gui-actions-index.md` row for the Deno Copy link is a residual (D-1627).
+> - Plan decisions D-1623 and D-1627, and the execution decisions in the MEU-176 handoff.
+> - Plan `docs/execution/plans/2026-11-28-runtime-and-app-menu/`.
+
 ---
 
 ## Validation commands

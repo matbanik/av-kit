@@ -207,11 +207,14 @@ def test_ac_141_13_bundled_deno_is_the_frozen_sibling(
     assert wiring.bundled_deno() == (tmp_path / "resources" / "deno" / "deno.exe").resolve()
 
 
-def test_ac_141_13_bundled_deno_is_none_when_not_frozen(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ac_141_13_bundled_deno_is_none_when_not_frozen(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     import avkit_api.wiring as wiring
 
     assert hasattr(wiring, "bundled_deno")
     monkeypatch.delattr(wiring.sys, "frozen", raising=False)
+    monkeypatch.setattr(wiring, "_REPO_ROOT", tmp_path)
     assert wiring.bundled_deno() is None
 
 

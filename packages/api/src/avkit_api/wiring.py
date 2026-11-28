@@ -117,10 +117,20 @@ def bundled_ffmpeg() -> Path | None:
     return Path(sys.executable).resolve().parent.parent / "ffmpeg" / "ffmpeg.exe"
 
 
+_REPO_ROOT = Path(__file__).resolve().parents[4]
+"""The source checkout's root: `packages/api/src/avkit_api/wiring.py` is four levels below it."""
+
+
 def bundled_deno() -> Path | None:
-    """Resolve packaged Deno from the frozen onedir sibling layout (`DENO_BUNDLE`)."""
+    """Resolve the bundled Deno (`DENO_BUNDLE`, `DEV_DENO_FALLBACK`).
+
+    Frozen, it is the onedir sibling `resources/deno/deno.exe`. In a source run it is the copy
+    that `tools/fetch_deno_windows.ps1` puts at `packaging/deno-win64/deno.exe`, when that file
+    exists; otherwise there is none.
+    """
     if not getattr(sys, "frozen", False):
-        return None
+        dev = _REPO_ROOT / "packaging" / "deno-win64" / "deno.exe"
+        return dev if dev.is_file() else None
     return Path(sys.executable).resolve().parent.parent / "deno" / "deno.exe"
 
 

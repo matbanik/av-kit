@@ -511,6 +511,8 @@ export const CAPTURE_IMPORT = 'capture-import'
 // MEU-141 YouTube JS runtime (additive IDs).
 export const DEPS_JS_RUNTIME_ROW = 'deps-js-runtime-row'
 export const BROWSE_DENO_BTN = 'browse-deno-btn'
+export const DEPS_JS_RUNTIME_GUIDANCE = 'deps-js-runtime-guidance'
+export const DEPS_JS_RUNTIME_COPY_LINK_BTN = 'deps-js-runtime-copy-link-btn'
 
 // MEU-103 Capture redact mark (additive IDs; Redact replaces the Pixelate tool button).
 export const CAPTURE_TOOL_REDACT = 'capture-tool-redact'

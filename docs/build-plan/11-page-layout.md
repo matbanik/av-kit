@@ -246,6 +246,24 @@ Two residual MEUs from Mat's report of 2026-11-26 (grouping `.agent/context/grou
 > - `IDS_APPENDED`: the four new ids follow `error-banner` in the Downloader's id list; the panel's eight ids, their order, what each cookie mode shows, the status slot and the 16 px gap hold. Electron E2E (`ui/tests/e2e/downloader-advanced-affordance.test.ts`) checks the trigger, the panel surface and the texts on the real app, and `downloader-advanced-gap.test.ts` passes unchanged.
 > - AC-172.1 to AC-172.11. Plan `docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/`.
 
+## Residuals registered 2026-11-28
+
+One residual MEU from Mat's report of 2026-11-28 (grouping `.agent/context/grouping/2026-11-28-dev-runtime-and-ui-polish-session-grouping.md`, Session 108 `queue-toolbar-and-theme-fixes`). No test id is removed or renamed.
+
+<a id="downloader-add-status-position-residual"></a>
+
+### Downloader add status position (residual)
+
+> **MEU-177.** From `DOWNLOADER-ADD-STATUS-BELOW-ADVANCED` (triage D-1603, Mat's request: "the progress message needs to be above the Advanced button"). The line that holds `add-status` and `error-banner` follows the closing form tag (`features/downloader/DownloaderPage.tsx:868-883`), and the Advanced disclosure is the form's last child, so the add progress and its errors show below Advanced, under the whole panel when it is open.
+
+| Rule | Contract | Source |
+|------|----------|--------|
+| Place | The add status and error lines sit in the add form after the options row and before the Advanced disclosure, outside the emphasis frame. | Human-approved: Mat 2026-11-28, for above Advanced; Local Canon: triage D-1603, for after the options row; D-1502 `STATUS_TEXT_GROUND` |
+| Kept | The test ids `add-status` and `error-banner`, the texts and the rule that hides the line while both are empty (`STATUS_SLOT`, D-1177) hold. | Local Canon: [§Downloader Advanced gap (residual)](#downloader-advanced-gap-residual) |
+| Gap | With the line moved, the space under the Advanced disclosure to the queue is one standard gap, collapsed and expanded, and the gap test's expected order and distances change only where the move changes them, each with its reason. | Local Canon: [§Downloader Advanced gap (residual)](#downloader-advanced-gap-residual) Collapsed row |
+| Panel | The Advanced panel's eight ids, their order, what each cookie mode shows and its surface are unchanged. | Local Canon: [§Downloader Advanced affordance (residual)](#downloader-advanced-affordance-residual) Kept row |
+| Tests | Unit: the lines render between the options row and the disclosure. Electron E2E on the real app at 1280x800 and 700x650: with a status shown, the line is above the Advanced toggle, collapsed and expanded, and the gap and affordance suites pass with their changed expectations. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
+
 ## Supersession
 
 | Earlier source | Carry-forward owner | Binding rule |

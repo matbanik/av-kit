@@ -6817,6 +6817,33 @@ issues:
     discovered: '2026-11-28'
     root_cause: ui/src/renderer/src/components/help/HelpCard.tsx:192, :222 and :226 set the class `text-muted` (the quick-start hint, each topic's body and the no-match line), but styles.css defines `--color-fg-muted`, not `--color-muted`, so Tailwind generates no rule and the three lines take the card's normal text colour. Found by Session 105's plan read (D-1508).
     blast_radius: 'The How it works card on all six pages: three lines meant to be muted show in the normal text colour. No functional effect.'
+    category: MEU-NEW
+    priority: P4
+    related:
+      - theme
+      - help
+    meu_links:
+      - MEU-180
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1606
+          stage: triage
+          question: The How it works card uses a text-muted class with no token. How is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P4 in MEU-180 (theme text and boot fixes, home 06 §Light accent contrast): the three lines use text-fg-muted, and a check fails on any text-muted class with no generated rule.'
+          source_tag: Local Canon
+          precedents:
+            - HelpCard.tsx:192, :222, :226; styles.css defines --color-fg-muted only (D-1508)
+            - 'Session 105 EMPHASIS_TOKENS: tokens are the only colour source'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Found by Session 105''s plan read. Options: (A) fix it in one small theme MEU with the other two theme findings; (B) TECH-DEBT with no MEU; (C) do nothing. A costs one class change and a guard, and shares the theme E2E with BOOT-THEME-LATE-ANSWER-OVERRIDES. B and C leave a visible styling error on six pages. Low, standalone: P4. M items: none. Two-way.'
   - id: LIGHT-ERROR-TEXT-BELOW-AA
     title: Light theme error text on the page colour measures 4.47:1, below 4.5:1
     severity: low
@@ -6825,11 +6852,252 @@ issues:
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/styles.css light block: `--color-error` #dc2626 on the page colour `--color-bg` #f5f6fa measures 4.47:1, below the 4.5:1 floor for normal text (06-gui.md §Light accent contrast); on surface-0 #ffffff it is 4.83:1, and the dark theme''s #ff5555 on #282a36 is 4.53:1. Measured by Session 105''s plan (C:/Temp/av-kit/2026-11-26-plans/s105/plan-contrast.txt; D-1508).'
     blast_radius: 'Every page that shows `text-error` on the page background in the light theme: error lines read slightly below the AA contrast floor. No functional effect.'
+    category: MEU-NEW
+    priority: P4
+    related:
+      - theme
+      - contrast
+    meu_links:
+      - MEU-180
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1607
+          stage: triage
+          question: Light-theme error text on the page colour is 4.47:1. How is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P4 in MEU-180: the light --color-error moves to a red that holds 4.5:1 on --color-bg and surface-0, measured by the existing contrast unit test; the dark value is unchanged.'
+          source_tag: Local Canon
+          precedents:
+            - '06-gui.md §Light accent contrast: 4.5:1 floor for normal text'
+            - 'C:/Temp/av-kit/2026-11-26-plans/s105/plan-contrast.txt: #dc2626 on #f5f6fa is 4.47:1 (D-1508)'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Options: (A) darken the light error token in MEU-180; (B) accept 4.47:1; (C) do nothing. A is one token and a test row. B and C leave the theme below its own floor. Low, standalone: P4. M items: none. Two-way.'
   - id: BOOT-THEME-LATE-ANSWER-OVERRIDES
     title: A late boot theme answer can override a theme already on screen
     severity: low
     component: ui
-    status: candidate
+    status: open
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/lib/theme.ts useSyncDocumentTheme (:147-153): on a retryable 503 FETCH_FAILED it sets `settled`, so the route renders, and keeps retrying; a later success applies the stored theme with applyDocumentTheme, over whatever theme is on screen by then. Session 105''s row 7 E2E run r20261128T142224Z-53eb5b6 hit it: a test''s light toggle was undone mid-test (D-1515, D-1516). A candidate for Mat, not fixed in Session 105 (D-1516 option B).'
     blast_radius: A user who changes the theme in Settings while the first start-up load is still retrying can see it switch back once that load answers. The stored setting is not changed; the next start shows the stored theme. Needs a slow backend start.
+    category: MEU-NEW
+    priority: P3
+    related:
+      - theme
+      - e2e
+    meu_links:
+      - MEU-180
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1608
+          stage: triage
+          question: Is the boot theme race promoted from candidate, and how is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'Promote it to open; MEU-NEW P3 in MEU-180: a late boot answer applies the stored theme only if the user has not changed the theme since the boot began. Session 105''s setDark waits (D-1516) stay.'
+          source_tag: Local Canon
+          precedents:
+            - 'theme.ts:147-153 useSyncDocumentTheme: settled on a retryable 503 while the retry continues'
+            - 'D-1515, D-1516: it failed Session 105''s row 7 E2E; option B left the code unchanged'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Options: (A) promote and fix it in MEU-180; (B) keep it a candidate; (C) dismiss it. It is reproduced in the code and it failed a real E2E run, so it is not a false positive; the E2E waits only hide it in tests. A fixes the cause next to the other theme work. It has caused a test failure, so it blocks other work: P3 for a low issue. M items: none. Two-way.'
+  - id: DOWNLOADER-ADD-STATUS-BELOW-ADVANCED
+    title: The Downloader's add status and error lines sit below the Advanced section instead of above it
+    severity: low
+    component: ui
+    status: open
+    discovered: '2026-11-28'
+    root_cause: 'ui/src/renderer/src/features/downloader/DownloaderPage.tsx:868-883: the line that holds `add-status` (for example ''Adding — waiting for backend, then yt-dlp extract…'', set at :371) and `error-banner` comes after the closing `</form>` (:866). The Advanced Disclosure (:683-865) is the form''s last child. So both lines render below Advanced, and when Advanced is open they sit under the whole SABR and cookie panel, far from the Add button.'
+    blast_radius: 'Downloader page: the add progress and errors such as ''ERROR: [youtube] …: The page needs to be reloaded.'' appear below Advanced and can be missed, more so with Advanced open. No functional effect.'
+    notes: 'Mat''s report 2026-11-28 with a screenshot of the dev app: ''the progress message needs to be above the Advanced button''. Likely fix: move the status and error block into the form, above the Advanced Disclosure, and keep the test ids. Check the Electron E2E tests that find these lines by position.'
+    category: MEU-NEW
+    priority: P3
+    meu_links:
+      - MEU-177
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1603
+          stage: triage
+          question: The add status and error lines sit below Advanced. How is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P3 (MEU-177, home 11 beside §Downloader Advanced affordance (residual)): the add-status and error-banner lines move into the add form, after the options row and before the Advanced Disclosure, outside the emphasis frame (D-1502). Test ids unchanged.'
+          source_tag: Local Canon
+          precedents:
+            - 'DownloaderPage.tsx:866-883: the status block follows the closing form tag'
+            - 'D-1502 EMPHASIS_FRAME: status lines and errors stay outside the frame'
+            - 11-page-layout.md §Downloader Advanced gap (residual) and §Downloader Advanced affordance (residual)
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Mat''s words 2026-11-28 ''the progress message needs to be above the Advanced button''. Options: (A) move the block above Advanced; (B) leave it below and scroll it into view; (C) do nothing. A is what Mat asked and keeps the line next to the Add button it reports on. B still puts it under a long open panel. C leaves errors easy to miss. Low, user-facing: P3. M items: none. Two-way.'
+  - id: DEV-APP-NO-JS-RUNTIME
+    title: In the dev app yt-dlp finds no JavaScript runtime, so adding a video with browser cookies fails
+    severity: medium
+    component: infrastructure
+    status: resolved
+    discovered: '2026-11-28'
+    root_cause: 'packages/api/src/avkit_api/wiring.py:120-124 bundled_deno() returns None unless the backend is frozen, so the dev backend (the .venv Python) never sees the repo''s packaging/deno-win64/deno.exe, which exists. The lookup (avkit_infra/youtube/js_runtime.py, JS_RUNTIME_LOOKUP) then tries only the downloader.deno_path setting and deno on PATH; on the dev PC deno is in ~/.deno/bin, which is not on PATH. With no runtime, adapter.py:553-556 leaves js_runtimes out. Cookie mode uses the clients tv, web_safari and web (COOKIE_EXTRACTOR_ARGS, adapter.py:79-83), and all three need the n challenge solved. So yt-dlp logs ''No supported JavaScript runtime could be found'', ''n challenge solving failed'' and ''Only images are available for download'', ends with ''Requested format is not available'', and the next try ends ''The page needs to be reloaded''. The browser is not the cause: any browser cookie mode takes the same clients.'
+    blast_radius: 'The unpackaged dev app on a machine with no deno on PATH and no downloader.deno_path setting: every add or download in browser cookie mode fails (seen 2026-11-28 with Firefox on CPpNAuINt-8 and dQw4w9WgXcQ). The installed app is not affected: the installer ships deno.exe at resources/deno (DENO_BUNDLE, MEU-141). The error shown blames the page, not the missing runtime, so the dev app''s manual checks of cookie mode give a false failure.'
+    related:
+      - YTDLP-NO-JS-RUNTIME
+      - downloader
+      - cookies
+    notes: 'Mat''s report 2026-11-28 from the dev app: ''Adding of video does not work with browser cookies selected for firefox'', with the backend log. Confirmed in the running dev app by Mat''s screenshot of 2026-11-28: Settings > Dependencies shows ''missing JavaScript runtime'' (JsRuntimeRow, SettingsPage.tsx:143), so no source resolved, and downloader.deno_path is empty or unusable. Likely fix: when not frozen, bundled_deno() falls back to <repo>/packaging/deno-win64/deno.exe (the file tools/fetch_deno_windows.ps1 fetches), so dev uses the same pinned Deno 2.9.8 as the installer. A dev-only alternative is setting downloader.deno_path by hand. Separately, the failure text could name the missing runtime.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 107 receipts ram-row2-green.txt (pytest: test_dev_deno_fallback.py, test_fetch_deno.py and the JS runtime wiring tests), ram-row7-green.txt (Vitest: settings-runtime-link.test.ts with the dev sentence, AC-175.5) and ram-row3-live.txt with ram-row3-health.json (dev-backend-check.py: the dev backend started from the clone, GET /health/dependencies, and one extraction with no cookies)'
+      result: 'row 2 pytest 43 passed, exit 0; row 7 Vitest 67 passed, exit 0; row 3 ''dev-backend: ok source=bundled path=P:\av-kit\packaging\deno-win64\deno.exe status=completed'', exit 0. Browser cookie mode with a real profile is Mat''s check and was not run by an agent'
+    resolution_path: 'Fixed in Session 107 on 2026-11-28 (plan docs/execution/plans/2026-11-28-runtime-and-app-menu): MEU-175 makes bundled_deno() return the repo''s packaging/deno-win64/deno.exe when the backend is not frozen (the repo found from the package file), reported as source bundled (D-1620) with the lookup order unchanged; the missing runtime row names tools/fetch_deno_windows.ps1 and README Build from source lists the step (D-1621); the failure text is unchanged (D-1622)'
+    category: MEU-NEW
+    priority: P2
+    meu_links:
+      - MEU-175
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1601
+          stage: triage
+          question: The dev app finds no JavaScript runtime, so cookie-mode adds fail. How is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P2 (MEU-175, home 02 beside §yt-dlp JS runtime (residual)): when the backend is not frozen, bundled_deno() falls back to the repo''s packaging/deno-win64/deno.exe, the same pinned Deno 2.9.8 the installer ships. That folder is git-ignored and filled by tools/fetch_deno_windows.ps1, so the missing-runtime guidance in a dev run names that script. The lookup order and the installed app are unchanged.'
+          source_tag: Local Canon
+          precedents:
+            - '02-infrastructure.md §yt-dlp JS runtime (residual), MEU-141 JS_RUNTIME_LOOKUP and DENO_BUNDLE: setting, bundled deno.exe, PATH'
+            - packages/api/src/avkit_api/wiring.py:120 bundled_deno() returns None unless frozen; bundled_ffmpeg() at :113 has the same shape
+            - .gitignore:36 packaging/deno-win64/ and tools/fetch_deno_windows.ps1:8 (Deno 2.9.8 from GitHub releases)
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Mat''s report 2026-11-28 ''Adding of video does not work with browser cookies selected for firefox'', and his Settings screenshot shows ''missing JavaScript runtime''. Options: (A) a dev fallback to the repo''s fetched Deno; (B) tell developers to set downloader.deno_path by hand; (C) do nothing, since the installed app ships Deno. A keeps dev on the exact pinned runtime with no per-machine step once the fetch script has run. B is a manual step every clone repeats and that Mat did not know about. C leaves every dev-app check of cookie mode failing with a misleading ''page needs to be reloaded''. It blocks the dev-app checks of the main download path: P2 against the matrix''s P3 for a standalone medium. M items: none (no new destination; the fetch script already exists). Two-way.'
+  - id: QUEUE-TOOLBAR-RIGHT-ALIGNED
+    title: The Convert and Downloader queue toolbars sit at the right end of the row and do not stand out as a line
+    severity: low
+    component: ui
+    status: open
+    discovered: '2026-11-28'
+    root_cause: 'ui/src/renderer/src/components/queue/QueueToolbar.tsx:203: the toolbar root has `ml-auto` (TOOLBAR_END, D-1098, amendment A1 of Session 88), so in QueueHeaderRow (QueueHeaderRow.tsx:65, a wrapping flex row) Start, Pause after this job, Clear finished and More are pushed to the right edge, away from the item count and its More menu. The row has no background, so the controls do not read as one toolbar line. QueueHeaderRow is used by ConvertPage.tsx and DownloaderPage.tsx only; Transcript has its own TranscriptToolbar.'
+    blast_radius: 'Convert and Downloader pages: the queue controls are spread across the row and easy to miss. No functional effect.'
+    related:
+      - QUEUE-PAUSE-NO-FEEDBACK
+    notes: 'Mat''s report 2026-11-28 with a screenshot: ''Controls need to be aligned to the left see image also they need sligh background change so they stand out as line and catch the eye.'' and ''the controls alignement to the left applies to Conver and Download pages''. Constraint: D-1098 put the toolbar at the right end because, when it followed the chips, the long status ''Queue stops when the current job ends'' moved Clear finished by about 420 px (AC-155.15 in Session 88). A left-aligned toolbar must keep a fixed x, for example by coming first in the row or on its own line, before the chips. The background should be a theme token surface, like the emphasis surface of Session 105 (MEU-171), with contrast checked in both themes. Mat 2026-11-28: ''transcript is already correct'': the Transcript toolbar (features/transcript/TranscriptToolbar.tsx:49, `flex items-center gap-1.5 self-start`, no ml-auto) is the model.'
+    category: MEU-NEW
+    priority: P3
+    meu_links:
+      - MEU-178
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1604
+          stage: triage
+          question: Mat wants the Convert and Downloader queue controls on the left, on a slight background. How is it scoped, given D-1098?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P3 (MEU-178, home 10 beside §Queue pause feedback (residual)): the shared QueueToolbar leaves the right end and starts its line on the left, as TranscriptToolbar does, on a theme-token background strip in both themes. Mat''s 2026-11-28 words replace D-1098''s position; D-1098''s purpose stays: the controls'' x must not depend on the status chips (AC-155.15), so the toolbar comes first in the header or on its own line. The plan''s mockup measures the strip candidates with a recommendation first.'
+          source_tag: Local Canon
+          precedents:
+            - 'QueueToolbar.tsx:203 TOOLBAR_END (D-1098, amendment A1): ml-auto so long chips cannot move the controls'
+            - 'TranscriptToolbar.tsx:49: flex items-center gap-1.5 self-start, Mat''s model (''transcript is already correct'')'
+            - 'D-1500 and D-1501 EMPHASIS_TOKENS: a measured theme-token surface, chosen by Mat from a mockup'
+            - 'Session 88 RULE-1: probe a shared header with the longest text at the default width and at 700 px'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Mat''s words 2026-11-28 ''Controls need to be aligned to the left see image also they need sligh background change so they stand out as line and catch the eye.'', ''the controls alignement to the left applies to Conver and Download pages'' and ''transcript is already correct''. Options: (A) toolbar first on the left with a fixed x, on a token strip; (B) left-aligned after the chips; (C) do nothing. B brings back the movement AC-155.15 failed on (Clear finished moved about 420 px). C ignores a direct request. The strip colour is a visual choice the plan''s mockup puts to Mat, as D-1500 was. Low, user-facing: P3. M items: none. Two-way.'
+  - id: APP-MENU-NO-UPDATE-ENTRY
+    title: The app menu has no Help or About entry to check for updates
+    severity: low
+    component: ui
+    status: open
+    discovered: '2026-11-28'
+    root_cause: The main process sets no application menu (no Menu.setApplicationMenu in ui/src/main; Menu is used only by capture-tray.ts), so Electron shows its default File, Edit, View, Window and Help menus, and Help holds Electron's own links. The updater from Session 106 (MEU-174) is reached only through Settings > Updates (UpdatesCard.tsx). There, in the unpackaged dev app, the card is disabled (state disabled), so the dev app shows no working update control at all.
+    blast_radius: 'Every copy: a user who looks for Check for updates next to Window, where desktop apps usually put it, finds Electron''s default Help links instead. The updater itself works from Settings > Updates in an installed copy once a release carries the feed files (D-1543, D-1544 are Mat''s).'
+    related:
+      - APP-NO-IN-APP-UPDATE
+    notes: 'Mat''s question 2026-11-28: ''What happened to the udpdate feature? I don''t see any update option. Usuaull it should be next to the Window dropdown menu in About dropdown''. Likely fix: an app menu whose Help (or About) menu has About av-kit (version) and Check for updates, which runs the same check as Settings > Updates and opens that card for the result; Electron''s default Help links go. rc.5, the installed release, predates the updater; no feed release exists yet.'
+    category: MEU-NEW
+    priority: P3
+    meu_links:
+      - MEU-179
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1605
+          stage: triage
+          question: Mat expects an update entry in a Help or About menu next to Window. How is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P3 (MEU-179, home 07 beside §In-app update (residual)): av-kit sets its own application menu that keeps Electron''s default File, Edit, View and Window roles and replaces Help with ''About av-kit'' (name and version) and ''Check for updates''. The entry runs the same check as Settings > Updates, follows its disabled state in an unpackaged app, and shows the result in that card. It does not depend on D-1543 or D-1544.'
+          source_tag: Local Canon
+          precedents:
+            - 'ui/src/main: no Menu.setApplicationMenu; Electron''s default menu shows'
+            - '07-distribution.md §In-app update (residual), MEU-174: Settings > Updates, Check now, the disabled state when unpackaged'
+            - 'D-1543 and D-1544 (open, Mat''s): they gate the first feed release, not the control'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Mat''s words 2026-11-28 ''What happened to the udpdate feature? I don''t see any update option. Usuaull it should be next to the Window dropdown menu in About dropdown''. Options: (A) a custom menu that keeps the default roles and replaces Help; (B) a minimal custom menu with only Help; (C) no menu, a clearer pointer in Settings. B drops the Edit and View roles that give copy, paste, reload and zoom their shortcuts. C leaves the control where Mat did not find it. Low: P3. M items: none (no new destination; the check is MEU-174''s). Two-way.'
+  - id: SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK
+    title: The missing JavaScript runtime row in Settings gives no download link, unlike eSpeak NG
+    severity: low
+    component: ui
+    status: open
+    discovered: '2026-11-28'
+    root_cause: 'ui/src/renderer/src/features/settings/SettingsPage.tsx:157-162: when the runtime is missing, JsRuntimeRow shows only the text ''Set a Deno path, or install Deno 2.3 or later.'' EspeakRow (:181-196) shows its releases URL (ESPEAK_RELEASES_URL, :93) as selectable text with a Copy link button. The runtime row has no URL and no button.'
+    blast_radius: 'Settings > Dependencies, whenever no JavaScript runtime is found (the dev app today, see DEV-APP-NO-JS-RUNTIME, or an installed copy whose bundled deno.exe is gone): the user is told to install Deno but not where from. No functional effect.'
+    related:
+      - DEV-APP-NO-JS-RUNTIME
+      - YTDLP-NO-JS-RUNTIME
+    notes: 'Mat''s report 2026-11-28 with a screenshot of Settings > Dependencies: ''there should be link to download like for eSpeak NG''. Likely fix: give the missing runtime row the same guidance pattern as EspeakRow, a DENO_RELEASES_URL (https://github.com/denoland/deno/releases) as selectable text with Copy link, under the existing sentence. The URL is not opened from the app, as with eSpeak.'
+    category: MEU-NEW
+    priority: P3
+    meu_links:
+      - MEU-176
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1602
+          stage: triage
+          question: The missing JavaScript runtime row gives no download link. How is it scoped?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'MEU-NEW P3 (MEU-176, home 02 beside MEU-141 RUNTIME_ROW): the missing row takes EspeakRow''s guidance pattern, Deno''s releases URL https://github.com/denoland/deno/releases as selectable text with a Copy link button, under the existing sentence. The app does not open the URL (D-96).'
+          source_tag: Local Canon
+          precedents:
+            - 'SettingsPage.tsx:137-141 EspeakRow: releases URL as text with Copy link, because the app has no external-link path (D-96)'
+            - SettingsPage.tsx:142 RUNTIME_ROW (MEU-141, D-648)
+            - 'tools/fetch_deno_windows.ps1:8: the pinned Deno comes from github.com/denoland/deno/releases'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Mat''s words 2026-11-28 ''there should be link to download like for eSpeak NG''. Options: (A) the eSpeak pattern with Deno''s GitHub releases page; (B) Deno''s install docs page; (C) a button that opens the browser. A matches the row beside it and the source the fetch script uses. B points at shell installers that put deno in a user folder not on PATH by default. C needs the external-link path D-96 ruled out. Low, user-facing: P3, as for SABR-CHECK-IGNORES-COOKIES (D-1408). M items: none. Two-way.'

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import { launchElectron } from './electron-app'
-import { DEPS_FFPROBE_ROW } from './test-ids'
+import { DEPS_FFPROBE_ROW, DEPS_JS_RUNTIME_COPY_LINK_BTN, DEPS_JS_RUNTIME_GUIDANCE, DEPS_JS_RUNTIME_ROW } from './test-ids'
 import {
   addThemeProbe,
   documentIsDark,
@@ -32,7 +32,16 @@ async function launchApp(args: readonly string[] = []) {
 }
 
 // Setup-only (MEU-62): optional TTS asset rows; the default seam keeps the two-row backend shape.
-type AssetRows = Record<string, { available: boolean; version: string | null; state: string }>
+// Setup-only (AC-176.4): a `js_runtime` row (MEU-141's wire shape) may sit among the asset rows.
+type JsRuntimeRow = {
+  available: boolean
+  name: string | null
+  path: string | null
+  version: string | null
+  source: 'setting' | 'bundled' | 'path' | null
+  solver: boolean
+}
+type AssetRows = Record<string, { available: boolean; version: string | null; state: string } | JsRuntimeRow>
 // Setup-only (MEU-118): an optional `GET /models/available` report and stored `tts.device`.
 // Without a catalog the seam doesn't answer that route, as before.
 type CatalogRows = Array<Record<string, unknown>>
@@ -921,5 +930,43 @@ test('AC-118.5 a stored cuda with a CPU-only report shows auto with no PUT, and 
   await expect.poll(() => ttsPuts(page), { timeout: 5_000 }).toEqual([{ device: 'cpu' }])
   await page.waitForTimeout(PAST_DEBOUNCE_MS)
   expect(await ttsPuts(page)).toEqual([{ device: 'cpu' }])
+  await app.close()
+})
+
+// AC-176.4 (MEU-176): the runtime row gives the Deno releases URL and Copy link only when no runtime is found.
+const DENO_RELEASES_URL = 'https://github.com/denoland/deno/releases'
+const JS_RUNTIME_MISSING: JsRuntimeRow = { available: false, name: null, path: null, version: null, source: null, solver: true }
+const JS_RUNTIME_FOUND: JsRuntimeRow = {
+  available: true,
+  name: 'deno',
+  path: 'C:/rt/deno/deno.exe',
+  version: '2.9.8',
+  source: 'bundled',
+  solver: true,
+}
+
+test('AC-176.4 the missing runtime row shows the Deno URL and Copy link', async () => {
+  const app = await launchApp()
+  const page = await app.firstWindow()
+  await installSettingsSeam(page, { js_runtime: JS_RUNTIME_MISSING })
+  await openSettings(page)
+  const row = page.getByTestId(DEPS_JS_RUNTIME_ROW)
+  await expect(row).toContainText('No JavaScript runtime found')
+  await expect(row.getByTestId(DEPS_JS_RUNTIME_GUIDANCE)).toContainText(DENO_RELEASES_URL)
+  await expect(row.getByTestId(DEPS_JS_RUNTIME_COPY_LINK_BTN)).toBeVisible()
+  await expect(row.getByTestId(DEPS_JS_RUNTIME_COPY_LINK_BTN)).toHaveText('Copy link')
+  await app.close()
+})
+
+test('AC-176.4 an available runtime row shows neither', async () => {
+  const app = await launchApp()
+  const page = await app.firstWindow()
+  await installSettingsSeam(page, { js_runtime: JS_RUNTIME_FOUND })
+  await openSettings(page)
+  const row = page.getByTestId(DEPS_JS_RUNTIME_ROW)
+  await expect(row).toContainText('deno · 2.9.8 · bundled')
+  await expect(page.getByTestId(DEPS_JS_RUNTIME_GUIDANCE)).toHaveCount(0)
+  await expect(page.getByTestId(DEPS_JS_RUNTIME_COPY_LINK_BTN)).toHaveCount(0)
+  await expect(row).not.toContainText(DENO_RELEASES_URL)
   await app.close()
 })

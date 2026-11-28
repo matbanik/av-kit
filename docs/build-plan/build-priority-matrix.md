@@ -34,6 +34,8 @@
 | 2.10 | MEU-168 | `infra-ytdlp-challenge-solver` | [02 §yt-dlp challenge solver (residual)](02-infrastructure.md#ytdlp-challenge-solver-residual) | MEU-6, MEU-140, MEU-141 |
 | 2.11 | MEU-169 | `cookie-test-outcome` | [02 §Cookie test outcome (residual)](02-infrastructure.md#cookie-test-outcome-residual) | MEU-6, MEU-10, MEU-20, MEU-137 |
 | 2.12 | MEU-170 | `infra-sabr-check-cookie-scope` | [02 §SABR check and cookies (residual)](02-infrastructure.md#sabr-check-and-cookies-residual) | MEU-138 |
+| 2.13 | MEU-175 | `infra-dev-js-runtime` | [02 §Dev JS runtime (residual)](02-infrastructure.md#dev-js-runtime-residual) | MEU-141 |
+| 2.14 | MEU-176 | `gui-js-runtime-download-link` | [02 §JS runtime download link (residual)](02-infrastructure.md#js-runtime-download-link-residual) | MEU-141, MEU-175 |
 | 3.1 | MEU-10 | `svc-download` | [03 §DownloadService](03-service-layer.md#downloadservice) | MEU-5, MEU-6, MEU-8 |
 | 3.2 | MEU-11 | `svc-transcript` | [03 §TranscriptService](03-service-layer.md#transcriptservice) | MEU-5, MEU-6, MEU-7, MEU-8 |
 | 3.3 | MEU-12 | `svc-tts-models` | [03 §TTSService](03-service-layer.md#ttsservice) + Prepare + Models | MEU-5, MEU-8, MEU-9 |
@@ -91,6 +93,7 @@
 | 6.21 | MEU-157 | `gui-convert-browse-after-mount` | [06 §Convert browse waits for the page (residual)](06-gui.md#convert-browse-after-mount-residual) | MEU-97 |
 | 6.22 | MEU-158 | `gui-help-f1-after-mount` | [06 §F1 help waits for the page (residual)](06-gui.md#help-f1-after-mount-residual) | MEU-23, MEU-96, MEU-157 |
 | 6.23 | MEU-162 | `gui-help-quick-start` | [06 §Help quick start (residual)](06-gui.md#help-quick-start-residual) | MEU-23, MEU-158 |
+| 6.24 | MEU-180 | `gui-theme-text-and-boot` | [06 §Theme text and boot (residual)](06-gui.md#theme-text-and-boot-residual) | MEU-94, MEU-126, MEU-171 |
 | 7.1 | MEU-24 | `dist-backend` | [07 §Backend packaging](07-distribution.md#backend-packaging-pyinstaller) | MEU-14, MEU-19 |
 | 7.2 | MEU-25 | `dist-installer` | [07 §Electron packaging](07-distribution.md#electron-packaging-electron-builder) | MEU-24, MEU-17 |
 | 7.3 | MEU-71 | `gui-mcp-setup-prompt` | [07 §MCP setup prompt (residual)](07-distribution.md#mcp-setup-prompt-residual) | MEU-23, MEU-25 |
@@ -102,6 +105,7 @@
 | 7.9 | MEU-125 | `dist-release-candidate-2` | [07 §Second release candidate (residual)](07-distribution.md#second-release-candidate-residual) | MEU-110, MEU-113, MEU-114, MEU-115, MEU-116, MEU-117, MEU-118, MEU-119, MEU-120, MEU-121 |
 | 7.10 | MEU-173 | `dist-update-feed` | [07 §Update feed (residual)](07-distribution.md#update-feed-residual) | MEU-25, MEU-110 |
 | 7.11 | MEU-174 | `app-in-app-update` | [07 §In-app update (residual)](07-distribution.md#in-app-update-residual) | MEU-173, MEU-13, MEU-19, MEU-23, MEU-114 |
+| 7.12 | MEU-179 | `app-menu-update-entry` | [07 §App menu update entry (residual)](07-distribution.md#app-menu-update-entry-residual) | MEU-174 |
 | 8.1 | MEU-28 | `domain-conversion` | [08 §Domain](08-video-conversion.md#domain) | MEU-4 |
 | 8.2 | MEU-29 | `infra-conversion` | [08 §Infrastructure](08-video-conversion.md#infrastructure) | MEU-28, MEU-5, MEU-8 |
 | 8.3 | MEU-30 | `svc-conversion` | [08 §Service layer](08-video-conversion.md#service-layer) | MEU-29 |
@@ -176,6 +180,7 @@
 | 10.10 | MEU-155 | `gui-queue-pause-feedback` | [10 §Queue pause feedback (residual)](10-queue-card-ui.md#queue-pause-feedback-residual) | MEU-45, MEU-46 |
 | 10.11 | MEU-156 | `gui-queue-cancel-paused` | [10 §Cancel while paused (residual)](10-queue-card-ui.md#queue-cancel-paused-residual) | MEU-45, MEU-46, MEU-155 |
 | 10.12 | MEU-163 | `gui-transcript-job-resume` | [10 §Per-job resume (residual)](10-queue-card-ui.md#transcript-job-resume-residual) | MEU-44, MEU-55, MEU-116 |
+| 10.13 | MEU-178 | `gui-queue-toolbar-start` | [10 §Queue toolbar start (residual)](10-queue-card-ui.md#queue-toolbar-start-residual) | MEU-155, MEU-171 |
 | 11.1 | MEU-50 | `canon-page-layout` | [11 §Scope and non-goals](11-page-layout.md#scope-and-non-goals) | MEU-49 |
 | 11.2 | MEU-51 | `gui-layout-primitives` | [11 §Shared layout primitives](11-page-layout.md#shared-layout-primitives) | MEU-50 |
 | 11.3 | MEU-52 | `gui-queue-header-row` | [11 §Queue header row](11-page-layout.md#queue-header-row) | MEU-51 |
@@ -192,6 +197,7 @@
 | 11.14 | MEU-159 | `gui-downloader-advanced-gap` | [11 §Downloader Advanced gap (residual)](11-page-layout.md#downloader-advanced-gap-residual) | MEU-53 |
 | 11.15 | MEU-171 | `gui-entry-emphasis` | [11 §Entry section emphasis (residual)](11-page-layout.md#entry-section-emphasis-residual) | MEU-20, MEU-21, MEU-23, MEU-126, MEU-162 |
 | 11.16 | MEU-172 | `gui-downloader-advanced-affordance` | [11 §Downloader Advanced affordance (residual)](11-page-layout.md#downloader-advanced-affordance-residual) | MEU-171, MEU-53, MEU-159 |
+| 11.17 | MEU-177 | `gui-downloader-add-status-position` | [11 §Downloader add status position (residual)](11-page-layout.md#downloader-add-status-position-residual) | MEU-159, MEU-172 |
 
 Phase 0 ([00-overview.md](00-overview.md)) is a summary only — no MEU.
 
