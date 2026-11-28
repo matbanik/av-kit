@@ -174,7 +174,7 @@ export function HelpCard({ feature, tabKey, sections, captureKey }: HelpCardProp
   }, [query, sections])
 
   return (
-    <section data-testid="help-card" className="border border-border rounded-md p-3 mb-4">
+    <section data-testid="help-card" className="emphasis-frame mb-4">
       <button
         type="button"
         className="w-full flex items-center justify-between text-left font-medium"

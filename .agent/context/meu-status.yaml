@@ -4484,10 +4484,10 @@ meus:
     text: Phase 11 §Entry section emphasis (residual)
   description: The URL section of the Download and Transcript pages and the How it works card get an emphasis surface from new theme tokens, proposed first as a local mockup in dark and light with colour-blind
     simulations.
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-20, MEU-21, MEU-23, MEU-126, MEU-162
   dependency_parse_status: parsed
@@ -4497,8 +4497,8 @@ meus:
   - MEU-23
   - MEU-126
   - MEU-162
-  execution_plan: null
-  updated: '2026-11-26'
+  execution_plan: docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/implementation-plan.md
+  updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-26 from GUI-ENTRY-SECTIONS-NO-EMPHASIS (triage D-1403, Mat's request; grouping D-1410), Session 105.
 - row_key: MEU-172
@@ -4513,10 +4513,10 @@ meus:
     text: Phase 11 §Downloader Advanced affordance (residual)
   description: The Downloader's Advanced control looks like a button with a chevron, its open panel has its own highlight surface, and the browser profile field has a visible label, a default-profile hint
     and the close-the-browser note.
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-171, MEU-53, MEU-159
   dependency_parse_status: parsed
@@ -4524,8 +4524,8 @@ meus:
   - MEU-171
   - MEU-53
   - MEU-159
-  execution_plan: null
-  updated: '2026-11-26'
+  execution_plan: docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/implementation-plan.md
+  updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-26 from DOWNLOADER-ADVANCED-LOOKS-LIKE-TEXT and DOWNLOADER-COOKIE-PROFILE-UNLABELED (triage D-1404 and D-1405, Mat's request and report; grouping D-1410), Session 105.
 - row_key: MEU-173

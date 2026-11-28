@@ -130,6 +130,10 @@ export const DOWNLOADER_TEST_IDS = [
   'queue-summary',
   'processor-indicator',
   'error-banner',
+  'download-url-section',
+  'add-advanced-surface',
+  'cookie-profile-hint',
+  'cookie-browser-note',
 ] as const
 
 const DOWNLOAD_ERROR_EVENT = 'av-kit:download:error'
@@ -590,7 +594,7 @@ export function DownloaderPage() {
           addFromForm()
         }}
       >
-        <div className="flex flex-wrap items-end gap-2">
+        <div data-testid="download-url-section" className="emphasis-frame flex flex-wrap items-end gap-2">
         <label className="flex min-w-64 flex-1 flex-col gap-1">
           URL
           <input
@@ -680,6 +684,8 @@ export function DownloaderPage() {
           id="downloader-add-advanced"
           title="Advanced"
           testId="add-advanced-toggle"
+          variant="secondary"
+          chevron
           open={advancedOpen}
           onOpenChange={(open) => {
             advancedTouched.current = true
@@ -687,7 +693,7 @@ export function DownloaderPage() {
           }}
           className="border-t border-border pt-2"
         >
-        <div className="flex flex-col gap-3 pt-2">
+        <div data-testid="add-advanced-surface" className="emphasis-frame mt-2 flex flex-col gap-3">
         {/* SABR_SHOWN (D-635): the last result is always shown; no separate Checking line. */}
         <div data-testid="sabr-status" className="text-sm text-fg-muted">
           {sabrResultText(sabrQuery.data)}
@@ -756,27 +762,36 @@ export function DownloaderPage() {
             ))}
           </select>
         </label>
-        <input
-          data-testid="cookie-profile"
-          hidden={!cookieBrowserVisible(cookieMode)}
-          className="rounded-md border border-border bg-bg-elevated px-2 py-1"
-          value={cookieProfile}
-          onChange={(event) => {
-            cookieSettingsTouched.current = true
-            setCookieProfile(event.target.value)
-            clearCookieTest()
-          }}
-          onBlur={() => {
-            void run(async () => {
-              await persistCookies({
-                cookie_mode: cookieMode,
-                cookie_browser: cookieBrowser,
-                cookie_browser_profile: cookieProfile,
-                cookie_file_path: cookieFile,
-              })
-            })
-          }}
-        />
+        <div className="flex flex-col gap-1" hidden={!cookieBrowserVisible(cookieMode)}>
+          <label className="flex flex-col gap-1">
+            Profile
+            <input
+              data-testid="cookie-profile"
+              hidden={!cookieBrowserVisible(cookieMode)}
+              aria-describedby="cookie-profile-hint"
+              className="rounded-md border border-border bg-bg-elevated px-2 py-1"
+              value={cookieProfile}
+              onChange={(event) => {
+                cookieSettingsTouched.current = true
+                setCookieProfile(event.target.value)
+                clearCookieTest()
+              }}
+              onBlur={() => {
+                void run(async () => {
+                  await persistCookies({
+                    cookie_mode: cookieMode,
+                    cookie_browser: cookieBrowser,
+                    cookie_browser_profile: cookieProfile,
+                    cookie_file_path: cookieFile,
+                  })
+                })
+              }}
+            />
+          </label>
+          <p id="cookie-profile-hint" data-testid="cookie-profile-hint" className="text-sm text-fg-muted">
+            Leave empty to let yt-dlp choose.
+          </p>
+        </div>
         <div hidden={!cookieFileVisible(cookieMode)} className="flex gap-2">
           <input
             data-testid="cookie-file"
@@ -808,6 +823,9 @@ export function DownloaderPage() {
             Browse
           </Button>
         </div>
+        <p data-testid="cookie-browser-note" className="text-sm text-fg-muted" hidden={!cookieBrowserVisible(cookieMode)}>
+          Close the browser first.
+        </p>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             data-testid="cookie-test-btn"

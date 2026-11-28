@@ -87,6 +87,7 @@ export const TRANSCRIPT_TEST_IDS = [
   'remove-confirm-btn',
   'remove-confirm-cancel',
   'error-banner',
+  'transcript-channel-section',
 ] as const
 
 const TRANSCRIPT_ERROR_EVENT = 'av-kit:transcript:error'
@@ -493,7 +494,7 @@ export function TranscriptPage() {
       <div className="flex min-h-0 flex-col gap-4 overflow-auto">
         <HelpCard feature="transcript" tabKey="main" sections={TRANSCRIPT_HELP_SECTIONS} />
         <div className="flex w-full max-w-[var(--layout-page-max-width)] flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+          <div data-testid="transcript-channel-section" className="emphasis-frame flex flex-wrap items-center gap-2">
             <input
               ref={inputRef}
               data-testid="channel-input"

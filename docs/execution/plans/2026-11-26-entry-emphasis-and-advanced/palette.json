@@ -1,0 +1,51 @@
+{
+  "source": "implementation-plan.md \u00a7Palette (PALETTE_VALUES); measured by C:/Temp/av-kit/2026-11-26-plans/s105/contrast.py",
+  "tokens": [
+    "--color-emphasis",
+    "--color-emphasis-edge"
+  ],
+  "candidates": {
+    "A": {
+      "name": "accent wash",
+      "dark": {
+        "--color-emphasis": "#323d4a",
+        "--color-emphasis-edge": "#5e93a3"
+      },
+      "light": {
+        "--color-emphasis": "#e8edf2",
+        "--color-emphasis-edge": "#427c90"
+      }
+    },
+    "B": {
+      "name": "neutral band",
+      "dark": {
+        "--color-emphasis": "#363948",
+        "--color-emphasis-edge": "#8490b8"
+      },
+      "light": {
+        "--color-emphasis": "#e9ecf2",
+        "--color-emphasis-edge": "#64748b"
+      }
+    },
+    "C": {
+      "name": "violet wash",
+      "dark": {
+        "--color-emphasis": "#3a374d",
+        "--color-emphasis-edge": "#9074bf"
+      },
+      "light": {
+        "--color-emphasis": "#edeaf8",
+        "--color-emphasis-edge": "#8851e0"
+      }
+    }
+  },
+  "floors": {
+    "fg": 4.5,
+    "fg-muted": 4.5,
+    "accent": 4.5,
+    "accent-tint-12": 4.5,
+    "accent-tint-20": 4.5,
+    "edge-vs-page": 3.0,
+    "surface-vs-page": 1.05
+  }
+}

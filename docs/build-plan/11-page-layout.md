@@ -217,6 +217,14 @@ Two residual MEUs from Mat's report of 2026-11-26 (grouping `.agent/context/grou
 | Help images | The help images are taken again by script after the visual change. | Human-approved: [06 §Help quick start (residual)](06-gui.md#help-quick-start-residual) Images and Drift rows |
 | Tests | Unit: the token contrast, and no raw colour in the changed components. Electron E2E on the real app in both themes: each emphasis section's computed background differs from the page background and comes from the token. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
 
+> **Delivered (Session 105).**
+> - `EMPHASIS_TOKENS`: `styles.css` defines `--color-emphasis` and `--color-emphasis-edge` in both theme blocks, candidate A of the measured proposal (the accent wash; D-1500): dark `#323d4a` with edge `#5e93a3`, light `#e8edf2` with edge `#427c90`.
+> - `EMPHASIS_FRAME`: one class, `.emphasis-frame` (surface, 1 px edge, the medium radius, 0.75 rem padding), beside `.outline-btn`, is the only way a component uses the tokens (D-1501).
+> - `EMPHASIS_WHERE` and `STATUS_TEXT_GROUND`: the frame holds the Downloader's URL row (`download-url-section`), the Transcript channel row (`transcript-channel-section`) and the How it works card on all six pages; status lines, error lines, hints and the options row stay outside (D-1502).
+> - `EMPHASIS_FLOORS`, measured on the shipped values (dark, light): fg 10.36 and 12.42, fg-muted 8.32 and 6.43, accent 7.98 and 6.17, accent on its 12 % tint 5.90 and 5.19, on its 20 % tint 4.88 and 4.57, the edge against the page 4.19 and 4.30, and the surface against the page 1.29 and 1.09.
+> - The help images were taken again by script (D-1506). Electron E2E (`ui/tests/e2e/entry-emphasis.test.ts`) checks each framed section in both themes on the real app.
+> - AC-171.1 to AC-171.11. Plan `docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/`.
+
 <a id="downloader-advanced-affordance-residual"></a>
 
 ### Downloader Advanced affordance (residual)
@@ -227,9 +235,16 @@ Two residual MEUs from Mat's report of 2026-11-26 (grouping `.agent/context/grou
 |------|----------|--------|
 | Trigger | The Advanced trigger looks like a button: it has a visible border or background and a chevron that shows open and closed. The change is at the Downloader's call site; the `Disclosure` default stays. | Human-approved: triage D-1404 (Mat, 2026-11-26); Local Canon: `.agent/docs/emerging-standards.md` G1; [§Shared layout primitives](#shared-layout-primitives) |
 | Open panel | The open panel has a highlight surface that differs from the page background and from the other sections, built from the MEU-171 tokens. | Human-approved: D-1404 |
-| Profile | The browser profile field has a visible `Profile` label tied to the input and a hint that an empty field means the browser's default profile. Browser mode shows the "Close browser first" note. | Spec: [06 §Downloader Page](06-gui.md) (the `Profile:` label and the Test Cookies warning); triage D-1405 |
+| Profile | The browser profile field has a visible `Profile` label tied to the input and a hint that an empty field means the profile yt-dlp chooses. Browser mode shows the "Close the browser first." note. | Spec: [06 §Downloader Page](06-gui.md) (the `Profile:` label and the Test Cookies warning); triage D-1405 |
 | Kept | The panel's eight ids, their order, what each cookie mode shows, the status slot and the 16 px gap hold. | Local Canon: [§Downloader Advanced gap (residual)](#downloader-advanced-gap-residual) |
 | Tests | Unit: the trigger's variant and chevron, the label's tie to the input, and the note by mode. Electron E2E on the real app: the trigger has a border or background, the open panel's background differs from the page's, and the gap test still passes. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
+
+> **Delivered (Session 105).**
+> - `ADVANCED_TRIGGER`: the Downloader's Advanced disclosure uses the secondary button look (a tinted fill and accent text) and the Disclosure's own chevron, at this call site only (D-1504).
+> - `ADVANCED_SURFACE`: the open panel's wrapper (`add-advanced-surface`) carries `.emphasis-frame`, the same two tokens as [§Entry section emphasis (residual)](#entry-section-emphasis-residual) (D-1503).
+> - `PROFILE_LABEL`, `PROFILE_HINT` and `BROWSER_NOTE`: in Browser mode the profile field has the visible label `Profile` tied to the input, the hint "Leave empty to let yt-dlp choose." (`cookie-profile-hint`, named by `aria-describedby`), and the note "Close the browser first." (`cookie-browser-note`) in muted text above Test Cookies (D-1505).
+> - `IDS_APPENDED`: the four new ids follow `error-banner` in the Downloader's id list; the panel's eight ids, their order, what each cookie mode shows, the status slot and the 16 px gap hold. Electron E2E (`ui/tests/e2e/downloader-advanced-affordance.test.ts`) checks the trigger, the panel surface and the texts on the real app, and `downloader-advanced-gap.test.ts` passes unchanged.
+> - AC-172.1 to AC-172.11. Plan `docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/`.
 
 ## Supersession
 

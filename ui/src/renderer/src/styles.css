@@ -9,6 +9,8 @@
   --color-bg-subtle: #6272a4;
   --color-fg: #f8f8f2;
   --color-fg-muted: #bae6fd;
+  --color-emphasis: #323d4a;
+  --color-emphasis-edge: #5e93a3;
 
   --color-accent-cyan: #8be9fd;
   --color-accent-green: #50fa7b;
@@ -86,6 +88,8 @@
   --color-bg-subtle: #d1d5db;
   --color-fg: #1e293b;
   --color-fg-muted: #475569;
+  --color-emphasis: #e8edf2;
+  --color-emphasis-edge: #427c90;
   --color-accent-cyan: #155e75;
   --color-accent-green: #16a34a;
   --color-accent-purple: #6d28d9;
@@ -148,6 +152,13 @@ body,
 .outline-btn:hover {
   background: color-mix(in oklab, var(--color-bg-subtle) 35%, transparent);
   border-color: var(--color-fg-muted);
+}
+
+.emphasis-frame {
+  border: 1px solid var(--color-emphasis-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-emphasis);
+  padding: 0.75rem;
 }
 
 .nav-rail {

@@ -3,10 +3,10 @@
     "name": "downloader",
     "page": "downloader",
     "width": 1091,
-    "height": 330,
+    "height": 343,
     "bytes": {
-      "light": 15510,
-      "dark": 15760
+      "light": 15644,
+      "dark": 16092
     },
     "stepsHash": "9c5795d99f83398cd48fd773e6547252d5f690d45dc95830491b6dfeedb9e397"
   },
@@ -14,10 +14,10 @@
     "name": "transcript",
     "page": "transcript",
     "width": 1091,
-    "height": 217,
+    "height": 230,
     "bytes": {
-      "light": 13766,
-      "dark": 14674
+      "light": 15184,
+      "dark": 15572
     },
     "stepsHash": "a68f37288614161eafff88b92e5c66eac346837b9002c9b12610d6a9081cb37a"
   },
@@ -71,8 +71,8 @@
     "width": 804,
     "height": 645,
     "bytes": {
-      "light": 11402,
-      "dark": 11776
+      "light": 11298,
+      "dark": 11668
     },
     "stepsHash": "3cdb9b2811d3fd3ff15f1852aa92a43e1af18448c4050b851d3d1cea0e78ba6b"
   }

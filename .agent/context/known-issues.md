@@ -3,7 +3,7 @@
 > Auto-generated from `known-issues.yaml` by `tools/issue_triage.py render`.
 > Do not edit manually. Run `uv run python tools/issue_triage.py render` to regenerate.
 
-**Total: 167** — Active: 13 | Mitigated: 2 | Resolved: 150
+**Total: 170** — Active: 12 | Mitigated: 2 | Resolved: 153
 
 ## Active Issues
 
@@ -19,9 +19,8 @@
 | 🟢 | `E2E-TRANSCRIPT-SEAM-RELOAD-FLAKE` | The transcript queue E2E's seam reload failed once with ERR_ABORTED und… | ui | ⬜ open | 2026-11-07 |
 | 🟢 | `CAPTURE-TEXT-PLATE-METRICS-RESIDUAL` | The preview text plate differs from the bake by 1 to 2 px in a few cases | ui | ⬜ open | 2026-11-19 |
 | 🟢 | `TOOLING-RUFF-TOOLS-UNCLEAN` | ruff check and ruff format --check fail over tools/ outside CI's lint s… | agent | ⬜ open | 2026-11-20 |
-| 🟢 | `GUI-ENTRY-SECTIONS-NO-EMPHASIS` | The URL entry of Download and Transcript and the How it works card look… | ui | ⬜ open | 2026-11-26 |
-| 🟢 | `DOWNLOADER-ADVANCED-LOOKS-LIKE-TEXT` | The Downloader's Advanced control looks like plain text, and its open p… | ui | ⬜ open | 2026-11-26 |
-| 🟢 | `DOWNLOADER-COOKIE-PROFILE-UNLABELED` | The browser profile field under the Browser select has no label | ui | ⬜ open | 2026-11-26 |
+| 🟢 | `HELPCARD-TEXT-MUTED-NO-TOKEN` | The How it works card uses a text-muted class that no theme token gener… | ui | ⬜ open | 2026-11-28 |
+| 🟢 | `LIGHT-ERROR-TEXT-BELOW-AA` | Light theme error text on the page colour measures 4.47:1, below 4.5:1 | ui | ⬜ open | 2026-11-28 |
 
 ## Mitigated / Workaround
 
@@ -30,9 +29,9 @@
 | 🟠 | `MCP-ELICITATION-VSCODE-AUTO-DECLINE` | Claude Code VS Code auto-declines MCP elicitation, so USER_CONFIRM neve… | mcp-server | 🟢 mitigated |
 | 🟡 | `TOOLING-SHARED-REGISTRY-COUPLING` | Framework-adoption tests depend on the shared P:/.agent registry and re… | infrastructure | 🟢 mitigated |
 
-## Resolved (150)
+## Resolved (153)
 
-150 issues resolved. Query with `uv run python tools/issue_triage.py list --status resolved`.
+153 issues resolved. Query with `uv run python tools/issue_triage.py list --status resolved`.
 
 ---
 *Managed by `tools/issue_triage.py`. See `known-issues.yaml` for full details including root cause, blast radius, and verification metadata.*

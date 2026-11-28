@@ -1,0 +1,22 @@
+{
+  "ui/tests/unit/layout-primitives.test.ts": "aea3a0a8c6b3b1fa3cf6df970b3e18cb04fc1a5b7a7bf4ed5c772da826ec87d5",
+  "ui/tests/unit/capture-action-row.test.ts": "ac1714b93888c5ace3e52d3e2233de81ae5f8cb4a1b5b08ee5d39621baa959f2",
+  "ui/tests/unit/downloader-page.test.ts": "ca8aa14958e8519883c934c01618754a38a6befb64e12cd8d52d1d1549bcac32",
+  "ui/tests/unit/light-accent-contrast.test.ts": "dacf367966467f53718d4ad6e940e9651d2fc8428cdc0e73e6e5c705840cc6bd",
+  "ui/tests/unit/help-card.test.ts": "31abd2ee7af8059d902c78aa503bd62255bee96cfc3de1147ca331bb5869031d",
+  "ui/tests/unit/help-quick-start.test.tsx": "ef1714bf05089e2d366f1b72b7be15cd378ceaed92322b6507fd259d53333b67",
+  "ui/tests/unit/help-shots-privacy.test.ts": "9168218487ce052fa857da175a9ae3020c48ef906d7af0c59a1e5fcda57d9c45",
+  "ui/tests/unit/transcript-page.behavior.test.ts": "395d62c99ffb1d3b712e2c13c6188c33dcba767e1a98b1509502ba4a6890f7bb",
+  "ui/tests/e2e/downloader-advanced-gap.test.ts": "89dff3d4ec0327ced020d69d4d345e66f6b6965fe9ee7d421babc480076f9fef",
+  "ui/tests/e2e/download-queue.test.ts": "80c9514796289c0fbfaf1dcbf6ac3af81992d43d8e302a1d0e50332d62b4b380",
+  "ui/src/renderer/src/components/ui/Disclosure.tsx": "00201cf7684f7e80ae81dc2f39110d3e364a6b2ddb2c4accdbf11930cc0b4358",
+  "ui/src/renderer/src/components/ui/Button.tsx": "22998c02cbd5127735b878ed50500d1d3cfdb4ee90d1c964fa5942b9fc34732d",
+  "ui/src/renderer/src/components/help/quick-start.json": "fb395367b918165e811ff1f2236a2523bbe90496124f4f4cb2f8f2b3681b2810",
+  "ui/tests/unit/layout-canon.test.ts": "0271b6ae6bd2b23ccf04226cb37b98e9a754b71e645dc841079c601657381fa4",
+  "ui/tests/unit/queue-canon.test.ts": "21092e7167d526d7acf57a00c4bc69b138907b7ddce3399716ace0d0ec31541b",
+  "ui/tests/unit/gui-actions-audit.test.ts": "73f13bbd6df61d98b5126570c24c16b6098e18a8583b51909962b318b671856c",
+  "ui/tests/help-shots/stage.ts": "2da3611dd46fb907dd849c9801ac8e58518d32ffad38a65026ab45114c879a0f",
+  "ui/tests/e2e/electron-app.ts": "7fea46aac13966216a9658bf107272178c138aef42f18e93550592d9f74fd4fa",
+  "tools/e2e_remote.py": "eadd244f4ca81931ec4484b067b8142970ae59a03b66bb1efdf63b59363f4f59",
+  "tools/e2e_host/known-failures.json": "bad67df4b96654ba301db69094be1e6d669b47128f8b2b0b51193f68f4bc6662"
+}

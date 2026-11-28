@@ -1,0 +1,358 @@
+{
+  "ui/src/renderer/src/styles.css": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 270,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 6803
+  },
+  "ui/src/renderer/src/components/help/HelpCard.tsx": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 232,
+    "bom": false,
+    "bytes": 7637
+  },
+  "ui/src/renderer/src/features/downloader/DownloaderPage.tsx": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 784,
+    "bare_lf": 235,
+    "bom": false,
+    "bytes": 36974
+  },
+  "ui/src/renderer/src/features/transcript/TranscriptPage.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 679,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 24003
+  },
+  "ui/src/renderer/src/assets/help/manifest.json": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 79,
+    "bom": false,
+    "bytes": 1711
+  },
+  "ui/tests/unit/entry-emphasis.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/unit/downloader-page.behavior.test.ts": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 2359,
+    "bare_lf": 623,
+    "bom": false,
+    "bytes": 121667
+  },
+  "ui/tests/e2e/entry-emphasis.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/e2e/downloader-advanced-affordance.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/e2e/test-ids.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 553,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 29002
+  },
+  "docs/build-plan/11-page-layout.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 417,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 46948
+  },
+  "docs/build-plan/06-gui.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 1762,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 159726
+  },
+  "ui/tests/unit/layout-primitives.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 372,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 20215
+  },
+  "ui/tests/unit/capture-action-row.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 801,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 36317
+  },
+  "ui/tests/unit/downloader-page.test.ts": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 540,
+    "bare_lf": 15,
+    "bom": false,
+    "bytes": 24011
+  },
+  "ui/tests/unit/light-accent-contrast.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 180,
+    "bom": false,
+    "bytes": 6680
+  },
+  "ui/tests/unit/help-card.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 140,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 6031
+  },
+  "ui/tests/unit/help-quick-start.test.tsx": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 711,
+    "bom": false,
+    "bytes": 30767
+  },
+  "ui/tests/unit/help-shots-privacy.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 136,
+    "bom": false,
+    "bytes": 5832
+  },
+  "ui/tests/unit/transcript-page.behavior.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 664,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 31127
+  },
+  "ui/tests/e2e/downloader-advanced-gap.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 370,
+    "bom": false,
+    "bytes": 14685
+  },
+  "ui/tests/e2e/download-queue.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 1520,
+    "bom": false,
+    "bytes": 68148
+  },
+  "ui/src/renderer/src/components/ui/Disclosure.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 49,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 1667
+  },
+  "ui/src/renderer/src/components/ui/Button.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 73,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 2224
+  },
+  "ui/src/renderer/src/components/help/quick-start.json": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 223,
+    "bom": false,
+    "bytes": 6513
+  },
+  "ui/tests/unit/layout-canon.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 176,
+    "bom": false,
+    "bytes": 8611
+  },
+  "ui/tests/unit/queue-canon.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 289,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 12335
+  },
+  "ui/tests/unit/gui-actions-audit.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 533,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 26384
+  },
+  "ui/tests/help-shots/stage.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 498,
+    "bom": false,
+    "bytes": 18535
+  },
+  "ui/tests/e2e/electron-app.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 196,
+    "bom": false,
+    "bytes": 7617
+  },
+  "tools/e2e_remote.py": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 1716,
+    "bom": false,
+    "bytes": 63940
+  },
+  "tools/e2e_host/known-failures.json": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 8,
+    "bom": false,
+    "bytes": 392
+  },
+  "docs/BUILD_PLAN.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 161,
+    "bom": false,
+    "bytes": 20748
+  },
+  ".agent/context/meu-registry.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 270,
+    "bom": false,
+    "bytes": 60078
+  },
+  ".agent/context/meu-status.yaml": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 4600,
+    "bom": false,
+    "bytes": 166409
+  },
+  ".agent/context/known-issues.yaml": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 6811,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 650924
+  },
+  ".agent/context/known-issues.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 38,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 3037
+  },
+  ".agent/context/current-focus.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 272,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 116385
+  },
+  "docs/execution/metrics.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 115,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 140172
+  },
+  ".agent/context/grouping/2026-11-26-ui-findings-and-auto-update-session-grouping.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 328,
+    "bom": false,
+    "bytes": 36358
+  },
+  "docs/proposals/2026-11-26-entry-emphasis-and-advanced-mockup.html": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 452,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 80199
+  },
+  "docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/implementation-plan.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 614,
+    "bom": false,
+    "bytes": 74473
+  },
+  "docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/task.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 100,
+    "bom": false,
+    "bytes": 73187
+  },
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-plan-critical-review.md": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 4,
+    "bare_lf": 228,
+    "bom": false,
+    "bytes": 32819
+  },
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-implementation-critical-review.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-MEU-171-handoff.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-MEU-172-handoff.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "docs/execution/reflections/2026-11-26-entry-emphasis-and-advanced-reflection.md": {
+    "kind": "absent",
+    "expected": "absent"
+  }
+}

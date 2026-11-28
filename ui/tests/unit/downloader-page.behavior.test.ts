@@ -1552,6 +1552,166 @@ describe('MEU-46 DownloaderPage queue surface', () => {
     await vi.waitFor(() => expect(shown()).toBe('SABR active — quality limited to 360p · checked 09:05:07 · Check SABR does not use cookies'))
     expect(within(host).getByTestId('sabr-status')).toBeVisible()
   })
+  // MEU-172 Advanced affordance (Session 105): start
+  /** The eight Advanced ids in the panel's DOM order (`downloader-advanced-gap.test.ts`). */
+  const MEU172_ADVANCED_IDS = [
+    'sabr-status',
+    'sabr-check-btn',
+    'sabr-force-btn',
+    'sabr-clear-btn',
+    'cookie-browser',
+    'cookie-profile',
+    'cookie-file',
+    'cookie-test-btn',
+  ]
+  /** `DOWNLOADER_TEST_IDS` at the Session 105 baseline; none may be removed or renamed. */
+  const MEU172_BASELINE_IDS = [
+    'downloader-page', 'url-input', 'add-btn', 'queue-list', 'queue-card',
+    'queue-card-primary-action', 'queue-card-kebab', 'queue-card-menu', 'queue-toolbar',
+    'queue-toolbar-start', 'queue-toolbar-pause', 'queue-toolbar-resume',
+    'queue-toolbar-clear-finished', 'queue-toolbar-overflow', 'queue-toolbar-clear-all',
+    'queue-empty-invite', 'queue-empty-invite-action', 'confirm-modal', 'sabr-status',
+    'sabr-check-btn', 'quality-select', 'audio-only', 'audio-format', 'cookie-mode-none',
+    'cookie-mode-browser', 'cookie-mode-file', 'cookie-browser', 'cookie-profile', 'cookie-file',
+    'cookie-test-btn', 'sabr-force-btn', 'sabr-clear-btn', 'sabr-quality-chip',
+    'add-advanced-toggle', 'queue-summary', 'processor-indicator', 'error-banner',
+  ]
+  const MEU172_NEW_IDS = ['add-advanced-surface', 'cookie-profile-hint', 'cookie-browser-note']
+  const MEU172_HINT = 'Leave empty to let yt-dlp choose.'
+  const MEU172_NOTE = 'Close the browser first.'
+  const MEU172_STATUS_CLASS = /^(text-error|text-warning|text-success|text-status-)/
+
+  function meu172Source(relative: string): string {
+    return readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), relative), 'utf8')
+  }
+
+  /** Absent or not visible: a Browser-only element in the None and File modes. */
+  function meu172ExpectNotShown(testId: string): void {
+    const el = within(host).queryByTestId(testId)
+    if (el !== null) {
+      expect(el, testId).not.toBeVisible()
+    }
+  }
+
+  async function meu172Mode(mode: 'none' | 'browser' | 'file'): Promise<void> {
+    await user.click(within(host).getByTestId(`cookie-mode-${mode}`))
+  }
+
+  it('AC-172.1 Advanced is a secondary button with one chevron that follows open and closed', async () => {
+    await renderQueue()
+    const toggle = within(host).getByTestId('add-advanced-toggle')
+    expect(toggle).toHaveClass('btn-secondary')
+    expect(toggle).toHaveTextContent('Advanced')
+    expect(toggle.querySelectorAll('svg')).toHaveLength(1)
+    const chevron = within(toggle).queryByTestId('downloader-add-advanced-chevron')
+    expect(chevron).not.toBeNull()
+    expect(chevron?.contains(toggle.querySelector('svg'))).toBe(true)
+    expect(chevron).toHaveAttribute('data-state', 'closed')
+    await user.click(toggle)
+    expect(within(toggle).getByTestId('downloader-add-advanced-chevron')).toHaveAttribute(
+      'data-state',
+      'open',
+    )
+  })
+
+  it('AC-172.2 the open panel has one framed surface that holds the eight Advanced ids in order', async () => {
+    await renderQueue()
+    await user.click(within(host).getByTestId('add-advanced-toggle'))
+    const surface = within(host).queryByTestId('add-advanced-surface')
+    expect(surface).not.toBeNull()
+    const panel = host.querySelector('#downloader-add-advanced-panel')
+    expect(panel?.children).toHaveLength(1)
+    expect(panel?.children[0]).toBe(surface)
+    expect(surface).toHaveClass('emphasis-frame')
+    const inside = Array.from(surface?.querySelectorAll<HTMLElement>('[data-testid]') ?? [])
+      .map((el) => el.dataset.testid ?? '')
+      .filter((id) => MEU172_ADVANCED_IDS.includes(id))
+    expect(inside).toEqual(MEU172_ADVANCED_IDS)
+    const source = meu172Source('../../src/renderer/src/features/downloader/DownloaderPage.tsx')
+    expect(source.match(/emphasis-frame/g) ?? []).toHaveLength(2)
+  })
+
+  it('AC-172.3 the profile field is labelled Profile with a hint shown in Browser mode only', async () => {
+    await renderQueue()
+    await user.click(within(host).getByTestId('add-advanced-toggle'))
+    await meu172Mode('browser')
+    const profile = within(host).getByTestId('cookie-profile')
+    expect(within(host).queryByLabelText('Profile')).toBe(profile)
+    expect(profile).toHaveAttribute('aria-describedby', 'cookie-profile-hint')
+    const hint = within(host).getByTestId('cookie-profile-hint')
+    expect(hint).toHaveAttribute('id', 'cookie-profile-hint')
+    expect(hint).toHaveTextContent(MEU172_HINT)
+    expect(hint.textContent?.trim()).toBe(MEU172_HINT)
+    expect(hint).toHaveClass('text-sm', 'text-fg-muted')
+    expect(hint).toBeVisible()
+    expect(within(host).getByLabelText('Profile')).toBeVisible()
+    await vi.waitFor(() => expect(requests('/settings/downloader', 'PUT')).toHaveLength(1))
+    for (const [mode, puts] of [
+      ['none', 2],
+      ['file', 3],
+    ] as const) {
+      await meu172Mode(mode)
+      await vi.waitFor(() => expect(requests('/settings/downloader', 'PUT')).toHaveLength(puts))
+      expect(within(host).getByLabelText('Profile'), mode).not.toBeVisible()
+      meu172ExpectNotShown('cookie-profile-hint')
+    }
+  })
+
+  it('AC-172.4 the browser note shows in Browser mode only, between the cookie file and Test Cookies', async () => {
+    await renderQueue()
+    await user.click(within(host).getByTestId('add-advanced-toggle'))
+    await meu172Mode('browser')
+    const note = within(host).queryByTestId('cookie-browser-note')
+    expect(note).not.toBeNull()
+    expect(note?.textContent?.trim()).toBe(MEU172_NOTE)
+    expect(note).toHaveClass('text-sm', 'text-fg-muted')
+    expect(note?.tagName).toBe('P')
+    expect(note).toBeVisible()
+    const file = within(host).getByTestId('cookie-file')
+    const test = within(host).getByTestId('cookie-test-btn')
+    expect(file.compareDocumentPosition(note as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect((note as Node).compareDocumentPosition(test) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    await vi.waitFor(() => expect(requests('/settings/downloader', 'PUT')).toHaveLength(1))
+    for (const [mode, puts] of [
+      ['none', 2],
+      ['file', 3],
+    ] as const) {
+      await meu172Mode(mode)
+      await vi.waitFor(() => expect(requests('/settings/downloader', 'PUT')).toHaveLength(puts))
+      meu172ExpectNotShown('cookie-browser-note')
+    }
+  })
+
+  it('AC-172.5 no element inside the Advanced surface carries a status text class in any cookie mode', async () => {
+    await renderQueue()
+    await user.click(within(host).getByTestId('add-advanced-toggle'))
+    const surface = within(host).queryByTestId('add-advanced-surface')
+    expect(surface).not.toBeNull()
+    let puts = 0
+    for (const mode of ['browser', 'file', 'none'] as const) {
+      await meu172Mode(mode)
+      puts += 1
+      await vi.waitFor(() => expect(requests('/settings/downloader', 'PUT')).toHaveLength(puts))
+      const status = Array.from(surface?.querySelectorAll<HTMLElement>('*') ?? []).filter(
+        (el) =>
+          el.hasAttribute('data-tone') ||
+          Array.from(el.classList).some((name) => MEU172_STATUS_CLASS.test(name)),
+      )
+      expect(status.map((el) => `${mode}: ${el.outerHTML.slice(0, 80)}`)).toEqual([])
+    }
+  })
+
+  it('AC-172.6 the three new ids join both id lists and no baseline id is removed', async () => {
+    const { DOWNLOADER_TEST_IDS } = await import(
+      '../../src/renderer/src/features/downloader/DownloaderPage'
+    )
+    const ids: readonly string[] = DOWNLOADER_TEST_IDS
+    expect(MEU172_NEW_IDS.filter((id) => !ids.includes(id))).toEqual([])
+    expect(MEU172_BASELINE_IDS.filter((id) => !ids.includes(id))).toEqual([])
+    const registry = meu172Source('../e2e/test-ids.ts')
+    expect(MEU172_NEW_IDS.filter((id) => !registry.includes(`'${id}'`))).toEqual([])
+  })
+  // MEU-172 Advanced affordance (Session 105): end
 })
 
 // ---------------------------------------------------------------------------

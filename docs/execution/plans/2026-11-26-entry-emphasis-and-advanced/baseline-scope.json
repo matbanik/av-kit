@@ -1,0 +1,91 @@
+{
+  "ui/src/renderer/src/styles.css": "c7569f79dc2630b1bcc2ff2be500da41a6a1f5f4423b4231ecf5e754f3127dca",
+  "ui/src/renderer/src/components/help/HelpCard.tsx": "0f8f65032a5bdb037bd2c5259af25745a83658e14f41d2f85b2696620f7c6e09",
+  "ui/src/renderer/src/features/downloader/DownloaderPage.tsx": "9b50113d1142fe6c17d1ffede7658342847361952c3111c861fe7d771fa52041",
+  "ui/src/renderer/src/features/transcript/TranscriptPage.tsx": "608375b2baa7776b4f0146b6167844817f657b3daca12e1843a20d8fab11407d",
+  "ui/src/renderer/src/assets/help/manifest.json": "369b7756cc1d6e82e149c3b93b59d088d80c21a7d70349dbb0efdcbe3e50ec27",
+  "ui/tests/unit/downloader-page.behavior.test.ts": "8f052f4cda4048c916cf87487e50265d2d4d166cb9e867cfa66eef59816e7479",
+  "ui/tests/e2e/test-ids.ts": "91befef0e97c77c82a99f00074360e778b7ace05cd521abb304b99f94f7802f8",
+  "docs/build-plan/11-page-layout.md": "ad9ad09013a17b0f5b51a5a23c411490b8b2b68d841f5100161ab9959f24be79",
+  "docs/build-plan/06-gui.md": "deada132703e88457cff035047456bc64fd1d770b41ee13b29728846398d7222",
+  "ui/tests/unit/layout-primitives.test.ts": "aea3a0a8c6b3b1fa3cf6df970b3e18cb04fc1a5b7a7bf4ed5c772da826ec87d5",
+  "ui/tests/unit/capture-action-row.test.ts": "ac1714b93888c5ace3e52d3e2233de81ae5f8cb4a1b5b08ee5d39621baa959f2",
+  "ui/tests/unit/downloader-page.test.ts": "ca8aa14958e8519883c934c01618754a38a6befb64e12cd8d52d1d1549bcac32",
+  "ui/tests/unit/light-accent-contrast.test.ts": "dacf367966467f53718d4ad6e940e9651d2fc8428cdc0e73e6e5c705840cc6bd",
+  "ui/tests/unit/help-card.test.ts": "31abd2ee7af8059d902c78aa503bd62255bee96cfc3de1147ca331bb5869031d",
+  "ui/tests/unit/help-quick-start.test.tsx": "ef1714bf05089e2d366f1b72b7be15cd378ceaed92322b6507fd259d53333b67",
+  "ui/tests/unit/help-shots-privacy.test.ts": "9168218487ce052fa857da175a9ae3020c48ef906d7af0c59a1e5fcda57d9c45",
+  "ui/tests/unit/transcript-page.behavior.test.ts": "395d62c99ffb1d3b712e2c13c6188c33dcba767e1a98b1509502ba4a6890f7bb",
+  "ui/tests/e2e/downloader-advanced-gap.test.ts": "89dff3d4ec0327ced020d69d4d345e66f6b6965fe9ee7d421babc480076f9fef",
+  "ui/tests/e2e/download-queue.test.ts": "80c9514796289c0fbfaf1dcbf6ac3af81992d43d8e302a1d0e50332d62b4b380",
+  "ui/src/renderer/src/components/ui/Disclosure.tsx": "00201cf7684f7e80ae81dc2f39110d3e364a6b2ddb2c4accdbf11930cc0b4358",
+  "ui/src/renderer/src/components/ui/Button.tsx": "22998c02cbd5127735b878ed50500d1d3cfdb4ee90d1c964fa5942b9fc34732d",
+  "ui/src/renderer/src/components/help/quick-start.json": "fb395367b918165e811ff1f2236a2523bbe90496124f4f4cb2f8f2b3681b2810",
+  "ui/tests/unit/layout-canon.test.ts": "0271b6ae6bd2b23ccf04226cb37b98e9a754b71e645dc841079c601657381fa4",
+  "ui/tests/unit/queue-canon.test.ts": "21092e7167d526d7acf57a00c4bc69b138907b7ddce3399716ace0d0ec31541b",
+  "ui/tests/unit/gui-actions-audit.test.ts": "73f13bbd6df61d98b5126570c24c16b6098e18a8583b51909962b318b671856c",
+  "ui/tests/help-shots/stage.ts": "2da3611dd46fb907dd849c9801ac8e58518d32ffad38a65026ab45114c879a0f",
+  "ui/tests/e2e/electron-app.ts": "7fea46aac13966216a9658bf107272178c138aef42f18e93550592d9f74fd4fa",
+  "tools/e2e_remote.py": "eadd244f4ca81931ec4484b067b8142970ae59a03b66bb1efdf63b59363f4f59",
+  "tools/e2e_host/known-failures.json": "bad67df4b96654ba301db69094be1e6d669b47128f8b2b0b51193f68f4bc6662",
+  "docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/implementation-plan.md": "7f1e52625b636f706c922b1c7ca8a8e0bf8c4e967a56769baef53039ad3fe02a",
+  "docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/task.md": "7a436fe5373977e6bd26d075819a43fab3d29019883ac2edfe716db91769f218",
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-plan-critical-review.md": "18be23c85b5c82321780cb834606b0a9111738200520bb5321106a00ce90b1ac",
+  "ui/src/renderer/src/assets/help/capture-dark.webp": "5402adcb6550a996a5732e655ae92488b900efb37c5347ecb63c3d65463d87a1",
+  "ui/src/renderer/src/assets/help/capture-light.webp": "bb2f9a86d406693dff27953ab63f78bf11796d8da860b1fb87ca1f3940f81e42",
+  "ui/src/renderer/src/assets/help/convert-dark.webp": "9de9fb0af083feeba7b9db5314fc281ce7444df7c74a507f0a48f43243881141",
+  "ui/src/renderer/src/assets/help/convert-light.webp": "eb09fd7153881c723bdec5cfa533e68364a6f3071a81387c039ae4a60049713c",
+  "ui/src/renderer/src/assets/help/downloader-dark.webp": "744565ec54c277a08eebb34fd0c2c06490620679a57272104728fc53058607fe",
+  "ui/src/renderer/src/assets/help/downloader-light.webp": "64feec3209647dc2e4655836e2c1fa4460ca4cf4e6c23ebc5a47bc58a30dc07f",
+  "ui/src/renderer/src/assets/help/settings-download-dark.webp": "0c703c04b21ce61cf569c310694a703ba819ce09a038071edc7c905ffcdbf78f",
+  "ui/src/renderer/src/assets/help/settings-download-light.webp": "34ef25ca6e027282d671fd721cc0e9e633764ab5c5b841174ecdc07f112f5d40",
+  "ui/src/renderer/src/assets/help/settings-setup-dark.webp": "3a74dbb905fa3ce05c4ca193a90070de8a3be23a40daea57d0040f76d749be90",
+  "ui/src/renderer/src/assets/help/settings-setup-light.webp": "0ba207912e535f3b87a4fd11c7eb4337eda5f2fdc356b80dd702fad7bd45e31d",
+  "ui/src/renderer/src/assets/help/transcript-dark.webp": "354c89640d2c19e33942534cc7bb45b07632a5359b0b4a8c0632b45b7f5521fd",
+  "ui/src/renderer/src/assets/help/transcript-light.webp": "790b6eb4c10d4f53fba9d179aedb870c1b2acf2865558a93c153b6bfde3080a0",
+  "ui/src/renderer/src/assets/help/tts-dark.webp": "166308d06b2d2b4749d468a304a47b3f5ab066a3fd5f6bcf056b840c75f94a27",
+  "ui/src/renderer/src/assets/help/tts-light.webp": "7d5472cc1b4b3668a766cff5a6674cf40cbcb7e0551590be139ff0ecb9db1bab",
+  "ui/tests/unit/entry-emphasis.test.ts": "absent",
+  "ui/tests/e2e/entry-emphasis.test.ts": "absent",
+  "ui/tests/e2e/downloader-advanced-affordance.test.ts": "absent",
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-implementation-critical-review.md": "absent",
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-MEU-171-handoff.md": "absent",
+  ".agent/context/handoffs/2026-11-26-entry-emphasis-and-advanced-MEU-172-handoff.md": "absent",
+  "docs/execution/reflections/2026-11-26-entry-emphasis-and-advanced-reflection.md": "absent",
+  "docs/BUILD_PLAN.md": {
+    "kind": "shared",
+    "sha256": "614a09333b547f85e0b330d3ee3bc91f6a5a1b05bb6f99daab382565fc9de825"
+  },
+  ".agent/context/meu-registry.md": {
+    "kind": "shared",
+    "sha256": "ea6381c4c1560ca3448aad68dd92fff778b323c9f651cc1b35742e87dd21c297"
+  },
+  ".agent/context/meu-status.yaml": {
+    "kind": "shared",
+    "sha256": "3172d55b43bdba3a51c83ac95d05eeef1437ee0fda4fc4b0927c5352de27766c"
+  },
+  ".agent/context/known-issues.yaml": {
+    "kind": "shared",
+    "sha256": "3fc31eee6c436c4b0ff74e186cbeb3ebee450c3a65844464e45b32ec6b2fa8b9"
+  },
+  ".agent/context/known-issues.md": {
+    "kind": "shared",
+    "sha256": "788a8943ababf86f5effa129e35572af7942cae922529f2bc4994daf0f071bcb"
+  },
+  ".agent/context/current-focus.md": {
+    "kind": "shared",
+    "sha256": "116a2dbaea6445d6d0378cac850071b4d6e063b8ba93bfc1997ee39be661c1b3"
+  },
+  "docs/execution/metrics.md": {
+    "kind": "shared",
+    "sha256": "6284e0bf2ef0ca33f086d8d674815b0f3d6f8a4606c393fdd00b4aab3535f277"
+  },
+  ".agent/context/grouping/2026-11-26-ui-findings-and-auto-update-session-grouping.md": {
+    "kind": "shared",
+    "sha256": "cfaffd7d138f89dae043543f228236163f6ff385fd2eb11ab5d70e0ac92a47a1"
+  },
+  "docs/proposals/2026-11-26-entry-emphasis-and-advanced-mockup.html": {
+    "kind": "shared",
+    "sha256": "9639dca6c04fbadc188d2c7c132a780fec2f852f8d786b5d0616edda6bc6be9c"
+  }
+}
