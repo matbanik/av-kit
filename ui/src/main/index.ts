@@ -5,9 +5,10 @@ import { join } from 'node:path'
 
 import Store from 'electron-store'
 import electronUpdater from 'electron-updater'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeImage, shell } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeImage, shell } from 'electron'
 
 import { appIconPath } from './app-icon'
+import { installAppMenu } from './app-menu'
 import { createAppUpdater, updateSeam, type AppUpdaterController, type UpdaterLike } from './app-updater'
 import { recordE2eShell } from './e2e-shell'
 import { writePngToClipboard } from './clipboard-image'
@@ -556,6 +557,8 @@ export async function boot(): Promise<void> {
     },
   })
   mainWindow = window
+  // MEU-179: Help gains About av-kit and Check for updates; the controller is read at click time.
+  installAppMenu(Menu, { window, updater: () => deps.appUpdater })
   window.on('close', (event) => {
     uiStore.set('window.bounds', window.getBounds())
     if (process.env.AVKIT_E2E === '1') {

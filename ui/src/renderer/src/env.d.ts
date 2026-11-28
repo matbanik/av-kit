@@ -87,6 +87,7 @@ declare global {
       updateCheck?: () => Promise<unknown>
       updateInstall?: () => Promise<unknown>
       onUpdateState?: (cb: (state: unknown) => void) => () => void
+      onMenuOpenUpdates?: (cb: () => void) => () => void
     }
   }
 }

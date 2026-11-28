@@ -29,6 +29,7 @@ const API_KEYS = [
   'updateCheck',
   'updateInstall',
   'onUpdateState',
+  'onMenuOpenUpdates',
   'pasteCaptureImage',
 ] as const
 
@@ -100,6 +101,15 @@ export function exposePreload(): void {
       ipcRenderer.on('update-state-changed', listener)
       return () => {
         ipcRenderer.removeListener('update-state-changed', listener)
+      }
+    },
+    onMenuOpenUpdates: (cb: () => void) => {
+      const listener = () => {
+        cb()
+      }
+      ipcRenderer.on('menu-open-updates', listener)
+      return () => {
+        ipcRenderer.removeListener('menu-open-updates', listener)
       }
     },
   })

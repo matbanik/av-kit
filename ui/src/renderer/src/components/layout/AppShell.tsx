@@ -8,6 +8,7 @@ import {
   HELP_EVENTS,
 } from '../../features/settings/settings-commands'
 import { TRANSCRIPT_COMMANDS, TRANSCRIPT_EVENTS } from '../../features/transcript/transcript-commands'
+import { useMenuOpenUpdates } from '../../features/settings/updates-open'
 import { TTS_COMMANDS, TTS_EVENTS } from '../../features/tts/tts-commands'
 import { useBackendLogs } from '../../hooks/useBackendLogs'
 import { usePersistedState } from '../../hooks/usePersistedState'
@@ -65,6 +66,7 @@ export function AppShell({ children }: AppShellProps) {
   const [consoleExpanded, setConsoleExpanded] = usePersistedState('ui.panel.console.expanded', false)
   const logs = useBackendLogs(consoleOpen)
   const themeSettled = useSyncDocumentTheme()
+  useMenuOpenUpdates()
   // Every registry chord, bound once (SHELL_WIRING). A stateful chord fires only
   // while its page publishes it enabled (COMMAND_STATE); no record fails closed.
   const shortcutHandler = useMemo(

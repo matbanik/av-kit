@@ -48,6 +48,9 @@ export const RENDERER_TO_MAIN_CHANNELS = [
 /** UPDATE_IPC's main-to-renderer push: the controller's state after each change. */
 export const UPDATE_STATE_CHANNEL = 'update-state-changed'
 
+/** MEU-179 MENU_PUSH_CHANNEL: the menu's Check for updates asks the renderer to open the Updates card. */
+export const MENU_OPEN_UPDATES_CHANNEL = 'menu-open-updates'
+
 export const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const
 export const COPY_IMAGE_MAX_BYTES = 64 * 1024 * 1024
 export const IMAGE_DECODE_ERROR = 'image could not be decoded'

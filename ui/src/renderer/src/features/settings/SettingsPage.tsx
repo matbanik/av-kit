@@ -58,6 +58,7 @@ import { revealSection, SettingsRail } from './SettingsRail'
 import { sectionFrameProps } from './settings-section-frame'
 import { StartAtSignInControl } from './StartAtSignInControl'
 import { UpdatesCard } from './UpdatesCard'
+import { OPEN_UPDATES_EVENT, takeHeldOpenUpdates } from './updates-open'
 import { useTailSpacer } from './settings-tail-spacer'
 import { SETTINGS_ERROR_EVENT, useSettingsPage } from './useSettingsPage'
 
@@ -443,6 +444,28 @@ export function SettingsPage() {
       window.removeEventListener(SETTINGS_ERROR_EVENT, onSettingsError)
     }
   }, [depsQuery, readinessQuery])
+
+  // MEU-179 OPEN_UPDATES: the menu's Check for updates reveals the Updates card, through the event
+  // while this page is mounted, or once on mount for a request held from another page.
+  useEffect(() => {
+    const revealUpdates = () => {
+      const updates = pageRef.current?.querySelector<HTMLElement>('[data-settings-section="updates"]') ?? null
+      if (updates !== null) {
+        revealSection(updates)
+      }
+    }
+    const onOpenUpdates = (event: Event) => {
+      event.preventDefault()
+      revealUpdates()
+    }
+    window.addEventListener(OPEN_UPDATES_EVENT, onOpenUpdates)
+    if (takeHeldOpenUpdates()) {
+      revealUpdates()
+    }
+    return () => {
+      window.removeEventListener(OPEN_UPDATES_EVENT, onOpenUpdates)
+    }
+  }, [])
 
   const ffmpegAvailable = depsQuery.data?.ffmpeg?.available ?? false
   const readiness = readinessQuery.data

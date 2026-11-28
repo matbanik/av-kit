@@ -460,6 +460,35 @@ Two residual MEUs from Mat's request of 2026-11-26 for an update from inside the
 > - AC-174.1 to AC-174.21; plan decisions D-1540 to D-1554, and the execution decisions in the MEU-174 handoff. Users get the updater with the first release that carries the feed files, which is Mat's step.
 > - Plan `docs/execution/plans/2026-11-26-app-auto-update/`.
 
+## Residuals registered 2026-11-28
+
+One residual MEU from Mat's question of 2026-11-28 (grouping `.agent/context/grouping/2026-11-28-dev-runtime-and-ui-polish-session-grouping.md`, Session 107 `runtime-and-app-menu`).
+
+<a id="app-menu-update-entry-residual"></a>
+
+### App menu update entry (residual)
+
+> **MEU-179.** From `APP-MENU-NO-UPDATE-ENTRY` (triage D-1605). Mat (2026-11-28): "What happened to the udpdate feature? I don't see any update option. Usuaull it should be next to the Window dropdown menu in About dropdown". The main process sets no application menu, so Electron's default File, Edit, View, Window and Help menus show, and Help holds Electron's own links. The updater of [§In-app update (residual)](#in-app-update-residual) is reached only through Settings > Updates.
+
+| Rule | Contract | Source |
+|------|----------|--------|
+| Menu | av-kit sets its own application menu. It keeps Electron's default File, Edit, View and Window menus by their roles, with their accelerators (copy and paste, reload, developer tools, zoom). Help is replaced. | Local Canon: triage D-1605 |
+| Help | Help holds `About av-kit`, which shows the app's name and version, and `Check for updates`. Electron's default Help links go. | Human-approved: Mat 2026-11-28, for an update entry in a menu next to Window; Local Canon: D-1605, for the item names |
+| Check | `Check for updates` runs the same check as Check now in Settings > Updates, through the updater controller (`UPDATE_IPC` `update-check`, D-1548). In an unpackaged run it follows the card's disabled state. | Local Canon: [§In-app update (residual)](#in-app-update-residual); D-1605 |
+| Result | The entry opens Settings at the Updates card, where the check's status shows. How About shows its text (a dialog or the card) is chosen at plan time. | Local Canon: D-1605; plan-time |
+| Chords | No accelerator of the menu takes a key of the app's own shortcuts; F1 stays the app's help. | Local Canon: [06 §Common shortcuts (residual)](06-gui.md#common-shortcuts-residual) |
+| Scope | The capture tray menu is unchanged. The entry does not depend on the first feed release (D-1543 and D-1544 are Mat's). | Local Canon: D-1605 |
+| Tests | Unit: the menu template holds the four roles and the two Help items, and the check item's state follows the controller. Electron E2E on the real app: the application menu has the items, and clicking Check for updates opens the Updates card with the dev run's disabled state. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
+
+> **Delivered (Session 107); its Electron E2E has not run.**
+> - `APP_MENU_TEMPLATE` and `TRAY_UNCHANGED`: `ui/src/main/app-menu.ts` sets the application menu once, after the main window exists: File, Edit, View and Window by role, then Help with About av-kit and Check for updates, neither with an accelerator. The capture tray menu keeps its bytes.
+> - `MENU_CHECK`: Check for updates brings the main window forward, opens Settings at the Updates card and calls the controller's `check()`, the call `update-check` makes. A `disabled` or busy controller keeps its state (D-1625).
+> - `MENU_ABOUT`: About av-kit shows a message box with `av-kit` and `Version <version>` (D-1624).
+> - `MENU_PUSH_CHANNEL` and `OPEN_UPDATES`: the push `menu-open-updates` reaches the renderer through `onMenuOpenUpdates`. Settings reveals the Updates card, or, when the push came from another page, takes the request once on mount (D-1626).
+> - The unit tests AC-179.1 to AC-179.7 pass. The Electron E2E spec (AC-179.8) is written and has not run, because the E2E host refused its Node version precondition (task.md B-6 and B-9). `APP-MENU-NO-UPDATE-ENTRY` stays open, and MEU-179 stays `pending` until it passes.
+> - Plan decisions D-1624 to D-1626, and the execution decisions in the MEU-179 handoff.
+> - Plan `docs/execution/plans/2026-11-28-runtime-and-app-menu/`.
+
 ---
 
 ## Platforms
