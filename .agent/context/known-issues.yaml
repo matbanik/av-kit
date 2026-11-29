@@ -42,12 +42,12 @@ issues:
     root_cause: tests/tooling/test_framework_adoption.py runs the live P:/.agent/tools/resolve_model.py with AGENT_MODEL_REGISTRY_HOME=P:/.agent (lines ~317-498, 800, 867). av-kit's tracked overlay .agent/model-registry.local.json pins validated_against to the global registry hash, so any edit to P:/.agent/model-registry.json made for another project (e.g. the 2026-09-29 zorivest gpt-6.1 bump) makes the resolver refuse the overlay (overlay_not_validated) and fails py-tests until the overlay is revalidated. Found by Session 26 WINDOWS_GATE attempt 6.
     blast_radius: 'Any av-kit Windows gate after a shared-registry change fails py-tests until av-kit''s overlay is revalidated; the product is unaffected. Session 26 revalidated the overlay (A17). It recurred in Session 30 (LOCAL_SEQUENCE attempt 3, registry b06d7cda… → ad9a09de…; revalidated under A-12, 2026-10-07), so severity is raised to medium. Durable fix: give these tests a fixture registry home (a snapshot of the resolver contract plus a registry) so the gate no longer depends on machine-level state, keeping one opt-in live check. RECURRED 2026-10-09 (third time): the Codex scoping-review dispatch for the 2026-10-09 grouping stopped before any provider call with overlay_not_validated (overlay records ad9a09de…, registry in use a7c95972…). Revalidating rewrites .agent/model-registry.local.json, which is in Session 30''s GATED_PATHS, so it waits for Session 30''s approval; the next av-kit WINDOWS_GATE will also fail py-tests until then.'
     verification:
-      last_checked: '2026-11-20'
-      method: 'Session 97 handoff: final H1-2 gate py-tests (C:/Temp/av-kit/e2e-host-parity receipts)'
-      result: Python 3,301 passed; no overlay_not_validated in Sessions 95 to 97
+      last_checked: '2026-11-28'
+      method: search for overlay_not_validated in .agent/context/handoffs/2026-11-2*.md and docs/execution/plans/2026-11-2*/ (triage 2026-11-28)
+      result: 'no hit: no machine registry bump redded the adoption tests in Sessions 98 to 108'
     resolution_path: 'Mitigated in Session 76 on 2026-11-15 (plan docs/execution/plans/2026-11-15-tooling-test-hermeticity): the adoption tests are hermetic. They resolve against a tracked fixture registry home (tests/tooling/fixtures/registry-home) and a byte copy of the dispatch wrapper, so a machine registry bump no longer reds them. Residual, kept by design (D-912): a machine registry bump still reds tests/tooling/test_hdp_expert_pass.py::test_ac_10_compiled_registry_is_current_and_adds_only_the_peer_reviewer until the overlay is revalidated, because the wrapper refuses the same stale stamp.'
     category: TECH-DEBT
-    priority: P2
+    priority: P4
     related: []
     meu_links: []
     enrichment:
@@ -69,7 +69,25 @@ issues:
             engine: none
             sources: []
           reasoning: Three recurrences in three weeks, each blocking a gate or a dispatch for reasons outside av-kit. Two-way.
-    notes: 'Triage 2026-11-20: no recurrence in Sessions 95 to 97. The D-912 residual rides the next change to that file.'
+        - id: D-1702
+          stage: triage
+          question: The issue is mitigated with a residual kept by design, yet it is still P2 from D-70. Which priority?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: P4, TECH-DEBT, not grouped. The D-912 residual still rides the next change to test_hdp_expert_pass.py.
+          source_tag: Local Canon
+          precedents:
+            - D-70 (P2, set before the Session 76 mitigation)
+            - D-912 (the residual kept by design)
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage'' (second pass of the day). Options: (A) P4; (B) keep P2; (C) resolve it. D-70 raised it to P2 to get the fixture registry built, and Session 76 built it. B ranks finished work above open defects in every bucket. C would drop the D-912 residual, which still reds one test on a registry bump. M items: none. Two-way.'
+    notes: |-
+      Triage 2026-11-20: no recurrence in Sessions 95 to 97. The D-912 residual rides the next change to that file.
+
+      Triage 2026-11-28 (D-1702): P2 to P4. Mitigated since Session 76; the D-912 residual is kept by design and rides the next change to that file. No recurrence through Session 108.
   - id: TTS-MODEL-MANAGE-AFFORDANCE
     title: TTS 'Manage' disclosure hides model selection; Get/Load/Unload should follow a selected model's state
     severity: medium
@@ -2002,6 +2020,8 @@ issues:
       Triage 2026-11-18: anthropics/claude-code#98256 is still open (last updated 2026-11-13). DIALOG_FALLBACK stays.
 
       Triage 2026-11-20: anthropics/claude-code#98256 is still open (last updated 2026-11-20). DIALOG_FALLBACK stays (D-232).
+
+      Triage 2026-11-28: anthropics/claude-code#98256 is still open (gh issue view: OPEN, updated 2026-11-22). Stays UPSTREAM P3; DIALOG_FALLBACK stays.
     verification:
       last_checked: '2026-11-20'
       method: gh api repos/anthropics/claude-code/issues/98256 (read only; C:/Temp/av-kit/triage-1120b/upstream.txt)
@@ -2282,13 +2302,15 @@ issues:
       - MEU-74
       - MEU-98
     verification:
-      last_checked: '2026-11-20'
-      method: where espeak-ng; Program Files and Program Files (x86) eSpeak NG folders (C:/Temp/av-kit/triage-1120b/espeak.txt)
-      result: 'absent: espeak-ng not on PATH and neither install folder exists; AC-74.11 still not run'
+      last_checked: '2026-11-28'
+      method: which espeak-ng and the Program Files eSpeak NG folder on the dev PC (triage 2026-11-28)
+      result: 'absent: espeak-ng is not on PATH and the install folder does not exist; AC-74.11 still not run'
     notes: |-
       Triage 2026-11-04: Blocked on Mat installing eSpeak NG 1.52 and running AC-74.11 in the dev app; Session 42's row 10 then turns [x].
 
       Triage 2026-11-20: eSpeak NG is still not installed on the dev PC. Stays BLOCKED P3 on Mat's install (D-230).
+
+      Triage 2026-11-28 (D-1701): stays BLOCKED P3, now on the eSpeak NG install alone. Once eSpeak NG 1.52 is installed on a host a session can use, that session runs AC-74.11 as a scripted live check in its gate (one Spanish and one French voice through the real espeak-ng CLI), not as a dev-app run by Mat.
     enrichment:
       questions_asked: []
       answers: []
@@ -2306,6 +2328,21 @@ issues:
             engine: none
             sources: []
           reasoning: D-100 already made this a local evidence stage. Two-way.
+        - id: D-1701
+          stage: triage
+          question: AC-74.11 waits on Mat installing eSpeak NG and running it in the dev app. Does that route stand?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: Partly. Stays BLOCKED P3, but only on the install; the run itself becomes a scripted live check that a session runs in its gate, not a manual dev-app run by Mat.
+          source_tag: Local Canon
+          precedents:
+            - D-230 (BLOCKED P3 on the install and AC-74.11)
+            - 'Mat 2026-11-16: ''This should be done with framework and scripts!'' (scripted checks, not human checks)'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage'' (second pass of the day). Options: (A) keep D-230''s route, Mat installs and runs AC-74.11 by hand; (B) narrow the block to the install and script the run; (C) drop to DEFER P4. Mat''s 2026-11-16 words rule out handing him a manual app check that a script can observe, and a script can drive the real CLI through the TTS service. Installing software on a machine is still Mat''s. C would hide a path whose voices are listed as available when espeak-ng is found. M items: none. Two-way.'
       decided_by: agent
   - id: FFMPEG-PIN-URL-404
     title: The pinned BtbN FFmpeg release URL returns 404
@@ -2928,9 +2965,10 @@ issues:
     root_cause: 'hypothesis: under host load (other agent sessions starting their MCP servers) an Electron launch or close in capture-inbox.test.ts stalls past the 60 s test timeout, and Playwright then cannot tear the worker down. No assertion or locator step fails. Not reproduced in isolation; unexplained.'
     blast_radius: ui/tests/e2e/capture-inbox.test.ts in the full Electron run (AC-67.24 and AC-67.35 seen). A miss fails the fail-fast session gate at ui-electron, so the run has to be repeated.
     verification:
-      last_checked: '2026-11-20'
-      method: 'Session 98''s four full runs: the mini-air main stages r20261120T215925Z-9ac9adc and r20261120T230628Z-ef4842e (237 of 237, flaky 0, each), the dev-PC row-7b full run and the final gate''s dev-PC full run (237 of 237 each); .agent/context/handoffs/2026-11-20-e2e-clipboard-specs-handoff.md'
-      result: no launch or teardown hang and no flaky result in four more full runs of 237 on two hosts
+      last_checked: '2026-11-28'
+      method: 19 remote full runs from r20261121T044121Z-3b7b4ac to r20261129T031842Z-10ca8eb (14 on the mini-air, 5 on DELL-7020; C:/Temp/av-kit/2026-11-28-triage-b/main-results.txt and main-failures.txt)
+      result: flaky 0 in every run; each unexpected test is a planned Red row, the Session 106 install-stage rows or a DELL-7020 host row; no launch or teardown hang
+      evidence_file: C:/Temp/av-kit/2026-11-28-triage-b/main-failures.txt
     category: MONITORING
     priority: P4
     related:
@@ -2951,6 +2989,8 @@ issues:
       Triage 2026-11-20 (D-1263): stays MONITORING P4. Five more clean full runs (four on the mini-air, one on the dev PC) since D-1197, none with the hang. D-1197's reopen rule stands.
 
       Triage 2026-11-20 (second pass): four more clean full runs in Session 98. D-1197's reopen rule stands.
+
+      Triage 2026-11-28 (second pass): 19 more full runs on two hosts with no hang. D-1197's reopen rule stands.
     enrichment:
       questions_asked: []
       answers: []
@@ -3631,14 +3671,15 @@ issues:
     title: AC-88.12's clipboard primer read an empty clipboard for 5 s once
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-04'
     root_cause: Not established. primeTransparentClipboard in ui/tests/e2e/capture-filmstrip-actions.test.ts writes the image once and then polls the read. In H1-2 attempt 4 the read stayed empty until the 5 s poll ended. The clipboard is shared with the whole desktop, and Mat was using the PC during that run, so another program replacing it is one candidate. Nothing tested that.
     blast_radius: One failure in H1-2 attempt 4, the first test of that run. It passed in attempts 2, 3, 5 and 6 and 8 of 8 repeats after ECN-9. A failure here stops a gate at ui-electron and costs a rerun. The primer is a precondition of the test, so it says nothing about the product.
     verification:
-      last_checked: '2026-11-21'
-      method: 'Session 100''s gated stage on the mini-air: r20261121T044121Z-3b7b4ac (edc-run-8-check.txt, summary.json gated object) and edc-gated-count-8.txt (D-1301 tally)'
-      result: 'outcome run, reason no-remote-session, primer=2/2, other=3/3; the primer did not fail; d1301 tally: 3 of 5 from r20261120T215925Z-9ac9adc -> open'
+      last_checked: '2026-11-28'
+      method: Session 100's gated-count.py (docs/execution/plans/2026-11-20-e2e-devpc-clipboard/gated-count.py) over every remote run folder after r20261121T044121Z-3b7b4ac, in run order, from Session 100's tally of 3 (C:/Temp/av-kit/2026-11-28-triage-b/d1301-recount.txt; run list C:/Temp/av-kit/2026-11-28-triage-b/gated-tally.txt)
+      result: 'mini-air: 10 more gated stages with outcome run, primer 2/2 and other 3/3, and 3 skipped-connected stages that do not count; the bar of 5 was reached at r20261127T170013Z-02ecd38 and the mini-air tally is 13. DELL-7020: 2 gated stages with primer 2/2 (r20261129T030635Z-2bc0d84, r20261129T031842Z-10ca8eb), not needed for the bar. No primer failure in any run.'
+      evidence_file: C:/Temp/av-kit/2026-11-28-triage-b/d1301-recount.txt
     category: MONITORING
     priority: P4
     related:
@@ -3649,6 +3690,8 @@ issues:
       Triage 2026-11-20 (D-1262): stays MONITORING P4, a watch item of Session 98. Its spec has run in no gate since Session 91, so 'not seen again' says nothing; Session 98 runs AC-88.12 on the mini-air again, and a primer failure there reopens this with that run's receipts. Close it only after AC-88.12 has passed in repeated gated runs.
 
       Triage 2026-11-20 (D-1301): stays MONITORING P4 with a close bar. Close it once five gated runs with outcome run and 2 of 2 expected have passed with no primer failure, counted from r20261120T215925Z-9ac9adc; two have passed so far, and Session 100's acceptance run adds one. A skipped or voided gated stage does not count either way.
+
+      Triage 2026-11-28 (D-1700): resolved. Sessions 101 to 106 ran ten more mini-air gated stages that no session counted; Session 100's gated-count.py counts them all. The MEU-176 handoff left open whether a DELL-7020 record counts; the bar is met on the mini-air alone, so that question is not needed and is not decided.
     enrichment:
       questions_asked: []
       answers: []
@@ -3683,7 +3726,24 @@ issues:
             engine: none
             sources: []
           reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-20 ''continue with next prompt''. The primer failed once in many dev-PC runs, so two passes on an idle host prove little, but an open watch item with no bar never closes. Five counted runs gives a number the next triage can check from summary.json. Closing now would drop the record just as its test started running again. M items: none. Two-way.'
+        - id: D-1700
+          stage: triage
+          question: D-1301's close bar is five gated runs with primer 2 of 2 from r20261120T215925Z-9ac9adc. Is it met?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'Yes. Resolve it: the mini-air reached 5 of 5 at r20261127T170013Z-02ecd38 and stands at 13; the DELL-7020 question of the MEU-176 handoff is not needed.'
+          source_tag: Local Canon
+          precedents:
+            - D-1301 (the close bar) and D-1262
+            - docs/execution/plans/2026-11-20-e2e-devpc-clipboard/gated-count.py, the counting rule of Session 100
+            - .agent/context/handoffs/2026-11-28-runtime-and-app-menu-MEU-176-handoff.md, the D-1301 tally record
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage'' (second pass of the day). Options: (A) resolve now on the mini-air count; (B) keep it open until a session records the tally itself; (C) count the DELL-7020 runs too. A follows D-1301''s own words with the counting script that D-1301''s session wrote, run read-only over the kept run folders. B adds no evidence. C is not needed, since the mini-air alone passes the bar 13 to 5. A primer failure later is a new issue with that run''s receipts. M items: none. Two-way.'
       decided_by: agent
+    resolution_path: 'Closed at triage 2026-11-28 (D-1700) under D-1301''s bar: five gated runs with outcome run and the primer''s 2 of 2 expected passed with no primer failure, counted from r20261120T215925Z-9ac9adc; the fifth was r20261127T170013Z-02ecd38 on the mini-air, and 13 mini-air runs count now. No code change; the primer and the gated stage stay as they are.'
   - id: SETTINGS-DRAFT-STALE-BASELINE
     title: An unsaved capture settings edit freezes the other capture settings at their old values
     severity: low
@@ -3823,7 +3883,9 @@ issues:
     blast_radius: 'Every public download: the installer on the published v0.1.0-rc.1 release and its source archive (deps/libdvdcss-811ce97a1d4d) hold it, and rc.2 and later stock builds will too. No av-kit source names DVD input (no hit for ''dvd'' in packages, native, mcp-server/src, ui/src, ui/electron or tools). The legal exposure of distributing a DVD decryption library has not been assessed. Mat typed ''register known issue to remove libdvdcss from the package'' on 2026-11-04, and later that day: ''I thought I deceided to do nothing about FFmpeg. If we build it we will loose on the updates released by ohter builders.'' Asked whether to do nothing about FFmpeg, keeping libdvdcss in rc.2, Mat answered ''FFmpeg, keeping libdvdcss in rc.2: yes''.'
     resolution_path: 'Accepted risk, not fixed (D-266, Mat 2026-11-04). The pin stays the stock BtbN GPL build, rc.2 ships it too and RC1 stays up (D-215). Updates stay what they were: av-kit never takes a builder''s update automatically, so a newer FFmpeg means a new URL and hash and a rebuilt source set. The legal exposure stays unassessed, and Mat accepted that knowingly; this is not legal advice. If the risk changes, the approved build route and its patch are parked, never run, at docs/execution/plans/2026-11-04-rc2-ffmpeg-uninstall/ with the review at .agent/context/handoffs/2026-11-04-rc2-ffmpeg-uninstall-plan-critical-review.md. The notices gain one factual line in MEU-125: the build includes libdvdcss, and av-kit never uses DVD input (D-275, Mat 2026-11-05).'
     verification:
-      last_checked: '2026-11-04'
+      last_checked: '2026-11-28'
+      method: tools/fetch_ffmpeg_windows.ps1 pin line and packaging/THIRD_PARTY_NOTICES.md (triage 2026-11-28)
+      result: the pin is still BtbN autobuild-2026-10-31-12-59 win64 gpl; the D-275 line is at THIRD_PARTY_NOTICES.md:67 (MEU-125)
     category: CLOSE
     priority: P2
     related:
@@ -3832,7 +3894,10 @@ issues:
       - distribution
     meu_links:
       - MEU-110
-    notes: 'Triage 2026-11-04: Rechecked at the pinned commit: all three scripts.d/50-dvd scripts are off for LGPL variants, and libdvdread and libdvdnav have an unconfigure branch, so the recipe''s off path already exists. This machine has no Docker, which the recipe''s README requires; WSL is present. RC1 downloads at triage: installer 3, source archive 1, some of them the maintainer''s own. This describes the parked build route (D-266), which was never tried.'
+    notes: |-
+      Triage 2026-11-04: Rechecked at the pinned commit: all three scripts.d/50-dvd scripts are off for LGPL variants, and libdvdread and libdvdnav have an unconfigure branch, so the recipe's off path already exists. This machine has no Docker, which the recipe's README requires; WSL is present. RC1 downloads at triage: installer 3, source archive 1, some of them the maintainer's own. This describes the parked build route (D-266), which was never tried.
+
+      Triage 2026-11-28: the accepted risk is unchanged (D-266) and D-275's notice line is delivered. It stays open as the record of Mat's accepted risk; closing it is Mat's.
     enrichment:
       questions_asked:
         - 'D-214: Which FFmpeg build replaces the pinned BtbN GPL build so libdvdcss leaves the package?'
@@ -4759,6 +4824,8 @@ issues:
       Triage 2026-11-20 (D-1264): stays MONITORING P4. MEU-125's watch window ended without a repeat, and W2-4 passed in five more full runs on two hosts. Session 53 RULE-4 still governs a recurrence in a gate.
 
       Triage 2026-11-20 (second pass): W2-4 passed in Session 98's four full runs. Stays MONITORING P4 (D-362).
+
+      Triage 2026-11-28 (second pass): W2-4 failed in none of 19 remote full runs from r20261121T044121Z-3b7b4ac to r20261129T031842Z-10ca8eb (14 on the mini-air, 5 on DELL-7020; C:/Temp/av-kit/2026-11-28-triage-b/main-results.txt and main-failures.txt). Stays MONITORING P4 (D-362).
     enrichment:
       questions_asked: []
       answers: []
@@ -6157,17 +6224,20 @@ issues:
     root_cause: CI lints packages/, tests/ and tools/deps_report.py only (.github/workflows/ci.yml:53), so the register and MEU tools were never held to ruff. `ruff check tools/` reports 10 errors in 7 files under tools/issue_triage* and tools/meu_status* (I001 x7, E501 x3; 7 auto-fixable), and `ruff format --check tools/` would reformat 15 files.
     blast_radius: No runtime effect and CI stays green. Any plan that lints its own Python together with a tools/ path it did not change has to narrow its lint scope by hand, as Session 98 did (D-1287).
     verification:
-      last_checked: '2026-11-22'
-      method: uv run ruff check tools/ and ruff format --check tools/ at 068d64d, and the same rules over P:/agentic-framework core/tools at 4df0e85 (C:/Temp/av-kit/triage-1122b/ruff-tools.txt, ruff-fmt-tools.txt, ruff-upstream.txt)
-      result: 10 errors in 7 files, unchanged; 15 files would be reformatted, 25 already formatted. All 15 came in with the framework adoption (docs/execution/plans/2026-09-26-framework-update-adoption/adoption-manifest.json), and the framework source shows 13 findings under the same rules
-      evidence_file: C:/Temp/av-kit/triage-1122b/ruff-tools.txt
+      last_checked: '2026-11-28'
+      method: uv run ruff check tools/ and ruff format --check tools/ at 2681853 (C:/Temp/av-kit/2026-11-28-triage-b/ruff-tools.txt, ruff-fmt-tools.txt)
+      result: 10 errors in 7 files, unchanged; 15 files would be reformatted, 26 already formatted (the new tools/check_update_feed.py is formatted)
+      evidence_file: C:/Temp/av-kit/2026-11-28-triage-b/ruff-tools.txt
     category: TECH-DEBT
     priority: P4
     related:
       - tooling
       - lint
     meu_links: []
-    notes: 'Triage 2026-11-20 (D-1300): TECH-DEBT P4, not grouped. Session 99 (MEU-162) runs tools/meu_status.py while this triage runs, so a reformat now would touch a tool another session is using. Fix it in the next session that changes these tools, with ruff format and ruff check --fix in their own commit, and widen CI''s scope to tools/ then. Re-triage 2026-11-22 (D-1371): kept TECH-DEBT P4, not grouped. Session 99 no longer holds the tools, but the route of D-1300 stands. The 15 files came from the framework, whose source has the same errors; av-kit''s copies already differ from it in local edits, so av-kit fixes its own copies.'
+    notes: |-
+      Triage 2026-11-20 (D-1300): TECH-DEBT P4, not grouped. Session 99 (MEU-162) runs tools/meu_status.py while this triage runs, so a reformat now would touch a tool another session is using. Fix it in the next session that changes these tools, with ruff format and ruff check --fix in their own commit, and widen CI's scope to tools/ then. Re-triage 2026-11-22 (D-1371): kept TECH-DEBT P4, not grouped. Session 99 no longer holds the tools, but the route of D-1300 stands. The 15 files came from the framework, whose source has the same errors; av-kit's copies already differ from it in local edits, so av-kit fixes its own copies.
+
+      Triage 2026-11-28 (second pass): unchanged. Session 106 (0bbb6cf) added tools/check_update_feed.py and changed tools/e2e_remote.py and three tools/e2e_host scripts, none of the 15 files, so D-1300's trigger has not fired. Stays TECH-DEBT P4.
     enrichment:
       questions_asked: []
       answers: []
@@ -7136,3 +7206,150 @@ issues:
             engine: none
             sources: []
           reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage''. Mat''s words 2026-11-28 ''there should be link to download like for eSpeak NG''. Options: (A) the eSpeak pattern with Deno''s GitHub releases page; (B) Deno''s install docs page; (C) a button that opens the browser. A matches the row beside it and the source the fetch script uses. B points at shell installers that put deno in a user folder not on PATH by default. C needs the external-link path D-96 ruled out. Low, user-facing: P3, as for SABR-CHECK-IGNORES-COOKIES (D-1408). M items: none. Two-way.'
+  - id: API-TEST-COOKIES-DOCSTRING-STALE
+    title: The test_cookies route docstring still says it returns ok only
+    severity: low
+    component: api
+    status: open
+    discovered: '2026-11-27'
+    root_cause: 'packages/api/src/avkit_api/routes/downloads.py:138: test_cookies'' docstring says it probes cookies and returns ok only, but since MEU-169 CookieTestOut carries a result line as well. Session 104 kept the text so the OpenAPI paths stayed equal (D-1494).'
+    blast_radius: The OpenAPI description of POST test-cookies, and so the generated API docs and any client that reads them, understate the reply. No runtime effect.
+    category: TECH-DEBT
+    priority: P4
+    related:
+      - D-1494
+      - MEU-169
+    meu_links:
+      - MEU-169
+    notes: 'Triage 2026-11-28 (D-1703): TECH-DEBT P4, not grouped. A fix moves the committed OpenAPI document, so the session that next changes routes/downloads.py names the AC-106.5 delta exemption at plan time (Session 104 RULE-1).'
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1703
+          stage: triage
+          question: Session 104 left the test_cookies docstring stale on purpose (D-1494). Register it?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'Register API-TEST-COOKIES-DOCSTRING-STALE as TECH-DEBT P4, not grouped: the next session that changes routes/downloads.py fixes the text and names the AC-106.5 exemption at plan time.'
+          source_tag: Local Canon
+          precedents:
+            - docs/execution/plans/2026-11-26-ytdlp-challenge-and-cookie-test/implementation-plan.md D-1494
+            - Session 104 RULE-1 (a plan that changes an OpenAPI schema names the AC-106.5 exemption)
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage'' (second pass of the day). Options: (A) register it, not grouped; (B) a session of its own now; (C) leave it as a line in a temporary prompt. A keeps a known defect in the register, where triage sees it. B spends a full OpenAPI review on one sentence. C loses it when the prompt is replaced. M items: none. Two-way.'
+  - id: UI-CLASS-TOKEN-CHECK-TEMPLATE-LITERALS
+    title: The theme-token class check does not see quoted class names inside a template expression
+    severity: low
+    component: ui
+    status: open
+    discovered: '2026-11-28'
+    root_cause: 'CLASS_TOKEN_CHECK (ui/tests/unit/theme-text-and-boot.test.tsx, AC-180.2, D-1666) reads class words from plain strings and cn() calls, but not from a quoted literal inside a template expression, such as a ternary in className. Session 108''s plan review found it (F1, Medium, non-blocking): a scratch substitution of border-nothing into the conditional at CaptureFilmstrip.tsx:252 escaped the check.'
+    blast_radius: A future colour class with no theme token, written in that form, passes the unit check and can show unstyled text or borders in one theme. Today's tree has no such class; the three HelpCard words the check was built for are fixed.
+    category: TECH-DEBT
+    priority: P4
+    related:
+      - D-1666
+      - D-1680
+      - MEU-180
+    meu_links:
+      - MEU-180
+    notes: 'Triage follow-up 2026-11-28 (D-1707): TECH-DEBT P4, not grouped. The fix scans nested string literals in template expressions and adds a negative fixture with the real renderer shape, as the review asked; the next session that changes theme-text-and-boot.test.tsx or renderer colour classes takes it.'
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1707
+          stage: triage
+          question: Session 108's plan review F1, a gap in the theme-token class check, was disclosed but never registered. Register it?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: Register UI-CLASS-TOKEN-CHECK-TEMPLATE-LITERALS as TECH-DEBT P4, not grouped, linked to MEU-180.
+          source_tag: Local Canon
+          precedents:
+            - .agent/context/handoffs/2026-11-28-queue-toolbar-and-theme-fixes-plan-critical-review.md F1 (Medium, non-blocking, open)
+            - 'D-1703: a known defect left by a session is registered, not left in a temporary prompt'
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run HDP and give recommendations for next steps''. Options: (A) register it, not grouped; (B) a session of its own now; (C) leave it as a line in the delivered contracts. A keeps the gap where triage sees it. B spends a session on a check that has no current miss. C loses it when the next-session prompt is replaced. M items: none. Two-way.'
+  - id: DEPS-YTDLP-HOLD-LINE
+    title: The yt-dlp exemption from uv's 7-day hold should come out after 2026-11-30
+    severity: low
+    component: infrastructure
+    status: open
+    discovered: '2026-11-27'
+    root_cause: pyproject.toml:13 exempts yt-dlp from the exclude-newer 7-day hold so Session 104 could take yt-dlp 2026.11.23 at once (D-1468, D-1490). From 2026-12-01 that release is older than 7 days and the exemption only weakens the hold.
+    blast_radius: While the line stays, a new yt-dlp release enters the lock on its first day, without the hold that every other package gets.
+    category: TECH-DEBT
+    priority: P4
+    related:
+      - D-1468
+      - D-1490
+    meu_links:
+      - MEU-168
+    notes: 'Triage 2026-11-28 (D-1704): TECH-DEBT P4, not before 2026-12-01. Remove the exclude-newer-package line for yt-dlp from the root pyproject.toml, then run uv lock --check; the lock must not change.'
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1704
+          stage: triage
+          question: The yt-dlp exemption from the 7-day hold is due to come out after 2026-11-30. Register it?
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: 'Register DEPS-YTDLP-HOLD-LINE as TECH-DEBT P4, not before 2026-12-01: remove the line, and uv lock --check must show no change.'
+          source_tag: Local Canon
+          precedents:
+            - docs/execution/plans/2026-11-26-ytdlp-challenge-and-cookie-test/implementation-plan.md D-1468 and D-1490
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage'' (second pass of the day). Options: (A) register it with its date; (B) remove the line now; (C) leave it as a line in a temporary prompt. B is early: until 2026-12-01 the hold would drop yt-dlp 2026.11.23 from the lock. C loses it. M items: none. Two-way.'
+  - id: YTDLP-WEB-CLIENT-UPSTREAM-DEFAULT
+    title: yt-dlp dropped web from its default clients; av-kit's pinned client lists still name it
+    severity: low
+    component: infrastructure
+    status: open
+    discovered: '2026-11-27'
+    root_cause: yt-dlp 2026.11.23 took web out of its default YouTube clients (pull request 18131). av-kit pins tv, web_safari and web in COOKIE_EXTRACTOR_ARGS and in attempt 2 of ATTEMPT_CLIENTS (packages/infrastructure/src/avkit_infra/youtube/adapter.py:79-81 and :136), lists D-539 and D-643 to D-646 govern. Nothing has failed; upstream's reason for the change is not measured here.
+    blast_radius: 'Cookie-mode downloads and the retry: if the web client stops returning formats, those attempts lean on tv and web_safari alone, or fail where web was the only client that worked.'
+    category: MONITORING
+    priority: P4
+    related:
+      - D-539
+      - D-643
+      - D-646
+      - MEU-140
+      - MEU-168
+    meu_links:
+      - MEU-140
+    notes: 'Triage 2026-11-28 (D-1705): MONITORING P4. Recheck at the next yt-dlp update: read upstream''s reason for pull request 18131 and run a cookie-mode add. A failure that names the web client reopens it as MEU-NEW; changing the lists stays with their decisions. The other Session 104 observation, yt-dlp''s own stderr line when it skips a cookie-file entry (yt_dlp/cookies.py:1386), is upstream output, not an av-kit log line; no action.'
+    enrichment:
+      questions_asked: []
+      answers: []
+      decided_by: agent
+      decision_log:
+        - id: D-1705
+          stage: triage
+          question: 'Session 104 raised two yt-dlp observations for triage: web left the default clients, and a stderr line on skipped cookie entries. What happens to them?'
+          resolution: autonomous
+          class: two-way
+          mandatory: none
+          chosen: Register YTDLP-WEB-CLIENT-UPSTREAM-DEFAULT as MONITORING P4, rechecked at the next yt-dlp update. The stderr line needs no action.
+          source_tag: Local Canon
+          precedents:
+            - .agent/context/handoffs/2026-11-26-ytdlp-challenge-and-cookie-test-MEU-168-handoff.md:259 (raised for triage)
+            - D-539 and D-643 to D-646 (the client lists)
+          research:
+            engine: none
+            sources: []
+          reasoning: 'Handed to the agent: USER_EXPLICIT 2026-11-18 ''make the decisions always the recommenations'', continuing USER_EXPLICIT 2026-11-28 ''run triage'' (second pass of the day). Options: (A) watch it at the next update; (B) change the client lists now; (C) do nothing. B changes lists other decisions set, on no failure. C leaves an upstream change that bears on those lists unrecorded. The stderr line comes from yt-dlp, appears on downloads too, and carries no cookie value. M items: none. Two-way.'
