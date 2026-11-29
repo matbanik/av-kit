@@ -226,12 +226,13 @@ type Measure = {
   banner: Box | null
   bannerInStatus: boolean
   queue: Box | null
+  toggle: Box | null
 }
 
 /**
  * Row 3's measurement, with no production id: the form, its parent scroller, the disclosure that
- * holds `add-advanced-toggle`, the panel it controls, the status wrapper (the form's next
- * sibling) and the queue region. TAIL is the scrollable space below the disclosure; GAP is the
+ * holds `add-advanced-toggle`, the panel it controls, the status wrapper (the parent of
+ * `add-status`) and the queue region. TAIL is the scrollable space below the disclosure; GAP is the
  * visible distance from the disclosure to the queue, both read with the scroller at its end.
  */
 async function measure(page: Page): Promise<Measure> {
@@ -252,7 +253,7 @@ async function measure(page: Page): Promise<Measure> {
     const disclosure = toggle?.closest('section') ?? null
     const panelId = toggle?.getAttribute('aria-controls') ?? ''
     const panel = panelId ? document.getElementById(panelId) : null
-    const status = form?.nextElementSibling ?? null
+    const status = document.querySelector('[data-testid="add-status"]')?.parentElement ?? null
     const queue = document.querySelector('[data-testid="download-queue-region"]')
     const addStatus = status?.querySelector('[data-testid="add-status"]') ?? null
     const banner = status?.querySelector('[data-testid="error-banner"]') ?? null
@@ -290,6 +291,7 @@ async function measure(page: Page): Promise<Measure> {
       banner: box(banner),
       bannerInStatus: status !== null && banner !== null && status.contains(banner),
       queue: queueBox,
+      toggle: box(toggle),
     }
   }, ADVANCED_IDS)
 }
@@ -361,8 +363,10 @@ test('AC-159.5 guard: a message shows in the status line where it does today', a
   expect(m.status).not.toBeNull()
   expect(m.banner).not.toBeNull()
   expect(m.queue).not.toBeNull()
-  if (m.form && m.status && m.banner && m.queue) {
-    expect(m.status.top).toBeGreaterThanOrEqual(m.form.bottom)
+  expect(m.toggle).not.toBeNull()
+  if (m.form && m.status && m.banner && m.queue && m.toggle) {
+    expect(m.status.top).toBeGreaterThanOrEqual(m.form.top)
+    expect(m.status.bottom).toBeLessThanOrEqual(m.toggle.top)
     expect(m.banner.top).toBeGreaterThanOrEqual(m.status.top)
     expect(m.banner.bottom).toBeLessThanOrEqual(m.status.bottom)
     expect(m.queue.top).toBeGreaterThan(m.banner.bottom)

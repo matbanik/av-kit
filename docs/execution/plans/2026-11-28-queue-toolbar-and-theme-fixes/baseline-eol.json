@@ -1,0 +1,562 @@
+{
+  "ui/src/renderer/src/features/downloader/DownloaderPage.tsx": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 805,
+    "bare_lf": 232,
+    "bom": false,
+    "bytes": 37914
+  },
+  "ui/src/renderer/src/components/queue/QueueToolbar.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 280,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 11010
+  },
+  "ui/src/renderer/src/components/queue/QueueHeaderRow.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 137,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 4710
+  },
+  "ui/src/renderer/src/styles.css": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 281,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 7101
+  },
+  "ui/src/renderer/src/components/help/HelpCard.tsx": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 232,
+    "bom": false,
+    "bytes": 7616
+  },
+  "ui/src/renderer/src/lib/theme.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 174,
+    "bom": false,
+    "bytes": 5460
+  },
+  "ui/src/renderer/src/assets/help/manifest.json": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 79,
+    "bom": false,
+    "bytes": 1711
+  },
+  "ui/tests/unit/fixtures/queue-slot-baseline.json": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 6,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 14201
+  },
+  "ui/tests/unit/theme-text-and-boot.test.tsx": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/unit/queue-toolbar-strip.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/unit/downloader-page.behavior.test.ts": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 2359,
+    "bare_lf": 783,
+    "bom": false,
+    "bytes": 129466
+  },
+  "ui/tests/e2e/downloader-add-status-position.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/e2e/queue-toolbar-start.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/e2e/theme-boot-answer.test.ts": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "ui/tests/e2e/downloader-advanced-gap.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 370,
+    "bom": false,
+    "bytes": 14685
+  },
+  "ui/tests/e2e/download-queue.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 1520,
+    "bom": false,
+    "bytes": 68148
+  },
+  "ui/tests/e2e/convert-queue.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 1572,
+    "bom": false,
+    "bytes": 71165
+  },
+  "ui/tests/e2e/test-ids.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 561,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 29524
+  },
+  "docs/build-plan/11-page-layout.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 450,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 51888
+  },
+  "docs/build-plan/10-queue-card-ui.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 419,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 35714
+  },
+  "docs/build-plan/06-gui.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 1777,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 162221
+  },
+  "ui/tests/unit/layout-primitives.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 372,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 20215
+  },
+  "ui/tests/unit/capture-action-row.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 801,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 36317
+  },
+  "ui/tests/unit/downloader-page.test.ts": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 540,
+    "bare_lf": 15,
+    "bom": false,
+    "bytes": 24011
+  },
+  "ui/tests/unit/light-accent-contrast.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 180,
+    "bom": false,
+    "bytes": 6680
+  },
+  "ui/tests/unit/entry-emphasis.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 272,
+    "bom": false,
+    "bytes": 10387
+  },
+  "ui/tests/unit/help-card.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 140,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 6031
+  },
+  "ui/tests/unit/help-quick-start.test.tsx": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 711,
+    "bom": false,
+    "bytes": 30767
+  },
+  "ui/tests/unit/help-shots-privacy.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 136,
+    "bom": false,
+    "bytes": 5832
+  },
+  "ui/tests/unit/queue-header-row.test.tsx": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 128,
+    "bom": false,
+    "bytes": 4685
+  },
+  "ui/tests/unit/queue-toolbar.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 258,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 11063
+  },
+  "ui/tests/unit/queue-pause-feedback.test.tsx": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 757,
+    "bom": false,
+    "bytes": 30765
+  },
+  "ui/tests/unit/theme.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 40,
+    "bom": false,
+    "bytes": 1466
+  },
+  "ui/tests/unit/theme-selects.test.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 601,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 25375
+  },
+  "ui/tests/unit/transcript-page.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 368,
+    "bom": false,
+    "bytes": 14877
+  },
+  "ui/tests/unit/transcript-page.behavior.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 664,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 31127
+  },
+  "ui/tests/unit/convert-page.test.ts": {
+    "kind": "MIXED",
+    "expected": "MIXED",
+    "crlf": 731,
+    "bare_lf": 29,
+    "bom": false,
+    "bytes": 36562
+  },
+  "ui/tests/unit/convert-page.behavior.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 2962,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 122404
+  },
+  "ui/tests/unit/layout-canon.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 176,
+    "bom": false,
+    "bytes": 8611
+  },
+  "ui/tests/unit/queue-canon.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 289,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 12335
+  },
+  "ui/tests/unit/gui-actions-audit.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 533,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 26384
+  },
+  "ui/tests/unit/queue-card-slots.test.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 223,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 10534
+  },
+  "ui/tests/e2e/queue-pause-feedback.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 713,
+    "bom": false,
+    "bytes": 29827
+  },
+  "ui/tests/e2e/downloader-advanced-affordance.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 142,
+    "bom": false,
+    "bytes": 5801
+  },
+  "ui/tests/e2e/entry-emphasis.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 162,
+    "bom": false,
+    "bytes": 6032
+  },
+  "ui/tests/e2e/transcript-queue.test.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 643,
+    "bom": false,
+    "bytes": 28256
+  },
+  "ui/tests/e2e/settings.test.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 972,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 44133
+  },
+  "ui/tests/e2e/theme-probe.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 234,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 9088
+  },
+  "ui/src/renderer/src/features/transcript/TranscriptToolbar.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 71,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 2354
+  },
+  "ui/src/renderer/src/features/transcript/TranscriptPage.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 680,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 24092
+  },
+  "ui/src/renderer/src/components/queue/QueueSelectionHeader.tsx": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 61,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 2208
+  },
+  "ui/src/renderer/src/components/help/quick-start.json": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 223,
+    "bom": false,
+    "bytes": 6513
+  },
+  "ui/src/renderer/src/lib/api.ts": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 92,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 3116
+  },
+  "ui/src/renderer/src/boot-theme.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 8,
+    "bom": false,
+    "bytes": 323
+  },
+  "ui/tests/help-shots/stage.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 498,
+    "bom": false,
+    "bytes": 18535
+  },
+  "ui/tests/e2e/electron-app.ts": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 196,
+    "bom": false,
+    "bytes": 7617
+  },
+  "tools/e2e_remote.py": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 1716,
+    "bom": false,
+    "bytes": 63940
+  },
+  "tools/e2e_host/known-failures.json": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 8,
+    "bom": false,
+    "bytes": 392
+  },
+  "docs/BUILD_PLAN.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 161,
+    "bom": false,
+    "bytes": 21161
+  },
+  ".agent/context/meu-registry.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 276,
+    "bom": false,
+    "bytes": 62530
+  },
+  ".agent/context/meu-status.yaml": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 4756,
+    "bom": false,
+    "bytes": 172582
+  },
+  ".agent/context/known-issues.yaml": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 7103,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 679168
+  },
+  ".agent/context/known-issues.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 42,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 3610
+  },
+  ".agent/context/current-focus.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 278,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 120626
+  },
+  "docs/execution/metrics.md": {
+    "kind": "CRLF",
+    "expected": "CRLF",
+    "crlf": 117,
+    "bare_lf": 0,
+    "bom": false,
+    "bytes": 143610
+  },
+  ".agent/context/grouping/2026-11-28-dev-runtime-and-ui-polish-session-grouping.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 255,
+    "bom": false,
+    "bytes": 27031
+  },
+  "docs/proposals/2026-11-28-queue-toolbar-strip-mockup.html": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 204,
+    "bom": false,
+    "bytes": 59216
+  },
+  "docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/implementation-plan.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 727,
+    "bom": false,
+    "bytes": 85823
+  },
+  "docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/task.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 105,
+    "bom": false,
+    "bytes": 99911
+  },
+  ".agent/context/handoffs/2026-11-28-queue-toolbar-and-theme-fixes-plan-critical-review.md": {
+    "kind": "LF",
+    "expected": "LF",
+    "crlf": 0,
+    "bare_lf": 123,
+    "bom": false,
+    "bytes": 19313
+  },
+  ".agent/context/handoffs/2026-11-28-queue-toolbar-and-theme-fixes-implementation-critical-review.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  ".agent/context/handoffs/2026-11-28-queue-toolbar-and-theme-fixes-MEU-177-handoff.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  ".agent/context/handoffs/2026-11-28-queue-toolbar-and-theme-fixes-MEU-178-handoff.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  ".agent/context/handoffs/2026-11-28-queue-toolbar-and-theme-fixes-MEU-180-handoff.md": {
+    "kind": "absent",
+    "expected": "absent"
+  },
+  "docs/execution/reflections/2026-11-28-queue-toolbar-and-theme-fixes-reflection.md": {
+    "kind": "absent",
+    "expected": "absent"
+  }
+}

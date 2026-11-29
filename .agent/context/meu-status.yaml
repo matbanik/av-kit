@@ -4646,17 +4646,17 @@ meus:
     text: Phase 11 §Downloader add status position (residual)
   description: The Downloader's add status and error lines move into the add form, after the options row and before the Advanced disclosure, outside the emphasis frame; their test ids and the hide-when-empty
     rule are kept.
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-159, MEU-172
   dependency_parse_status: parsed
   depends_on:
   - MEU-159
   - MEU-172
-  execution_plan: null
+  execution_plan: docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/implementation-plan.md
   updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-28 from DOWNLOADER-ADD-STATUS-BELOW-ADVANCED (triage D-1603, Mat's request; grouping D-1610), Session 108.
@@ -4672,17 +4672,17 @@ meus:
     text: Phase 10 §Queue toolbar start (residual)
   description: The Convert and Downloader queue toolbar starts its line at the left, as the Transcript toolbar does, on a theme-token strip in both themes, and its controls keep one x whatever the status
     chips say.
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-155, MEU-171
   dependency_parse_status: parsed
   depends_on:
   - MEU-155
   - MEU-171
-  execution_plan: null
+  execution_plan: docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/implementation-plan.md
   updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-28 from QUEUE-TOOLBAR-RIGHT-ALIGNED (triage D-1604, Mat's request; grouping D-1610), Session 108.
@@ -4723,10 +4723,10 @@ meus:
     text: Phase 6 §Theme text and boot (residual)
   description: The How it works card's muted lines use the fg-muted token, the light error colour holds 4.5:1 on the page and card colours, and a late boot theme answer no longer overrides a theme the user
     changed after start.
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-94, MEU-126, MEU-171
   dependency_parse_status: parsed
@@ -4734,7 +4734,7 @@ meus:
   - MEU-94
   - MEU-126
   - MEU-171
-  execution_plan: null
+  execution_plan: docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/implementation-plan.md
   updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-28 from HELPCARD-TEXT-MUTED-NO-TOKEN, LIGHT-ERROR-TEXT-BELOW-AA and BOOT-THEME-LATE-ANSWER-OVERRIDES (triage D-1606 to D-1608; grouping D-1610), Session 108.

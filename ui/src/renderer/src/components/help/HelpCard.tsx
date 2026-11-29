@@ -189,7 +189,7 @@ export function HelpCard({ feature, tabKey, sections, captureKey }: HelpCardProp
         <span className="flex items-center gap-2">
           <span aria-hidden="true">ℹ️</span>
           <span>How it works</span>
-          <span data-testid="help-quick-start-hint" className="text-xs font-normal text-muted">
+          <span data-testid="help-quick-start-hint" className="text-xs font-normal text-fg-muted">
             {`Quick start · ${page.steps.length} steps`}
           </span>
         </span>
@@ -219,11 +219,11 @@ export function HelpCard({ feature, tabKey, sections, captureKey }: HelpCardProp
           {filtered.map((section) => (
             <details key={section.id} data-help-section={section.id} open={searching} className="help-topic">
               <summary className="font-medium text-sm cursor-pointer">{section.title}</summary>
-              <p className="text-sm text-muted mt-1">{section.body}</p>
+              <p className="text-sm text-fg-muted mt-1">{section.body}</p>
             </details>
           ))}
           {filtered.length === 0 ? (
-            <p className="text-sm text-muted">No help topics match your search.</p>
+            <p className="text-sm text-fg-muted">No help topics match your search.</p>
           ) : null}
         </div>
       ) : null}

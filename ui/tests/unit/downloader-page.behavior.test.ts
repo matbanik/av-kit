@@ -1712,6 +1712,79 @@ describe('MEU-46 DownloaderPage queue surface', () => {
     expect(MEU172_NEW_IDS.filter((id) => !registry.includes(`'${id}'`))).toEqual([])
   })
   // MEU-172 Advanced affordance (Session 105): end
+  // MEU-177 add status position (Session 108): start
+  /** `DOWNLOADER_TEST_IDS` at the Session 108 baseline; none may be removed or renamed (D-1671). */
+  const MEU177_BASELINE_IDS = [
+    'downloader-page', 'url-input', 'add-btn', 'queue-list', 'queue-card',
+    'queue-card-primary-action', 'queue-card-kebab', 'queue-card-menu', 'queue-toolbar',
+    'queue-toolbar-start', 'queue-toolbar-pause', 'queue-toolbar-resume',
+    'queue-toolbar-clear-finished', 'queue-toolbar-overflow', 'queue-toolbar-clear-all',
+    'queue-empty-invite', 'queue-empty-invite-action', 'confirm-modal', 'sabr-status',
+    'sabr-check-btn', 'quality-select', 'audio-only', 'audio-format', 'cookie-mode-none',
+    'cookie-mode-browser', 'cookie-mode-file', 'cookie-browser', 'cookie-profile', 'cookie-file',
+    'cookie-test-btn', 'sabr-force-btn', 'sabr-clear-btn', 'sabr-quality-chip',
+    'add-advanced-toggle', 'queue-summary', 'processor-indicator', 'error-banner',
+    'download-url-section', 'add-advanced-surface', 'cookie-profile-hint', 'cookie-browser-note',
+  ]
+
+  /** The slot that holds `add-status` and `error-banner` (STATUS_SLOT). */
+  function meu177Slot(): HTMLElement {
+    const slot = within(host).getByTestId('add-status').parentElement
+    if (slot === null) {
+      throw new Error('add-status has no parent slot')
+    }
+    return slot
+  }
+
+  function meu177Follows(first: Node, second: Node): boolean {
+    return (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+  }
+
+  it('AC-177.1 the add status slot is inside the form, after the options row and before Advanced', async () => {
+    await renderQueue()
+    const slot = meu177Slot()
+    const form = within(host).getByTestId('url-input').closest('form')
+    expect(form?.contains(slot) ?? false).toBe(true)
+    const quality = within(host).getByTestId('quality-select')
+    const options = Array.from(form?.children ?? []).find((child) => child.contains(quality))
+    expect(options).toBeDefined()
+    const toggle = within(host).getByTestId('add-advanced-toggle')
+    expect(meu177Follows(options as Node, slot)).toBe(true)
+    expect(meu177Follows(slot, toggle)).toBe(true)
+    expect(slot.previousElementSibling).toBe(options)
+    expect(slot.nextElementSibling?.contains(toggle) ?? false).toBe(true)
+    expect(within(host).getByTestId('download-url-section').contains(slot)).toBe(false)
+    await user.click(toggle)
+    const panel = host.querySelector('#downloader-add-advanced-panel')
+    expect(panel).not.toBeNull()
+    expect(panel?.contains(slot)).toBe(false)
+  })
+
+  it('AC-177.2 the slot keeps its markup: hidden when empty, an alert error after a blank Add, every id kept', async () => {
+    await renderQueue()
+    const slot = meu177Slot()
+    expect(slot).toHaveAttribute('hidden')
+    expect(slot).toHaveClass('min-h-6', 'max-w-[var(--layout-page-max-width)]')
+    const placeholders = Array.from(slot.children).map((el) => (el as HTMLElement).dataset.testid)
+    expect(placeholders).toEqual(['add-status', 'error-banner'])
+    expect(within(slot).getByTestId('add-status')).toHaveAttribute('hidden')
+    expect(within(slot).getByTestId('error-banner')).toHaveAttribute('hidden')
+    await user.clear(within(host).getByTestId('url-input'))
+    await user.click(within(host).getByTestId('add-btn'))
+    expect(requests('/downloads', 'POST')).toHaveLength(0)
+    const shown = meu177Slot()
+    expect(shown).not.toHaveAttribute('hidden')
+    const banner = within(shown).getByTestId('error-banner')
+    expect(banner).toHaveAttribute('role', 'alert')
+    expect(banner).toHaveClass('text-error')
+    expect(banner).toHaveTextContent('URL is required')
+    const { DOWNLOADER_TEST_IDS } = await import(
+      '../../src/renderer/src/features/downloader/DownloaderPage'
+    )
+    const ids: readonly string[] = DOWNLOADER_TEST_IDS
+    expect(MEU177_BASELINE_IDS.filter((id) => !ids.includes(id))).toEqual([])
+  })
+  // MEU-177 add status position (Session 108): end
 })
 
 // ---------------------------------------------------------------------------

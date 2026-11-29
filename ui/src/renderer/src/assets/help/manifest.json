@@ -3,10 +3,10 @@
     "name": "downloader",
     "page": "downloader",
     "width": 1091,
-    "height": 343,
+    "height": 393,
     "bytes": {
-      "light": 15644,
-      "dark": 16092
+      "light": 15614,
+      "dark": 16316
     },
     "stepsHash": "9c5795d99f83398cd48fd773e6547252d5f690d45dc95830491b6dfeedb9e397"
   },
@@ -36,10 +36,10 @@
     "name": "convert",
     "page": "converter",
     "width": 1091,
-    "height": 386,
+    "height": 436,
     "bytes": {
-      "light": 25186,
-      "dark": 25420
+      "light": 25724,
+      "dark": 25952
     },
     "stepsHash": "a67d74bace0df722ae783df0f6e2f82c6a56bb261d2889e8228943b00710d266"
   },

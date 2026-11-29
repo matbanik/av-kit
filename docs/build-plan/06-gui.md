@@ -1767,6 +1767,15 @@ The following features are explicitly **deferred** to a future phase:
 | Help images | The help images are taken again by script if the muted text changes them. | Human-approved: [§Help quick start (residual)](#help-quick-start-residual) Images and Drift rows |
 | Tests | Unit: the contrast test reads the light error token against the three surfaces; the class check; the theme hook with a 503 and then a success after a user change keeps the user's theme. Electron E2E on the real app: with the first settings answer delayed, a theme toggle holds after the answer arrives. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
 
+> **Delivered (Session 108).**
+> - `MUTED_TOKEN`: the How it works card's quick-start hint, topic bodies and no-match line use `text-fg-muted`; `HelpCard.tsx` holds no `text-muted`.
+> - `CLASS_TOKEN_CHECK`: a unit check scans every `.ts` and `.tsx` file under `ui/src/renderer/src` and fails on a `text-`, `bg-` or `border-` colour word whose `--color-` token `styles.css` does not define (D-1666). Tailwind's built-in `white` and `black` are skipped with `transparent`, `current` and `inherit` (D-1680).
+> - `ERROR_LIGHT`: the light `--color-error` is `#b91c1c`, 5.99:1 on `--color-bg`, 6.47:1 on `--color-surface-0` and 5.49:1 on `--color-emphasis`; the dark `#ff5555` is unchanged (D-1663).
+> - `BOOT_USER_WINS`: `useSyncDocumentTheme` keeps the theme the document had when the boot began and listens for the user's theme change; a late stored answer applies only when the user has not changed the theme and the document still shows the boot theme.
+> - The unit tests AC-180.1 to AC-180.5 pass, and `HELPCARD-TEXT-MUTED-NO-TOKEN` and `LIGHT-ERROR-TEXT-BELOW-AA` are resolved. The Electron E2E spec for the boot answer (AC-180.6) failed by an expect before `BOOT_USER_WINS` and passes after it, on the E2E host DELL-7020 (D-1684; task.md rows 4 and 7); `BOOT-THEME-LATE-ANSWER-OVERRIDES` is resolved (D-1686).
+> - Plan decisions D-1663 and D-1666, execution decisions D-1680 and D-1684 to D-1686.
+> - Plan `docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/`.
+
 ## Validation Commands
 
 ```bash

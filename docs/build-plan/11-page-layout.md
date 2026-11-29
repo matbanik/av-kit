@@ -264,6 +264,13 @@ One residual MEU from Mat's report of 2026-11-28 (grouping `.agent/context/group
 | Panel | The Advanced panel's eight ids, their order, what each cookie mode shows and its surface are unchanged. | Local Canon: [§Downloader Advanced affordance (residual)](#downloader-advanced-affordance-residual) Kept row |
 | Tests | Unit: the lines render between the options row and the disclosure. Electron E2E on the real app at 1280x800 and 700x650: with a status shown, the line is above the Advanced toggle, collapsed and expanded, and the gap and affordance suites pass with their changed expectations. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
 
+> **Delivered (Session 108).**
+> - `STATUS_PLACE` and `STATUS_SLOT_KEPT`: the add status slot (the `add-status` and `error-banner` lines) moves unchanged into the add form, after the options row that holds `quality-select` and before the `add-advanced-toggle` disclosure, outside the emphasis frame. It gets no new test id; tests find it as the parent of `add-status` (D-1671).
+> - The gap test `downloader-advanced-gap.test.ts` changes only in `measure()`'s slot lookup, a `toggle` box and AC-159.5's two position lines: the status top at or below the form's top, and its bottom at or above the toggle's top (D-1667).
+> - The unit tests AC-177.1 and AC-177.2 pass. The Electron E2E specs AC-177.3 and AC-177.4 failed by an expect before the move and pass after it, on the E2E host DELL-7020 (D-1684; task.md rows 4 and 7). `DOWNLOADER-ADD-STATUS-BELOW-ADVANCED` is resolved and MEU-177 is `ready_for_review` (D-1686).
+> - Plan decisions D-1667 and D-1671, execution decisions D-1684 to D-1686.
+> - Plan `docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/`.
+
 ## Supersession
 
 | Earlier source | Carry-forward owner | Binding rule |

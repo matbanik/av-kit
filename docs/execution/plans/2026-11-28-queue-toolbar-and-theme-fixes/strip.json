@@ -1,0 +1,79 @@
+{
+  "source": "implementation-plan.md \u00a7Strip candidates (STRIP_TOKENS); measured by the planner's contrast.py (receipt plan-contrast.txt; calibration #767676 on white = 4.5422)",
+  "floors": {
+    "label": 4.5,
+    "hover": 4.5,
+    "edge": 3.0,
+    "step": 1.05
+  },
+  "A": {
+    "name": "emphasis band",
+    "dark": {
+      "--color-queue-strip": "#323d4a",
+      "--color-queue-strip-edge": "#5e93a3",
+      "measured": {
+        "label": 10.36,
+        "hover": 7.98,
+        "edge": 4.19,
+        "step": 1.29
+      }
+    },
+    "light": {
+      "--color-queue-strip": "#e8edf2",
+      "--color-queue-strip-edge": "#427c90",
+      "measured": {
+        "label": 12.42,
+        "hover": 10.07,
+        "edge": 4.3,
+        "step": 1.09
+      }
+    }
+  },
+  "B": {
+    "name": "raised band",
+    "dark": {
+      "--color-queue-strip": "#44475a",
+      "--color-queue-strip-edge": "#6272a4",
+      "measured": {
+        "label": 8.59,
+        "hover": 6.99,
+        "edge": 3.03,
+        "step": 1.56
+      }
+    },
+    "light": {
+      "--color-queue-strip": "#ffffff",
+      "--color-queue-strip-edge": "#64748b",
+      "measured": {
+        "label": 14.63,
+        "hover": 11.36,
+        "edge": 4.41,
+        "step": 1.08
+      }
+    }
+  },
+  "C": {
+    "name": "accent band",
+    "dark": {
+      "--color-queue-strip": "#34414e",
+      "--color-queue-strip-edge": "#8be9fd",
+      "measured": {
+        "label": 9.79,
+        "hover": 7.64,
+        "edge": 10.29,
+        "step": 1.36
+      }
+    },
+    "light": {
+      "--color-queue-strip": "#dae4ea",
+      "--color-queue-strip-edge": "#155e75",
+      "measured": {
+        "label": 11.33,
+        "hover": 9.42,
+        "edge": 6.73,
+        "step": 1.2
+      }
+    }
+  },
+  "D": null
+}

@@ -102,7 +102,8 @@ export function useDocumentTheme(): UiTheme {
  * success is applied, on any error other than `BACKEND_NOT_READY`, on the
  * final failure, or when `BOOT_RETRY_WINDOW_MS` passes with an attempt still
  * pending (logged once; the current document theme stays and a late answer is
- * ignored), and then stays true.
+ * ignored), and then stays true. A successful answer is applied only if the
+ * user did not change the theme while the load was pending (BOOT_USER_WINS).
  */
 export function useSyncDocumentTheme(): boolean {
   const [settled, setSettled] = useState(false)
@@ -112,9 +113,16 @@ export function useSyncDocumentTheme(): boolean {
     let finished = false
     let timer: ReturnType<typeof setTimeout> | undefined
     const firstStart = Date.now()
+    const bootTheme = documentThemeSnapshot()
+    let userChanged = false
+    const onUserChange = () => {
+      userChanged = true
+    }
+    window.addEventListener(THEME_CHANGED_EVENT, onUserChange)
 
     const finish = () => {
       finished = true
+      window.removeEventListener(THEME_CHANGED_EVENT, onUserChange)
       if (timer !== undefined) {
         clearTimeout(timer)
       }
@@ -136,7 +144,10 @@ export function useSyncDocumentTheme(): boolean {
           if (cancelled || finished) {
             return
           }
-          applyDocumentTheme(resolveUiTheme(data?.theme))
+          window.removeEventListener(THEME_CHANGED_EVENT, onUserChange)
+          if (!userChanged && documentThemeSnapshot() === bootTheme) {
+            applyDocumentTheme(resolveUiTheme(data?.theme))
+          }
           finish()
         })
         .catch((caught: unknown) => {
@@ -163,6 +174,7 @@ export function useSyncDocumentTheme(): boolean {
 
     return () => {
       cancelled = true
+      window.removeEventListener(THEME_CHANGED_EVENT, onUserChange)
       if (timer !== undefined) {
         clearTimeout(timer)
       }

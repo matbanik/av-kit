@@ -6813,10 +6813,15 @@ issues:
     title: The How it works card uses a text-muted class that no theme token generates
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: ui/src/renderer/src/components/help/HelpCard.tsx:192, :222 and :226 set the class `text-muted` (the quick-start hint, each topic's body and the no-match line), but styles.css defines `--color-fg-muted`, not `--color-muted`, so Tailwind generates no rule and the three lines take the card's normal text colour. Found by Session 105's plan read (D-1508).
     blast_radius: 'The How it works card on all six pages: three lines meant to be muted show in the normal text colour. No functional effect.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 108 receipts qtt-row2-red.txt (Vitest Red: theme-text-and-boot.test.tsx, AC-180.1 and AC-180.2 failed at their first expect on today''s text-muted), qtt-row6-unit.txt (Vitest Green: theme-text-and-boot.test.tsx, help-card.test.ts and four theme and contrast files) and qtt-row6-full.txt with qtt-row6-fail-only.txt (the full Vitest suite, whose only failures were the six MEU-178 Reds)'
+      result: 'row 2: 4 failed (AC-180.1, AC-180.2, AC-180.3, AC-180.5) and 3 guards passed; row 6: 46 passed, exit 0; full suite 6 failed and 1836 passed, the six exactly AC-178.1 to AC-178.5 and AC-55.2 (row-check fail-only, 0 problems, D-1682). The help images are retaken in row 10 (AC-180.9)'
+    resolution_path: 'Fixed in Session 108 on 2026-11-28 (plan docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes): MEU-180 MUTED_TOKEN changes the How it works card''s quick-start hint, topic bodies and no-match line from text-muted to text-fg-muted (HelpCard.tsx), and CLASS_TOKEN_CHECK, a unit scan of ui/src/renderer/src, fails on a colour class whose --color- token styles.css does not define (D-1666, D-1680). AC-180.1 and AC-180.2 pass. Resolved at row 8 under D-1683, because unit tests and checks prove the fix in full'
     category: MEU-NEW
     priority: P4
     related:
@@ -6848,10 +6853,15 @@ issues:
     title: Light theme error text on the page colour measures 4.47:1, below 4.5:1
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/styles.css light block: `--color-error` #dc2626 on the page colour `--color-bg` #f5f6fa measures 4.47:1, below the 4.5:1 floor for normal text (06-gui.md §Light accent contrast); on surface-0 #ffffff it is 4.83:1, and the dark theme''s #ff5555 on #282a36 is 4.53:1. Measured by Session 105''s plan (C:/Temp/av-kit/2026-11-26-plans/s105/plan-contrast.txt; D-1508).'
     blast_radius: 'Every page that shows `text-error` on the page background in the light theme: error lines read slightly below the AA contrast floor. No functional effect.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 108 receipts qtt-row2-red.txt (Vitest Red: AC-180.3 failed at its first expect, #dc2626 at 4.47 on --color-bg), qtt-row6-unit.txt (Vitest Green: theme-text-and-boot.test.tsx and light-accent-contrast.test.ts), qtt-row6-error-token.txt (row-check error-token: the dark line byte-identical to the baseline, the light one #b91c1c) and qtt-row6-full.txt with qtt-row6-fail-only.txt'
+      result: 'row 6: 46 passed, exit 0; error-token light on --color-bg 5.991, on --color-surface-0 6.470, on --color-emphasis 5.492, 0 problems; full suite 6 failed and 1836 passed, the six exactly the MEU-178 Reds (D-1682)'
+    resolution_path: 'Fixed in Session 108 on 2026-11-28 (plan docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes): MEU-180 ERROR_LIGHT moves the light --color-error in styles.css from #dc2626 to #b91c1c, already the light --color-error-fill and --color-error-hover, which keeps at least 4.5:1 on --color-bg, --color-surface-0 and --color-emphasis; the dark #ff5555 is unchanged (D-1663). AC-180.3 and AC-180.4 pass. Resolved at row 8 under D-1683, because unit tests and checks prove the fix in full'
     category: MEU-NEW
     priority: P4
     related:
@@ -6883,10 +6893,15 @@ issues:
     title: A late boot theme answer can override a theme already on screen
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/lib/theme.ts useSyncDocumentTheme (:147-153): on a retryable 503 FETCH_FAILED it sets `settled`, so the route renders, and keeps retrying; a later success applies the stored theme with applyDocumentTheme, over whatever theme is on screen by then. Session 105''s row 7 E2E run r20261128T142224Z-53eb5b6 hit it: a test''s light toggle was undone mid-test (D-1515, D-1516). A candidate for Mat, not fixed in Session 105 (D-1516 option B).'
     blast_radius: A user who changes the theme in Settings while the first start-up load is still retrying can see it switch back once that load answers. The stored setting is not changed; the next start shows the stored theme. Needs a slow backend start.
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 108 receipts qtt-row2-red.txt (Vitest Red: AC-180.5), qtt-row6-unit.txt (Vitest Green), qtt-row4-remote-check.txt (Electron Red on DELL-7020, run r20261129T002507Z-6b2b7d6) and qtt-row7-remote-check.txt (interim Electron run on DELL-7020, run r20261129T004250Z-4c82d19)'
+      result: 'row 6: 46 passed, AC-180.5 passes; row 4: AC-180.6 failed by an expect; row 7: AC-180.6 passed. Both runs'' only other rows were the 8 DELL-7020 host rows (D-1685)'
+    resolution_path: 'Fixed in Session 108 on 2026-11-28 (plan docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes): MEU-180 BOOT_USER_WINS makes useSyncDocumentTheme keep the theme the document had when the boot began and listen for the user''s theme change; a late stored answer applies only when the user has not changed the theme and the document still shows the boot theme. Resolved under D-1686 after the interim run on DELL-7020 (D-1684), which D-1683 waited for.'
     category: MEU-NEW
     priority: P3
     related:
@@ -6918,11 +6933,16 @@ issues:
     title: The Downloader's add status and error lines sit below the Advanced section instead of above it
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/features/downloader/DownloaderPage.tsx:868-883: the line that holds `add-status` (for example ''Adding — waiting for backend, then yt-dlp extract…'', set at :371) and `error-banner` comes after the closing `</form>` (:866). The Advanced Disclosure (:683-865) is the form''s last child. So both lines render below Advanced, and when Advanced is open they sit under the whole SABR and cookie panel, far from the Add button.'
     blast_radius: 'Downloader page: the add progress and errors such as ''ERROR: [youtube] …: The page needs to be reloaded.'' appear below Advanced and can be missed, more so with Advanced open. No functional effect.'
     notes: 'Mat''s report 2026-11-28 with a screenshot of the dev app: ''the progress message needs to be above the Advanced button''. Likely fix: move the status and error block into the form, above the Advanced Disclosure, and keep the test ids. Check the Electron E2E tests that find these lines by position.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 108 receipts qtt-row1-red.txt (Vitest Red: AC-177.1 and AC-177.2), qtt-row5-unit.txt (Vitest Green), qtt-row4-remote-check.txt (Electron Red on DELL-7020, run r20261129T002507Z-6b2b7d6) and qtt-row7-remote-check.txt (interim Electron run on DELL-7020, run r20261129T004250Z-4c82d19)'
+      result: 'row 5: 142 passed, AC-177.1 and AC-177.2 pass; row 4: AC-177.3, AC-177.4 and AC-159.5 failed by an expect; row 7: AC-177.3, AC-177.4 and AC-159.2 to AC-159.5 passed. Both runs'' only other rows were the 8 DELL-7020 host rows (D-1685)'
+    resolution_path: 'Fixed in Session 108 on 2026-11-28 (plan docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes): MEU-177 STATUS_PLACE moves the add status slot (add-status and error-banner) unchanged into the add form, after the options row and before the add-advanced-toggle disclosure, outside the emphasis frame (D-1671); the gap test''s AC-159.5 checks the new position (D-1667). Resolved under D-1686 after the interim run on DELL-7020 (D-1684), which D-1683 waited for.'
     category: MEU-NEW
     priority: P3
     meu_links:
@@ -6995,13 +7015,18 @@ issues:
     title: The Convert and Downloader queue toolbars sit at the right end of the row and do not stand out as a line
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/components/queue/QueueToolbar.tsx:203: the toolbar root has `ml-auto` (TOOLBAR_END, D-1098, amendment A1 of Session 88), so in QueueHeaderRow (QueueHeaderRow.tsx:65, a wrapping flex row) Start, Pause after this job, Clear finished and More are pushed to the right edge, away from the item count and its More menu. The row has no background, so the controls do not read as one toolbar line. QueueHeaderRow is used by ConvertPage.tsx and DownloaderPage.tsx only; Transcript has its own TranscriptToolbar.'
     blast_radius: 'Convert and Downloader pages: the queue controls are spread across the row and easy to miss. No functional effect.'
     related:
       - QUEUE-PAUSE-NO-FEEDBACK
     notes: 'Mat''s report 2026-11-28 with a screenshot: ''Controls need to be aligned to the left see image also they need sligh background change so they stand out as line and catch the eye.'' and ''the controls alignement to the left applies to Conver and Download pages''. Constraint: D-1098 put the toolbar at the right end because, when it followed the chips, the long status ''Queue stops when the current job ends'' moved Clear finished by about 420 px (AC-155.15 in Session 88). A left-aligned toolbar must keep a fixed x, for example by coming first in the row or on its own line, before the chips. The background should be a theme token surface, like the emphasis surface of Session 105 (MEU-171), with contrast checked in both themes. Mat 2026-11-28: ''transcript is already correct'': the Transcript toolbar (features/transcript/TranscriptToolbar.tsx:49, `flex items-center gap-1.5 self-start`, no ml-auto) is the model.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 108 receipts qtt-row3-red.txt (Vitest Red: AC-178.1 to AC-178.5), qtt-row9-unit.txt (Vitest Green), qtt-row4-remote-check.txt (Electron Red on DELL-7020, run r20261129T002507Z-6b2b7d6) and qtt-row11-dell-console.txt (Electron Green on DELL-7020, run r20261129T005550Z-9094ca3)'
+      result: 'row 4: AC-178.8 (8 rows), AC-178.10 (4) and AC-52.6 (both files) failed by an expect, AC-178.9 passed 4 times; row 11: AC-178.8 (8), AC-178.9 (4), AC-178.10 (4), AC-52.6 (4), AC-155.12 and AC-155.15 passed. Both runs'' only other rows were the 8 DELL-7020 host rows (D-1685)'
+    resolution_path: 'Fixed in Session 108 on 2026-11-28 (plan docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes): MEU-178 TOOLBAR_START and TOOLBAR_LINE put the shared queue toolbar on a line of its own, queue-toolbar-line, first in the queue header of the Downloader and Convert pages, without ml-auto (D-1660); STRIP_TOKENS and STRIP_RULE give it the --color-queue-strip band, candidate A (D-1661, D-1662). The Transcript page is unchanged. Resolved under D-1687 after the Green run on DELL-7020 (D-1684).'
     category: MEU-NEW
     priority: P3
     meu_links:

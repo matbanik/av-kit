@@ -680,6 +680,22 @@ export function DownloaderPage() {
           </select>
         )}
         </div>
+      <div className="min-h-6 max-w-[var(--layout-page-max-width)]" hidden={!addStatus && !error}>
+      {addStatus ? (
+        <p data-testid="add-status" className="text-fg-muted">
+          {addStatus}
+        </p>
+      ) : (
+        <p data-testid="add-status" hidden />
+      )}
+      {error ? (
+        <p data-testid="error-banner" className="text-error" role="alert">
+          {error}
+        </p>
+      ) : (
+        <p data-testid="error-banner" hidden className="text-error" />
+      )}
+      </div>
         <Disclosure
           id="downloader-add-advanced"
           title="Advanced"
@@ -865,22 +881,6 @@ export function DownloaderPage() {
         </Disclosure>
       </form>
 
-      <div className="min-h-6 max-w-[var(--layout-page-max-width)]" hidden={!addStatus && !error}>
-      {addStatus ? (
-        <p data-testid="add-status" className="text-fg-muted">
-          {addStatus}
-        </p>
-      ) : (
-        <p data-testid="add-status" hidden />
-      )}
-      {error ? (
-        <p data-testid="error-banner" className="text-error" role="alert">
-          {error}
-        </p>
-      ) : (
-        <p data-testid="error-banner" hidden className="text-error" />
-      )}
-      </div>
       </div>
 
       {/*

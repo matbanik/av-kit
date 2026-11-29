@@ -119,19 +119,25 @@ export function QueueHeaderRow({
   return (
     <QueueHeaderFrame
       leading={
-        <QueueSelectionHeader
-          total={total}
-          selectedCount={selectedCount}
-          onToggleAll={onToggleAll}
-          ariaLabel={selectionAriaLabel}
-        />
+        <>
+          {/* TOOLBAR_LINE (D-1660): the toolbar's own line, first in the header row. */}
+          <div data-testid="queue-toolbar-line" className="queue-toolbar-strip basis-full">
+            <QueueToolbar {...toolbar} />
+          </div>
+          <QueueSelectionHeader
+            total={total}
+            selectedCount={selectedCount}
+            onToggleAll={onToggleAll}
+            ariaLabel={selectionAriaLabel}
+          />
+        </>
       }
       statuses={statuses}
       counts={counts}
       summaryTestId={summaryTestId}
       processorTestId={processorTestId}
       processorLabel={processorLabel}
-      actions={<QueueToolbar {...toolbar} />}
+      actions={null}
     />
   )
 }

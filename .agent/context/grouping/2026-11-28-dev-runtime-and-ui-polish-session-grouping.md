@@ -209,7 +209,7 @@ They may be written at the same time by fresh workers, each in its own plan fold
 | Session | Slug | MEUs | Band | Status | Plan folder |
 |---------|------|------|------|--------|-------------|
 | 107 | `runtime-and-app-menu` | MEU-175, MEU-176, MEU-179 | P2 | proposed | `docs/execution/plans/2026-11-28-runtime-and-app-menu/` |
-| 108 | `queue-toolbar-and-theme-fixes` | MEU-177, MEU-178, MEU-180 | P3 | proposed | `docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/` |
+| 108 | `queue-toolbar-and-theme-fixes` | MEU-177, MEU-178, MEU-180 | P3 | executed (Session 108) | `docs/execution/plans/2026-11-28-queue-toolbar-and-theme-fixes/` |
 
 ---
 

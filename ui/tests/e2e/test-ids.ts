@@ -559,3 +559,5 @@ export const TRANSCRIPT_CHANNEL_SECTION = 'transcript-channel-section'
 export const ADD_ADVANCED_SURFACE = 'add-advanced-surface'
 export const COOKIE_PROFILE_HINT = 'cookie-profile-hint'
 export const COOKIE_BROWSER_NOTE = 'cookie-browser-note'
+// MEU-178 queue toolbar line ID.
+export const QUEUE_TOOLBAR_LINE = 'queue-toolbar-line'

@@ -1402,7 +1402,7 @@ test('AC-52.6 downloader header wraps at narrow width and updates its live proce
   const toolbar = await header.getByTestId('queue-toolbar').boundingBox()
   expect(selection).not.toBeNull()
   expect(toolbar).not.toBeNull()
-  expect(toolbar!.y).toBeGreaterThan(selection!.y)
+  expect(toolbar!.y).toBeLessThan(selection!.y)
   await expect(header.getByTestId('queue-toolbar-pause')).toBeVisible()
   await header.getByTestId('queue-toolbar-pause').click()
   await expect.poll(async () => (await seam.callsTo('/downloads/pause', 'POST')).length).toBe(1)

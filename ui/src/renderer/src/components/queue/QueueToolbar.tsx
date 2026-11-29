@@ -198,9 +198,9 @@ export function QueueToolbar({
   }
 
   return (
-    // TOOLBAR_END (D-1098, amendment A1): the toolbar sits at the right end of its line, so the chips
-    // beside it cannot move it; when space runs out it drops to the next line at the right edge.
-    <div className="relative inline-flex self-start ml-auto" ref={containerRef}>
+    // TOOLBAR_START (Mat, 2026-11-28; D-1611): the toolbar sits at the start of its own line, the
+    // queue-toolbar-line strip before the selection header and the chips, so they cannot move it.
+    <div className="relative inline-flex self-start" ref={containerRef}>
       <div className={groupClasses} data-testid="queue-toolbar" role="toolbar" aria-label={label}>
         <button
           type="button"

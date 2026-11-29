@@ -11,6 +11,8 @@
   --color-fg-muted: #bae6fd;
   --color-emphasis: #323d4a;
   --color-emphasis-edge: #5e93a3;
+  --color-queue-strip: #323d4a;
+  --color-queue-strip-edge: #5e93a3;
 
   --color-accent-cyan: #8be9fd;
   --color-accent-green: #50fa7b;
@@ -90,6 +92,8 @@
   --color-fg-muted: #475569;
   --color-emphasis: #e8edf2;
   --color-emphasis-edge: #427c90;
+  --color-queue-strip: #e8edf2;
+  --color-queue-strip-edge: #427c90;
   --color-accent-cyan: #155e75;
   --color-accent-green: #16a34a;
   --color-accent-purple: #6d28d9;
@@ -116,7 +120,7 @@
   --color-status-filled: #166534;
   --color-status-rejected: #991b1b;
   --color-status-canceled: #64748b;
-  --color-error: #dc2626;
+  --color-error: #b91c1c;
   --color-overlay: rgba(0, 0, 0, 0.45);
   --color-border-subtle: #e2e8f0;
   --shadow-elevated: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
@@ -159,6 +163,13 @@ body,
   border-radius: var(--radius-md);
   background: var(--color-emphasis);
   padding: 0.75rem;
+}
+
+.queue-toolbar-strip {
+  background: var(--color-queue-strip);
+  border: 1px solid var(--color-queue-strip-edge);
+  border-radius: var(--radius-md);
+  padding: 0.25rem;
 }
 
 .nav-rail {
