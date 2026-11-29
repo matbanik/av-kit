@@ -6,7 +6,7 @@
 
 ## Goal
 
-Ship a Windows-first desktop installer that starts the Electron shell, a localhost FastAPI backend, and (optionally) an MCP stdio server — without bundling Kokoro weights. After install, everything except YouTube / Hugging Face calls, the one-time pinned spaCy model wheel (`github.com/explosion/spacy-models` releases; [03 §TTS runtime assets](03-service-layer.md#tts-runtime-assets-residual)) and the update check works offline. The update check asks `github.com` for the newest release of the public repository on the schedule chosen in Settings (once a week by default, once a month, or never), at each start while a found update waits, and when the user clicks Check now. The request carries no identifier, only what any HTTPS request shows (the address and a user agent), and Never stops the scheduled request ([§In-app update (residual)](#in-app-update-residual); D-1544, the plan's recommendation while Mat's ruling is open).
+Ship a Windows-first desktop installer that starts the Electron shell, a localhost FastAPI backend, and (optionally) an MCP stdio server — without bundling Kokoro weights. After install, everything except YouTube / Hugging Face calls, the one-time pinned spaCy model wheel (`github.com/explosion/spacy-models` releases; [03 §TTS runtime assets](03-service-layer.md#tts-runtime-assets-residual)) and the update check works offline. The update check asks `github.com` for the newest release of the public repository on the schedule chosen in Settings (once a week by default, once a month, or never), at each start while a found update waits, and when the user clicks Check now. The request carries no identifier, only what any HTTPS request shows (the address and a user agent), and Never stops the scheduled request ([§In-app update (residual)](#in-app-update-residual); D-1544, ruled by Mat on 2026-11-28).
 
 | Source | Decision |
 |--------|----------|
@@ -430,7 +430,7 @@ Two residual MEUs from Mat's request of 2026-11-26 for an update from inside the
 > **Delivered (Session 106).**
 > - `FEED_BLOCK` and `DIST_NEVER_PUBLISHES`: `ui/electron-builder.yml` names the GitHub provider for `matbanik/av-kit` with no other key, and every build script still passes `--publish never`.
 > - `FEED_CHECK`: `tools/check_update_feed.py` compares `latest.yml` and the `.blockmap` with the built installer (file name, size, SHA-512) and with `resources/app-update.yml`. On a product build of this plan's snapshot it returned `feed-ok` for `av-kit-Setup-0.1.0-rc.5.exe` (371,756,740 B, blockmap 388,536 B), `feed-missing` without `latest.yml` and `sha512-mismatch` for one changed byte.
-> - `FEED_CHECKLIST`: `docs/releases/publish-checklist-update-feed.md` adds the two feed files to each release's upload. No tool uploads. The first release that carries them is Mat's step; users of rc.5 and earlier install that release by hand once.
+> - `FEED_CHECKLIST`: `docs/releases/publish-checklist-update-feed.md` adds the two feed files to each release's upload. No tool uploads. The first release that carries them is `v0.1.0-rc.6` (D-1709, Mat, 2026-11-28); users of rc.5 and earlier install it by hand once.
 > - AC-173.1 to AC-173.5; plan decisions D-1540 to D-1554, and the execution decisions in the MEU-173 handoff.
 > - Plan `docs/execution/plans/2026-11-26-app-auto-update/`.
 
@@ -454,10 +454,10 @@ Two residual MEUs from Mat's request of 2026-11-26 for an update from inside the
 > **Delivered (Session 106).**
 > - `UPDATE_INTERVAL_LEAF`: `app.update_interval` (`weekly`, the default; `monthly`; `never`) in the core registry, the API model and the OpenAPI document, the UI schema, the Settings page and the MCP settings tool, and in [06 §Settings](06-gui.md#settings-page-settings).
 > - `UPDATE_SCHEDULE`, `UPDATER_CONFIG`, `UPDATE_TICK`, `UPDATE_STATE`, `UPDATE_QUIET_FAILURE` and `UPDATE_NOTICE_ONCE`: the packaged app checks on the interval (a found update is checked again at each start), downloads in the background, fails quietly with no network, and shows one notice per downloaded version. A development run never checks.
-> - `UPDATE_IPC` and `UPDATES_CARD`: Settings → Updates holds the interval, Check now, the status and **Restart and update**, and says that updates are checked by the release's SHA-512 and are not signed (D-1543, the plan's recommendation while Mat's ruling is open).
+> - `UPDATE_IPC` and `UPDATES_CARD`: Settings → Updates holds the interval, Check now, the status and **Restart and update**, and says that updates are checked by the release's SHA-512 and are not signed (D-1543, ruled by Mat on 2026-11-28).
 > - `UPDATE_INSTALL_ORDER`, `APP_RUNNING_CHECK` and `UNINSTALL_CACHE_RECURSIVE`: the backend stops before the installer starts, the installer stops every process under the install folder (the MCP server too) and keeps user data, and an uninstall removes the updater's cache.
 > - `HOST_PAYLOAD`, `INSTALL_STAGE_RULES` and `ROUND_TRIP`: the installer pair and its feed passed on the dev PC (row 16: `pair-ok`). On the remote E2E host, run r20261128T024018Z-d7983df passed the main suite (266 of 266) and the install stage (2 of 2): an installed `0.0.901` found, downloaded and installed `0.0.902` from the local feed and kept its setting, marker file and sign-in value (AC-174.19), and the uninstall then removed the updater's cache and both sign-in values (AC-174.20). Three earlier runs failed at AC-174.19 because Windows reads Start at sign-in under the app's AppUserModelId, which was still Electron's default at startup; `boot()` now sets it to the appId before it reads the login item (D-1583).
-> - AC-174.1 to AC-174.21; plan decisions D-1540 to D-1554, and the execution decisions in the MEU-174 handoff. Users get the updater with the first release that carries the feed files, which is Mat's step.
+> - AC-174.1 to AC-174.21; plan decisions D-1540 to D-1554, and the execution decisions in the MEU-174 handoff. Users get the updater from `v0.1.0-rc.6`, the first release that carries the feed files (D-1709).
 > - Plan `docs/execution/plans/2026-11-26-app-auto-update/`.
 
 ## Residuals registered 2026-11-28

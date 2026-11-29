@@ -1,6 +1,6 @@
 [project]
 name = "av-kit"
-version = "0.1.0rc5"
+version = "0.1.0rc6"
 description = "YouTube media toolkit workspace"
 license = "MIT"
 requires-python = ">=3.11"

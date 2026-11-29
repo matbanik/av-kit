@@ -1155,21 +1155,25 @@ open_decisions:
   - id: D-1543
     stage: planning
     question: Is SHA-512 from the feed over HTTPS, with no publisher signature, enough trust for an update that installs on one click?
-    resolution: open
+    resolution: human
     class: one-way-door
     mandatory: [M-4]
     recommendation: "A: ship it, and say so in the release notes, the README and the Settings card."
-    reasoning: "Mat's to make. Once a release carries the updater, every installed copy trusts whatever the repository's release assets hold; that cannot be taken back from installed copies, and the statement goes into public documents."
-    human_message_reference: null
+    chosen: "A: ship the updater with SHA-512 over HTTPS and no publisher signature, and say so in the release notes, the README and the Settings card. First carried by v0.1.0-rc.6."
+    source_tag: Human-approved
+    reasoning: "Mat's to make. Once a release carries the updater, every installed copy trusts whatever the repository's release assets hold; that cannot be taken back from installed copies, and the statement goes into public documents. Ruled 2026-11-28 on the HDP brief, which recommended A."
+    human_message_reference: "USER_EXPLICIT 2026-11-28 'commit the triage, all recommendations accepted, also include version bump and executable creation and upload to github'"
   - id: D-1544
     stage: planning
     question: The app starts to contact github.com by itself. How do the works-offline and privacy statements change?
-    resolution: open
+    resolution: human
     class: one-way-door
     mandatory: [M-4, M-12]
     recommendation: "A: name the request in 07 §Goal, the README and the release notes, with Never as the switch."
-    reasoning: "Mat's to make. The statements are public, and the request tells GitHub that an av-kit install exists at an address."
-    human_message_reference: null
+    chosen: "A: name the GitHub request in 07 §Goal, the README and the release notes; keep the weekly default (D-1541); Never is the user's switch."
+    source_tag: Human-approved
+    reasoning: "Mat's to make. The statements are public, and the request tells GitHub that an av-kit install exists at an address. Ruled 2026-11-28 on the HDP brief, which recommended A over B (Never as the default)."
+    human_message_reference: "USER_EXPLICIT 2026-11-28 'commit the triage, all recommendations accepted, also include version bump and executable creation and upload to github'"
 ```
 
 ### D-1540: Which releases does the app offer?
