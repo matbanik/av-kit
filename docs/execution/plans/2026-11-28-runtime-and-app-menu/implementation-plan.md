@@ -446,6 +446,75 @@ decision_log:
     research: {engine: none, sources: []}
     reasoning: "Handed to the agent: USER_EXPLICIT 2026-11-18 'make the decisions always the recommenations'. The full steps ran fresh and passed against the same tested_state; only remote-run-2, already blocked by B-9, failed. The blocked whole-gate record keeps that visible, so nothing claims the E2E passed. B, stopping for Mat, would hold MEU-175, which needs no E2E, on the mini-air's Node install."
     human_message_reference: null
+  - id: D-1631
+    stage: execution
+    question: "Rows 6 and 9 (B-9, S7): Mat asked for them on DELL-7020. Row 6's snapshot-commit.py --verify needs HEAD to be the snapshot's parent, and HEAD has moved twice since. Run row 6 at the recorded Red snapshot with its identity checked another way, rebuild a new Red snapshot, or do nothing?"
+    resolution: autonomous
+    class: two-way
+    mandatory: []
+    chosen: "A: row 6 runs at the recorded Red snapshot 2bc0d84 (ram-snapshot-6.json), after a check that the tree of 2bc0d84 (git rev-parse) equals the record's tree 44d4b20e; row 9 runs at 10ca8eb, the committed Green of this plan. Both through e2e_remote.py run on the DELL-7020 config (~/.config/av-kit/e2e-host-dell-7020.json, D-1684), with the row's own run-check arguments."
+    source_tag: Human-Approved
+    precedents:
+      - "Session 108 D-1684: E2E moves to DELL-7020 with a portable Node 26.13.0 under the av-kit root"
+      - "e2e_remote.py run git-archives any commit; the commit need not be checked out"
+    research: {engine: none, sources: []}
+    reasoning: "Handed to the agent: USER_EXPLICIT 2026-11-18 'make the decisions always the recommenations'. The host is Mat's choice in quotable words. The recorded snapshot is the exact Red tree the row was planned on, and a tree-id match proves it byte for byte, which is what --verify's parent and blob checks were there to prove while the tree was live. B, a new snapshot on today's HEAD, would hold Session 108's code and no longer be Red for AC-179.8. C, do nothing, leaves MEU-176 and MEU-179 pending."
+    human_message_reference: "Mat 2026-11-28: 'run session 107 E2E rows on DELL-7020'"
+  - id: D-1632
+    stage: execution
+    question: "AC-176.5 lives in copy-system-clipboard.test.ts, which skips itself unless the gated stage runs it, and tools/e2e_host/known-failures.json gates it only for the mini-air label. On DELL-7020 it would skip (S8: INCOMPLETE). Add a gated entry for dell-7020 for these two runs only, commit one, or leave AC-176.5 incomplete?"
+    resolution: autonomous
+    class: two-way
+    mandatory: []
+    chosen: "A: two temporary dell-7020 gated entries that mirror the mini-air ones (capture-system-clipboard.test.ts for the D-1301 primer, copy-system-clipboard.test.ts), written before row 6 and restored byte for byte after row 9, with the file's SHA-256 recorded before and checked after. Nothing about it is committed."
+    source_tag: Local Canon
+    precedents:
+      - "e2e_remote.py reads KNOWN_FILE from the working tree, and label_gated() picks the gated files by label"
+      - "tests/tooling/test_e2e_remote.py::test_ac_11_known_tracked_list pins the gated list to the two mini-air entries"
+      - "Session 108 next-session prompt, open human decision 'DELL-7020 host parity': the committed entry and .NET 8 stay Mat's"
+    research: {engine: none, sources: []}
+    reasoning: "Handed to the agent: USER_EXPLICIT 2026-11-18 'make the decisions always the recommenations'. The gated stage on DELL-7020 is the only route to AC-176.5's proof without the mini-air. A committed entry would break the pinned test and decide Mat's open parity question; the temporary edit decides neither. C, leaving AC-176.5 INCOMPLETE, is allowed by S8 but keeps MEU-176 short of its last AC."
+    human_message_reference: null
+  - id: D-1633
+    stage: execution
+    question: "DELL-7020 fails two capture-picker.test.ts rows that the mini-air passes (no .NET 8 Desktop Runtime, Session 108 D-1685), so run-check.py alone would refuse both rows on host grounds. Accept those rows by a plan-local parity rule, install .NET on DELL-7020, or do nothing?"
+    resolution: autonomous
+    class: two-way
+    mandatory: []
+    chosen: "A: dell-parity.py runs run-check.py's own check unchanged on a copy of the run's summary without the accepted rows. A row is accepted only when it is a main-stage new row whose file, title and status match a new row of Session 108's DELL-7020 baseline (run r20261129T005550Z-9094ca3) and its file is none of this plan's spec files. In Green it forgives only the run's new-failures exit=40, and only when no main or gated new row is left. Selftest of 7 cases, ruff clean."
+    source_tag: Local Canon
+    precedents:
+      - "Session 108 D-1685 and D-1688 (host-parity.py): the same rule for Session 108's DELL-7020 rows"
+    research: {engine: none, sources: []}
+    reasoning: "Handed to the agent: USER_EXPLICIT 2026-11-18 'make the decisions always the recommenations'. The rows are in a file this plan never touches and fail the same way with this plan's specs already passing beside them (Session 108's run). B, installing .NET, changes Mat's fleet host, which is his open decision. C leaves both rows refused on host grounds."
+    human_message_reference: null
+  - id: D-1634
+    stage: execution
+    question: "Row 9 planned ram-snapshot-9.json from a live Green tree, which was never made: the Green was committed as c8e8062 and 10ca8eb. Snapshot again, or run at the commit?"
+    resolution: autonomous
+    class: two-way
+    mandatory: []
+    chosen: "A: run row 9 at 10ca8eb directly; the commit is the Green tree, and its tree id goes into the row's Ran note in place of the snapshot record."
+    source_tag: Local Canon
+    precedents:
+      - "D-1631: a commit's tree id proves its bytes"
+    research: {engine: none, sources: []}
+    reasoning: "Handed to the agent: USER_EXPLICIT 2026-11-18 'make the decisions always the recommenations'. A snapshot of a committed tree would only copy the commit. B, a snapshot of today's HEAD, would add Session 108's code to the run."
+    human_message_reference: null
+  - id: D-1635
+    stage: execution
+    question: "After rows 6 and 9 passed on DELL-7020, row 10's row-check.py canon and register refuse: canon compares 02, 06 and 07 with their row 0 bytes plus row 10's edits, and Session 108's commit 331b973 has since changed them (06 fails with no edit from this run); register reads any '### B-6' or '### B-9' heading as rows 6 and 9 still blocked, and the repo keeps a cleared block with a Cleared note. Change the checkers, delete the blocks, or record the two refusals as stale?"
+    resolution: autonomous
+    class: two-way
+    mandatory: []
+    chosen: "A: record both as row-0-bound checks that no longer apply; keep the checkers and the B-6 and B-9 blocks, each with a Cleared note. Receipts ram-e2e-close-canon.txt (3 problems, one per canon file, 06 among them) and ram-e2e-close-register.txt (exactly the two gated issues, resolved where the check wants open); row-check status MEU-176 MEU-179 ready_for_review passes."
+    source_tag: Local Canon
+    precedents:
+      - "docs/execution/plans/2026-11-26-entry-emphasis-and-advanced/task.md: B-7 kept with a 'Cleared:' note after its rerun passed"
+      - "row-check.py:342-356 register: blocked = a B-6 or B-9 heading in task.md"
+    research: {engine: none, sources: []}
+    reasoning: "Handed to the agent: USER_EXPLICIT 2026-11-18 'make the decisions always the recommenations'. Both checks were written for the session's own tree before any commit; the register's two problems are the change the reruns were for. B, editing the checkers after the fact, would rewrite a reviewed plan script to pass. C, deleting the blocks, would remove the record of why the rows waited."
+    human_message_reference: null
 ```
 
 ### D-1620: How the dev app's Deno shows in Settings

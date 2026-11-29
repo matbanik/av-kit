@@ -2,7 +2,7 @@
 date: "2026-11-28"
 project: "2026-11-28-runtime-and-app-menu"
 meu: "MEU-179"
-status: "blocked"
+status: "complete"
 action_required: "VALIDATE_AND_APPROVE"
 template_version: "2.2"
 verbosity: "standard"
@@ -15,7 +15,7 @@ predecessor: "2026-11-28-runtime-and-app-menu-MEU-176-handoff.md"
 
 # Handoff: 2026-11-28-runtime-and-app-menu-MEU-179-handoff
 
-> **Status**: `blocked`
+> **Status**: `complete`
 > **Action Required**: `VALIDATE_AND_APPROVE`
 
 ---
@@ -23,10 +23,10 @@ predecessor: "2026-11-28-runtime-and-app-menu-MEU-176-handoff.md"
 ## Scope
 
 **MEU**: MEU-179 `app-menu-update-entry` (phase 7, matrix 7.12), from `APP-MENU-NO-UPDATE-ENTRY` (grouping D-1605). This handoff is the third of three: [MEU-175](2026-11-28-runtime-and-app-menu-MEU-175-handoff.md) → [MEU-176](2026-11-28-runtime-and-app-menu-MEU-176-handoff.md) → MEU-179. The session's gate, shared departures and execution decisions are in the MEU-175 handoff.
-**Build Plan Section**: `docs/build-plan/07-distribution.md` §App menu update entry (residual), with its `Delivered (Session 107); its Electron E2E has not run` note (row 10).
+**Build Plan Section**: `docs/build-plan/07-distribution.md` §App menu update entry (residual), with its `Delivered (Session 107)` note (row 10; its E2E sentence updated after rows 6 and 9).
 **Predecessor**: [2026-11-28-runtime-and-app-menu-MEU-176-handoff.md](2026-11-28-runtime-and-app-menu-MEU-176-handoff.md). Session 107 ran from `b4d11f3` (`baseline.sha`), and `HEAD` did not move.
 
-**Status `blocked`.** The product change and its unit tests are done and pass. The Electron E2E criterion (AC-179.8) is written but has not run: the mini-air refused the E2E precondition (Node 24.21.0 where the repo pins 26.13.0; S7, task.md B-6 and B-9). MEU-179 stays `pending` and `APP-MENU-NO-UPDATE-ENTRY` stays open until rows 6 and 9 run. The review is asked to judge the delivered part.
+**Status `complete`.** The product change and its unit tests pass. The Electron E2E criterion first could not run (the mini-air has Node 24.21.0; S7, task.md B-6 and B-9). On Mat's word it ran on DELL-7020 (D-1631 to D-1634): AC-179.8's three tests failed at Red and pass at `10ca8eb`. `APP-MENU-NO-UPDATE-ENTRY` is resolved and MEU-179 is `approved` after execution review round 2.
 
 - **`APP_MENU_TEMPLATE`.** `ui/src/main/app-menu.ts` exports a pure `buildAppMenuTemplate({ onAbout, onCheckForUpdates })`: the roles `fileMenu`, `editMenu`, `viewMenu`, `windowMenu`, then `help` with `about-av-kit` "About av-kit" and `check-for-updates` "Check for updates", with no accelerator. `installAppMenu` sets it once.
 - **`MENU_CHECK` (D-1625).** Check for updates is always enabled. Its click restores, shows and focuses the main window, sends `menu-open-updates`, then calls `appUpdater?.check()`, the same call as `update-check` (D-1548). The controller's own guard keeps a `disabled` or busy state.
@@ -51,7 +51,7 @@ predecessor: "2026-11-28-runtime-and-app-menu-MEU-176-handoff.md"
 | AC-179.5 | unit (Vitest) | A push on `/settings` reveals `updates` through the received event; a push elsewhere navigates to `/settings`, and `SettingsPage` on mount takes the held request once; a route change away before mount drops it | Spec: 07 Result row; D-1626 | `ui/tests/unit/menu-open-updates.test.ts:145` | ✅ |
 | AC-179.6 | unit (Vitest) | `MENU_OPEN_UPDATES_CHANNEL` is `'menu-open-updates'` and not in `RENDERER_TO_MAIN_CHANNELS` (25); `onMenuOpenUpdates` is in `API_KEYS` just before `pasteCaptureImage` | D-1626; AC-132.12 | `ui/tests/unit/menu-open-updates.test.ts:205` | ✅ |
 | AC-179.7 | unit (Vitest, source) | `index.ts` calls `installAppMenu` once, after the main window is created; `capture-tray.ts` matches its baseline SHA-256 | Spec: 07 Scope row | `ui/tests/unit/app-menu.test.ts:251`; gate `tray-unchanged` | ✅ |
-| AC-179.8 | E2E (main stage, mini-air) | In a dev run: the menu has the four roles and the two Help items; from Download, `check-for-updates` shows Settings with `updates-settings` in view, "Updates run in the installed app" and `settings-update-check` disabled; `about-av-kit` records one call with `Version <app.getVersion()>` | Spec: 07 Tests row | `ui/tests/e2e/app-menu.test.ts:56`, `:78`, `:107` (written, not run) | INCOMPLETE (S7, B-6 and B-9) |
+| AC-179.8 | E2E (main stage, DELL-7020) | In a dev run: the menu has the four roles and the two Help items; from Download, `check-for-updates` shows Settings with `updates-settings` in view, "Updates run in the installed app" and `settings-update-check` disabled; `about-av-kit` records one call with `Version <app.getVersion()>` | Spec: 07 Tests row | `ui/tests/e2e/app-menu.test.ts:56`, `:78`, `:107` | ✅ |
 | AC-132.12 (cross-ref) | pin | §Test pins: `ui/tests/unit/capture-paste-main.test.ts:469-474`, `pasteCaptureImage` last in `API_KEYS`, unchanged and passing | Local Canon | gate `pins-scan`, `ui-tests` | ✅ |
 | Channel count (cross-ref) | pin | §Test pins: `ipc-strict-census.test.ts:64`, `clipboard-image-main.test.ts:101`, `login-item-ipc.test.ts:50-51`, `mcp-prompt-ipc.test.ts:71` keep `RENDERER_TO_MAIN_CHANNELS` at 25; `update-ipc.test.ts:10`, `:96`; `app-shell-wiring.test.ts:36`, `:172`; `capture-tray.test.ts`, all unchanged and passing | Local Canon | gate `pins-scan`, `ui-tests` | ✅ |
 | AC-74, AC-141, AC-175, AC-176 (cross-ref) | sibling | AC-74.7, AC-141.9 and AC-141.13 pins and AC-175 are MEU-175's and MEU-176's; those handoffs carry their evidence | the plan | see those handoffs | cross-ref |
@@ -64,7 +64,7 @@ predecessor: "2026-11-28-runtime-and-app-menu-MEU-176-handoff.md"
 
 ### FAIL_TO_PASS
 
-Red is row 5 (`ram-row5-red.txt`: `Test Files  2 failed (2)`, `Tests  7 failed (7)`; `ram-row5-red-check.txt`: `red-check: 1 receipt(s), runner vitest, 7 required test(s), 0 allowed pass(es) (--allow-pass), 0 expected pass(es) (--expect-pass), 0 step target(s), 0 problem(s)`). Green is row 8 (`ram-row8-green.txt`: `Test Files  9 passed (9)`, `Tests  89 passed (89)`). AC-179.8 has no Red: row 6's host run did not take place.
+Red is row 5 (`ram-row5-red.txt`: `Test Files  2 failed (2)`, `Tests  7 failed (7)`; `ram-row5-red-check.txt`: `red-check: 1 receipt(s), runner vitest, 7 required test(s), 0 allowed pass(es) (--allow-pass), 0 expected pass(es) (--expect-pass), 0 step target(s), 0 problem(s)`). Green is row 8 (`ram-row8-green.txt`: `Test Files  9 passed (9)`, `Tests  89 passed (89)`). The E2E Red is row 6 on DELL-7020 (`r20261129T030635Z-2bc0d84`) and its Green row 9 (`r20261129T031842Z-10ca8eb`); see §DELL-7020 runs.
 
 | Test | Red Output (hash/snippet) | Green Output | File:Line |
 |------|---------------------------|--------------|-----------|
@@ -75,10 +75,26 @@ Red is row 5 (`ram-row5-red.txt`: `Test Files  2 failed (2)`, `Tests  7 failed (
 | AC-179.5 | `updates-open.ts exists: expected undefined…` | Row 8 | `ui/tests/unit/menu-open-updates.test.ts:145` |
 | AC-179.6 | `MENU_OPEN_UPDATES_CHANNEL: expected undefined to be 'menu-open-updates'` | Row 8 | `ui/tests/unit/menu-open-updates.test.ts:205` |
 | AC-179.7 | `app-menu exports buildAppMenuTemplate: expected 'undefined' to be 'function'` | Row 8 | `ui/tests/unit/app-menu.test.ts:251` |
+| AC-179.8 the menu has the four roles and the two Help items | Row 6: `Error: the top-level roles` | Row 9: `run-check main AC-179.8: passed (3)` | `ui/tests/e2e/app-menu.test.ts:56` |
+| AC-179.8 Check for updates opens Settings at a disabled Updates card | Row 6: `Error: the menu has check-for-updates` | Row 9 | `ui/tests/e2e/app-menu.test.ts:78` |
+| AC-179.8 About records av-kit and its version | Row 6: `Error: the menu has about-av-kit` | Row 9 | `ui/tests/e2e/app-menu.test.ts:107` |
 
 D-1629: in Green, `menu-open-updates.test.ts` failed at random, because a `SettingsPage` mounted by one test stayed mounted and took the next test's event. The teardown repair unmounts it after each test; no assertion, title or fixture value changed, and the file was recorded again as Red row 8r (`ram-row8-redrecord.txt`: `red-record row 8r: ui/tests/unit/menu-open-updates.test.ts 6d9f643316bc…`; `app-menu.test.ts` stays `28064ea47bf7…`). The Red result stands: each test failed at its first assertion, before any mount.
 
-### Mini-air runs
+### DELL-7020 runs
+
+Mat, 2026-11-28: "run session 107 E2E rows on DELL-7020". Both rows ran there (D-1631 to D-1634): row 6 at the recorded Red snapshot `2bc0d84` (tree `44d4b20e`, equal to `ram-snapshot-6.json`'s), row 9 at the committed Green `10ca8eb` (tree `0fb55b26`). Two temporary `dell-7020` gated entries in `tools/e2e_host/known-failures.json` let the gated stage run; the file was restored byte for byte after row 9 (SHA-256 `bad67df4…` before and after, D-1632). `run-check.py` ran unchanged inside `dell-parity.py`, which accepts only the two `capture-picker.test.ts` rows that DELL-7020 fails for want of the .NET 8 Desktop Runtime, matched by file, title and status against Session 108's DELL-7020 run (D-1633).
+
+| Row | Run | Commit | Last line | Main stage | Gated outcome |
+|-----|-----|--------|-----------|------------|---------------|
+| 6 (Red) | `r20261129T030635Z-2bc0d84` | `2bc0d84` | `e2e-remote: new-failures exit=40` (`ram-row6-run.txt`) | 282 tests, 276 expected, 6 unexpected | `run`, `no-remote-session`; 6 tests, 5 expected, 1 unexpected (AC-176.5); primer 2/2 |
+| 9 (Green) | `r20261129T031842Z-10ca8eb` | `10ca8eb` | `e2e-remote: new-failures exit=40` (`ram-row9-run.txt`) | 282 tests, 280 expected, 2 unexpected (the 2 accepted host rows) | `run`, `no-remote-session`; 6 tests, 6 expected; primer 2/2, other 4/4, AC-176.5 passed |
+
+Row 9's first attempt named a wrong commit prefix and was refused on the dev PC (`commit-unknown exit=26`, `ram-row9-attempt1-run.txt`); it reached no host. Both checks printed `check: ok` with `node=v26.13.0` and `session-probe: state=none`.
+
+AC-179.8 has no gated stage; the gated column is MEU-176's AC-176.5.
+
+### Mini-air runs (first attempt)
 
 No host run took place. Both remote runs were refused at the host check, before a run id existed.
 
@@ -90,6 +106,14 @@ No host run took place. Both remote runs were refused at the host check, before 
 Both checks printed `prereq: node=v24.21.0 uv=True vcruntime=True ffmpeg=True ffprobe=True free_gb=364.1`. No line `e2e-remote: …` exists for either row. AC-179.8 has no gated stage.
 
 ### Commands Executed
+
+```json
+{"schema_version": "evidence.v1", "cwd": "P:/av-kit", "check_id": "ram-6-e2e-red-dell", "command": "AVKIT_E2E_HOST_CONFIG=~/.config/av-kit/e2e-host-dell-7020.json; rtk proxy uv run python tools/e2e_remote.py check, then run 2bc0d8496b299b3adcf0232b19f38255c6d4c7aa --receipts C:/Temp/av-kit/2026-11-28-runtime-and-app-menu/remote, then docs/execution/plans/2026-11-28-runtime-and-app-menu/dell-parity.py ram-row6-run.txt --baseline <Session 108 run r20261129T005550Z-9094ca3 summary.json> -- --expect-red 'AC-176.4 the missing runtime row' --expect-red AC-179.8 --gated-record ram-row6-gated.json; receipts ram-row6-check.txt, ram-row6-run.txt, ram-row6-parity.txt, ram-row6-gated.json", "scope": "Row 6 rerun on DELL-7020 (D-1631 to D-1633): E2E Red of AC-176.4, AC-176.5 and AC-179.8", "phase": "red", "exit_code": 40, "result": "fail", "tested_state": "snapshot commit 2bc0d8496b299b3adcf0232b19f38255c6d4c7aa, tree 44d4b20e23ef52322065578a5b38c94916346e5f", "output": "ram-row6-run.txt: e2e-remote: new-failures exit=40 run=r20261129T030635Z-2bc0d84. ram-row6-parity.txt: 2 host row(s) accepted (capture-picker.test.ts); run-check red AC-176.4 the missing runtime row shows the Deno URL and Copy link: expect(locator).toContainText(expected) failed; run-check red AC-179.8 (3 titles): the top-level roles / the menu has check-for-updates / the menu has about-av-kit; run-check gated: outcome=run reason=no-remote-session primer=2/2 other=3/4 AC-176.5=failed d1301=counts; dell-parity: 0 problem(s)"}
+```
+
+```json
+{"schema_version": "evidence.v1", "cwd": "P:/av-kit", "check_id": "ram-9-e2e-green-dell", "command": "AVKIT_E2E_HOST_CONFIG=~/.config/av-kit/e2e-host-dell-7020.json; rtk proxy uv run python tools/e2e_remote.py check, then run 10ca8ebf0fcf8fd32c722c5104e8496f10d1d38a --receipts C:/Temp/av-kit/2026-11-28-runtime-and-app-menu/remote, then dell-parity.py ram-row9-run.txt --baseline <the same> -- --expect-green --require-main AC-176.4 --require-main AC-179.8 --gated-record ram-row9-gated.json; receipts ram-row9-check.txt, ram-row9-run.txt, ram-row9-parity.txt, ram-row9-gated.json", "scope": "Row 9 rerun on DELL-7020 (D-1631 to D-1634): E2E Green of AC-176.4, AC-176.5 and AC-179.8", "phase": "green", "exit_code": 0, "result": "pass", "tested_state": "commit 10ca8ebf0fcf8fd32c722c5104e8496f10d1d38a, tree 0fb55b267bebc2b420a03af13b363a3d224d8868", "output": "ram-row9-run.txt: e2e-remote: new-failures exit=40 run=r20261129T031842Z-10ca8eb (2 new: capture-picker.test.ts, the accepted host rows). ram-row9-parity.txt: run-check main AC-176.4: passed (2); run-check main AC-179.8: passed (3); run-check gated: outcome=run reason=no-remote-session primer=2/2 other=4/4 AC-176.5=passed d1301=counts; dell-parity forgiven: expected ok exit=0, got new-failures exit=40 (only accepted host rows are new); dell-parity: 0 problem(s)"}
+```
 
 ```json
 {"schema_version": "evidence.v1", "cwd": "P:/av-kit", "check_id": "ram-5-red-vitest", "command": "pwsh: Set-Location 'P:\\av-kit\\ui'; npx vitest run tests/unit/app-menu.test.ts tests/unit/menu-open-updates.test.ts (task.md row 5 Validation cell), then red-check.py, eslint and red-record; receipts C:/Temp/av-kit/2026-11-28-runtime-and-app-menu/ram-row5-red.txt, ram-row5-red-check.txt, ram-row5-lint.txt, ram-row5-hashes.txt", "scope": "Row 5 Red: AC-179.1 to AC-179.7 fail on their assertions before any product edit", "phase": "red", "exit_code": 1, "result": "fail", "tested_state": "HEAD b4d11f3 (baseline.sha) plus rows 0 to 5", "output": "ram-row5-red.txt: Test Files  2 failed (2); Tests  7 failed (7). ram-row5-red-check.txt: 7 required test(s), 0 problem(s). ram-row5-hashes.txt: red-record row 5: ui/tests/unit/app-menu.test.ts 28064ea47bf7, ui/tests/unit/menu-open-updates.test.ts 1b59f9446684; row-check red-record: 0 problem(s)"}
@@ -159,7 +183,7 @@ Nothing is committed or staged.
 
 ### Verdict
 
-`approved` at round 1 of loop `ram-execution-2026-11-28-runtime-and-app-menu`, `intent_achieved=yes`, 0 findings, 0 blocking (ledger `usage` 9,368,965; dispatch `ram-exec-r1`, exit 0, receipts `C:/Temp/av-kit/dispatch/ram-exec-r1/receipt.txt` and `ledger-record.txt`). The reviewer's `tested_state` matches the gate's and H1-6b's. The report is `.agent/context/handoffs/2026-11-28-runtime-and-app-menu-implementation-critical-review.md`. H1-7a: `OK: review_mode=execution; round 1 of 6; verdict=approved; open findings=0` (`review-state-check.txt`). H1-7b: `OK: approved at round 1 of 6, 0 open blocking findings` (`exec-review.txt`). The approval covers the delivered part only: the review records AC-179.8 as INCOMPLETE under S7 and does not promote MEU-179, which stays `pending` until rows 6 and 9 run.
+`approved` at round 1 of loop `ram-execution-2026-11-28-runtime-and-app-menu`, `intent_achieved=yes`, 0 findings, 0 blocking (ledger `usage` 9,368,965; dispatch `ram-exec-r1`, exit 0, receipts `C:/Temp/av-kit/dispatch/ram-exec-r1/receipt.txt` and `ledger-record.txt`). The reviewer's `tested_state` matches the gate's and H1-6b's. The report is `.agent/context/handoffs/2026-11-28-runtime-and-app-menu-implementation-critical-review.md`. H1-7a: `OK: review_mode=execution; round 1 of 6; verdict=approved; open findings=0` (`review-state-check-r1.txt`). H1-7b: `OK: approved at round 1 of 6, 0 open blocking findings` (`exec-review-r1.txt`). The approval covers the delivered part only: the review records AC-179.8 as INCOMPLETE under S7 and does not promote MEU-179, which stays `pending` until rows 6 and 9 run. **Round 2** (the E2E delta: rows 6 and 9 on DELL-7020, `dell-parity.py`, D-1631 to D-1635 and the record updates): `approved`, `intent_achieved=yes`, 0 findings, 0 blocking (ledger `usage` 7,217,095; dispatch `ram-exec-r2`, exit 0, receipts `C:/Temp/av-kit/dispatch/ram-exec-r2/receipt.txt` and `ledger-record.txt`). The reviewer's `tested_state` `331b973e13d2e3e0e6cadea6c89af7a0e582b00b+c30dcf54f982f45aa6619e04edbb1b79ff37f72ec794625b44d51ce90f2ed59a` matches the dispatch value. It finds genuine Red and Green Electron evidence for AC-176.4, AC-176.5 and AC-179.8. `OK: review_mode=execution; round 2 of 6; verdict=approved; open findings=0` (`review-state-check.txt`); `OK: approved at round 2 of 6, 0 open blocking findings` (`exec-review.txt`). Round 1's receipts are kept as `-r1`. MEU-179 is `approved`.
 
 ---
 
@@ -167,13 +191,12 @@ Nothing is committed or staged.
 
 | Item | Kind | Deferred-to | Basis |
 |------|------|-------------|-------|
-| AC-179.8 (Electron E2E) | INCOMPLETE | rows 6 and 9 rerun when the mini-air has Node 26.13.0 again; MEU-179 stays `pending` and `APP-MENU-NO-UPDATE-ENTRY` open until it passes | S7; task.md B-6 and B-9 |
 | Whether the View zoom accelerators or Capture's Ctrl+=/-/0 handler wins | not verified | unchanged from today's default menu, which has the same View roles | plan §Sources, not measured |
 | Whether `MenuItem.click()` ignores `enabled`; how the `about` role behaves on Windows | not verified, not relied on | the item is always enabled (D-1625); About is a custom item (D-1624) | plan §Sources and :518 |
 
 ### Departures and their basis
 
-- **Plan decisions** D-1620 to D-1627; this MEU's own are D-1624, D-1625 and D-1626. **Execution decisions** D-1628 (MEU-176's) and D-1629 (this MEU's Green teardown repair); see the MEU-175 handoff for the shared list. D-1630 (the gate's full stage recorded on its own under B-9) is the session's; see the same list.
+- **Plan decisions** D-1620 to D-1627; this MEU's own are D-1624, D-1625 and D-1626. **Execution decisions** D-1628 (MEU-176's) and D-1629 (this MEU's Green teardown repair); see the MEU-175 handoff for the shared list. D-1630 (the gate's full stage recorded on its own under B-9) is the session's; see the same list. **DELL-7020 decisions** D-1631 to D-1635; see the MEU-176 handoff's §DELL-7020 runs.
 - **No pin changed here.** The channel-count, AC-132.12, `update-ipc`, `app-shell-wiring` and tray pins pass unchanged (`ram-row8-pins.txt`, `ram-row8-tray.txt`).
 
 ---
@@ -189,3 +212,5 @@ None.
 | Event | Date | Agent | Detail |
 |-------|------|-------|--------|
 | Created | 2026-11-28 | claude-code-local (Claude Opus 5.5) | Handoff after the H1-2 gate, H1-3, H1-4 and H1-5 |
+| Updated | 2026-11-28 | claude-code-local (Claude Opus 5.5) | Rows 6 and 9 ran on DELL-7020 (D-1631 to D-1634); E2E evidence added; `ready_for_review` for execution review round 2 |
+| Updated | 2026-11-28 | claude-code-local (Claude Opus 5.5) | Execution review round 2 approved, 0 findings; MEU-179 `approved` |

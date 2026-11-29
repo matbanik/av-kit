@@ -480,12 +480,12 @@ One residual MEU from Mat's question of 2026-11-28 (grouping `.agent/context/gro
 | Scope | The capture tray menu is unchanged. The entry does not depend on the first feed release (D-1543 and D-1544 are Mat's). | Local Canon: D-1605 |
 | Tests | Unit: the menu template holds the four roles and the two Help items, and the check item's state follows the controller. Electron E2E on the real app: the application menu has the items, and clicking Check for updates opens the Updates card with the dev run's disabled state. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
 
-> **Delivered (Session 107); its Electron E2E has not run.**
+> **Delivered (Session 107).**
 > - `APP_MENU_TEMPLATE` and `TRAY_UNCHANGED`: `ui/src/main/app-menu.ts` sets the application menu once, after the main window exists: File, Edit, View and Window by role, then Help with About av-kit and Check for updates, neither with an accelerator. The capture tray menu keeps its bytes.
 > - `MENU_CHECK`: Check for updates brings the main window forward, opens Settings at the Updates card and calls the controller's `check()`, the call `update-check` makes. A `disabled` or busy controller keeps its state (D-1625).
 > - `MENU_ABOUT`: About av-kit shows a message box with `av-kit` and `Version <version>` (D-1624).
 > - `MENU_PUSH_CHANNEL` and `OPEN_UPDATES`: the push `menu-open-updates` reaches the renderer through `onMenuOpenUpdates`. Settings reveals the Updates card, or, when the push came from another page, takes the request once on mount (D-1626).
-> - The unit tests AC-179.1 to AC-179.7 pass. The Electron E2E spec (AC-179.8) is written and has not run, because the E2E host refused its Node version precondition (task.md B-6 and B-9). `APP-MENU-NO-UPDATE-ENTRY` stays open, and MEU-179 stays `pending` until it passes.
+> - The unit tests AC-179.1 to AC-179.7 pass. The Electron E2E (AC-179.8, three tests) ran on DELL-7020 on 2026-11-28 (D-1631 to D-1634): it failed at Red and passes at `10ca8eb` (run `r20261129T031842Z-10ca8eb`).
 > - Plan decisions D-1624 to D-1626, and the execution decisions in the MEU-179 handoff.
 > - Plan `docs/execution/plans/2026-11-28-runtime-and-app-menu/`.
 

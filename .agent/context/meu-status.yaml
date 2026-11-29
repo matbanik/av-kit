@@ -4620,17 +4620,17 @@ meus:
     text: Phase 2 §JS runtime download link (residual)
   description: When no JavaScript runtime is found, the Settings dependency row shows Deno's releases page as selectable text with a Copy link button, as the eSpeak NG row does; the app does not open the
     URL.
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-141, MEU-175
   dependency_parse_status: parsed
   depends_on:
   - MEU-141
   - MEU-175
-  execution_plan: null
+  execution_plan: docs/execution/plans/2026-11-28-runtime-and-app-menu/implementation-plan.md
   updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-28 from SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK (triage D-1602, Mat's request; grouping D-1610), Session 107.
@@ -4698,16 +4698,16 @@ meus:
     text: Phase 7 §App menu update entry (residual)
   description: 'av-kit sets its own application menu: Electron''s default File, Edit, View and Window roles stay, and Help holds About av-kit and Check for updates, which runs the Settings > Updates check
     and shows its result in that card.'
-  status: pending
+  status: approved
   status_labels:
-    registry: ⬜ pending
-    build_plan: ⬜
+    registry: ✅ approved
+    build_plan: ✅
   surface_overrides: null
   dependencies_raw: MEU-174
   dependency_parse_status: parsed
   depends_on:
   - MEU-174
-  execution_plan: null
+  execution_plan: docs/execution/plans/2026-11-28-runtime-and-app-menu/implementation-plan.md
   updated: '2026-11-28'
   closed_reason: null
   note: Registered 2026-11-28 from APP-MENU-NO-UPDATE-ENTRY (triage D-1605, Mat's request; grouping D-1610), Session 107.

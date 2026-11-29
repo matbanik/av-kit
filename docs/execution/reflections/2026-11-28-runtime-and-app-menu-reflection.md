@@ -9,7 +9,7 @@ template_version: "2.0"
 # 2026-11-28 Meta-Reflection
 
 > **Date**: 2026-11-28. Triaged, grouped, planned, plan-reviewed, executed and execution-reviewed on 2026-11-28.
-> **MEU(s) Completed**: MEU-175 Dev JS runtime (approved). MEU-176 JS runtime download link and MEU-179 App menu update entry are delivered and unit-tested, but stay `pending`: their Electron E2E did not run (S7). The three MEUs come from Mat's reports of 2026-11-28 (`DEV-APP-NO-JS-RUNTIME`, `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK`, `APP-MENU-NO-UPDATE-ENTRY`), with homes in build-plan 02 and 07. Session 107 `runtime-and-app-menu` is the first of the two sessions of the 2026-11-28 grouping (D-1610). It ran on `main` from `b4d11f3`, and `HEAD` did not move.
+> **MEU(s) Completed**: MEU-175 Dev JS runtime (approved). MEU-176 JS runtime download link and MEU-179 App menu update entry (approved after rows 6 and 9 ran on DELL-7020; see the addendum). At first they stayed `pending`, because their Electron E2E could not run (S7). The three MEUs come from Mat's reports of 2026-11-28 (`DEV-APP-NO-JS-RUNTIME`, `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK`, `APP-MENU-NO-UPDATE-ENTRY`), with homes in build-plan 02 and 07. Session 107 `runtime-and-app-menu` is the first of the two sessions of the 2026-11-28 grouping (D-1610). It ran on `main` from `b4d11f3`, and `HEAD` did not move.
 >
 > - **A dev run from a clone finds the repo's Deno** (MEU-175). When the app is not frozen, `bundled_deno()` returns `<repo>/packaging/deno-win64/deno.exe` if it is a file, and the locator reports it as `bundled`. The frozen path and the lookup order are unchanged. The missing-runtime row and the README name `tools/fetch_deno_windows.ps1` (DEV_DENO_FALLBACK, RUNTIME_ORDER_UNCHANGED, DEV_RUNTIME_GUIDANCE, D-1620 to D-1622). A live dev backend found the repo's Deno and finished one no-cookie download (AC-175.7).
 > - **The missing-runtime row links to Deno's releases** (MEU-176). One `CopyLinkGuidance` piece renders the eSpeak NG row unchanged and the Deno row only when no runtime is found; Copy link writes the URL to the clipboard and the app opens no URL (COPY_LINK_GUIDANCE, DENO_LINK_WHEN_MISSING, D-1623).
@@ -149,7 +149,7 @@ EXAMPLE: the new test file is missing from the glob → --clearCache, then the G
 | Total tool calls | Not counted exactly; a few hundred across context compactions |
 | Time to first green test | Row 2 on 2026-11-28, after row 1's Red |
 | Tests added | 1 new pytest file (5 cases), 3 new Vitest files (11 cases), 1 new Electron file (3 cases) and 3 Electron cases in existing files. Final gate: Vitest 1,827 (Session 105's 1,816), pytest 3,417. The Electron cases have not run |
-| Codex findings | Plan review: R1 approved, 0. Execution review: R1 approved, 0 |
+| Codex findings | Plan review: R1 approved, 0. Execution review: R1 approved, 0; R2 (the DELL-7020 E2E delta) approved, 0 |
 | Handoff Score (X/7) | 5/7. Every delivered AC has evidence and both reviews approved; three E2E ACs are INCOMPLETE |
 | Rule Adherence (%) | 88 (7 of 8 sampled rules followed) |
 | Prompt→commit time | Reported and executed 2026-11-28; the commit waits for Mat |
@@ -243,11 +243,32 @@ review_churn:
       high: 0
       medium: 0
       low: 0
+    - review: execution
+      round: 2
+      critical: 0
+      high: 0
+      medium: 0
+      low: 0
   churned_findings: 0
   finding_categories: {}
   verdicts:
-    approved: 2
+    approved: 3
 meu_work_classes: [correctness, mixed, correctness]
 ```
 
-The review churn counts the ledger's recorded rounds in the session's two loops. The plan loop, `s107-plan-2026-11-28-runtime-and-app-menu`, approved at round 1 of 3 with 0 findings (`usage` 9,845,521). The execution loop, `ram-execution-2026-11-28-runtime-and-app-menu`, approved at round 1 of 6 with 0 findings (`usage` 9,368,965). The session's main lesson is S7: a host the session does not own changed after the plan was approved, and only a row 0 prerequisite check would have shown it before the Red rows.
+The review churn counts the ledger's recorded rounds in the session's two loops. The plan loop, `s107-plan-2026-11-28-runtime-and-app-menu`, approved at round 1 of 3 with 0 findings (`usage` 9,845,521). The execution loop, `ram-execution-2026-11-28-runtime-and-app-menu`, approved at round 1 of 6 with 0 findings (`usage` 9,368,965). The session's main lesson is S7: a host the session does not own changed after the plan was approved, and only a row 0 prerequisite check would have shown it before the Red rows. Round 2 of the execution loop (approved, 0 findings, `usage` 7,217,095) reviewed the E2E rows run later on DELL-7020; see the addendum.
+
+
+---
+
+## Addendum 2026-11-28: rows 6 and 9 on DELL-7020
+
+Mat, 2026-11-28: "run session 107 E2E rows on DELL-7020". After Sessions 107 and 108 were committed (`c8e8062`, `10ca8eb`, `331b973`), rows 6 and 9 ran on DELL-7020, the host Session 108 set up with a portable Node 26.13.0 (D-1684).
+
+- **Row 6 (Red)** ran at the recorded snapshot `2bc0d84`, whose tree equals `ram-snapshot-6.json`'s (D-1631). Run `r20261129T030635Z-2bc0d84`: AC-176.4 and the three AC-179.8 tests failed by assertion in the main stage, and AC-176.5 failed in the gated stage (outcome `run`, primer 2/2).
+- **Row 9 (Green)** ran at the committed `10ca8eb`, with no snapshot 9 (D-1634). Run `r20261129T031842Z-10ca8eb`: main 282 tests, 280 expected; AC-176.4 passed (2), AC-179.8 passed (3); the gated stage 6 of 6 expected, AC-176.5 passed, primer 2/2.
+- **Host parity.** DELL-7020 fails two `capture-picker.test.ts` rows for want of the .NET 8 Desktop Runtime (Session 108 D-1685). The plan-local `dell-parity.py` accepted only those, matched by file, title and status against Session 108's DELL-7020 run, and ran `run-check.py` unchanged on the rest (D-1633). Two temporary `dell-7020` gated entries let the gated stage run, and `tools/e2e_host/known-failures.json` was restored byte for byte (D-1632).
+- **Records.** B-6 and B-9 are cleared, `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK` and `APP-MENU-NO-UPDATE-ENTRY` are resolved, the 02 and 07 Delivered notes say the E2E passed, and the two handoffs are `complete`. `row-check.py canon` and `register` refuse after the commits because they compare with row 0's tree; D-1635 records why and keeps both checkers and the blocks.
+- **Review.** Execution review round 2 of loop `ram-execution-2026-11-28-runtime-and-app-menu` approved the delta with 0 findings (`usage` 7,217,095), and MEU-176 and MEU-179 are `approved`. The D-1301 tally is unchanged: whether a DELL-7020 gated record counts is not decided here.
+
+**Lesson.** A second E2E host turns a blocked row into a run, but every host difference needs its own written rule. Two plans now carry a plan-local parity rule for DELL-7020; the open decision to install .NET 8 there and commit a `dell-7020` gated entry would remove both.

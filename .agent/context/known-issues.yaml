@@ -7057,13 +7057,18 @@ issues:
     title: The app menu has no Help or About entry to check for updates
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: The main process sets no application menu (no Menu.setApplicationMenu in ui/src/main; Menu is used only by capture-tray.ts), so Electron shows its default File, Edit, View, Window and Help menus, and Help holds Electron's own links. The updater from Session 106 (MEU-174) is reached only through Settings > Updates (UpdatesCard.tsx). There, in the unpackaged dev app, the card is disabled (state disabled), so the dev app shows no working update control at all.
     blast_radius: 'Every copy: a user who looks for Check for updates next to Window, where desktop apps usually put it, finds Electron''s default Help links instead. The updater itself works from Settings > Updates in an installed copy once a release carries the feed files (D-1543, D-1544 are Mat''s).'
     related:
       - APP-NO-IN-APP-UPDATE
     notes: 'Mat''s question 2026-11-28: ''What happened to the udpdate feature? I don''t see any update option. Usuaull it should be next to the Window dropdown menu in About dropdown''. Likely fix: an app menu whose Help (or About) menu has About av-kit (version) and Check for updates, which runs the same check as Settings > Updates and opens that card for the result; Electron''s default Help links go. rc.5, the installed release, predates the updater; no feed release exists yet.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 107 rows 6 and 9 on DELL-7020 (D-1631 to D-1634), plan docs/execution/plans/2026-11-28-runtime-and-app-menu: ram-row6-run.txt and ram-row6-parity.txt (Red at 2bc0d84, run r20261129T030635Z-2bc0d84), ram-row9-run.txt and ram-row9-parity.txt (Green at 10ca8eb, run r20261129T031842Z-10ca8eb), each run-check.py through dell-parity.py; unit: ram-row8-green.txt (app-menu and menu-open-updates tests)'
+      result: 'Red: the three AC-179.8 titles failed by assertion; Green: AC-179.8 passed (3) in a main stage of 282 tests, 280 expected, 2 unexpected (the accepted capture-picker host rows); dell-parity 0 problem(s); row 8 Vitest 89 passed'
+    resolution_path: 'Fixed in Session 107 on 2026-11-28 (plan docs/execution/plans/2026-11-28-runtime-and-app-menu): MEU-179 sets an application menu with the File, Edit, View and Window roles and a Help menu holding About av-kit (D-1624) and Check for updates, which opens Settings at the Updates card and runs the same check (D-1625, D-1626); the capture tray menu is unchanged'
     category: MEU-NEW
     priority: P3
     meu_links:
@@ -7093,7 +7098,7 @@ issues:
     title: The missing JavaScript runtime row in Settings gives no download link, unlike eSpeak NG
     severity: low
     component: ui
-    status: open
+    status: resolved
     discovered: '2026-11-28'
     root_cause: 'ui/src/renderer/src/features/settings/SettingsPage.tsx:157-162: when the runtime is missing, JsRuntimeRow shows only the text ''Set a Deno path, or install Deno 2.3 or later.'' EspeakRow (:181-196) shows its releases URL (ESPEAK_RELEASES_URL, :93) as selectable text with a Copy link button. The runtime row has no URL and no button.'
     blast_radius: 'Settings > Dependencies, whenever no JavaScript runtime is found (the dev app today, see DEV-APP-NO-JS-RUNTIME, or an installed copy whose bundled deno.exe is gone): the user is told to install Deno but not where from. No functional effect.'
@@ -7101,6 +7106,11 @@ issues:
       - DEV-APP-NO-JS-RUNTIME
       - YTDLP-NO-JS-RUNTIME
     notes: 'Mat''s report 2026-11-28 with a screenshot of Settings > Dependencies: ''there should be link to download like for eSpeak NG''. Likely fix: give the missing runtime row the same guidance pattern as EspeakRow, a DENO_RELEASES_URL (https://github.com/denoland/deno/releases) as selectable text with Copy link, under the existing sentence. The URL is not opened from the app, as with eSpeak.'
+    verification:
+      last_checked: '2026-11-28'
+      method: 'Session 107 rows 6 and 9 on DELL-7020 (D-1631 to D-1634), plan docs/execution/plans/2026-11-28-runtime-and-app-menu: ram-row6-run.txt and ram-row6-parity.txt (Red at 2bc0d84, run r20261129T030635Z-2bc0d84), ram-row9-run.txt and ram-row9-parity.txt (Green at 10ca8eb, run r20261129T031842Z-10ca8eb), each run-check.py through dell-parity.py; unit: ram-row7-green.txt (settings-runtime-link.test.ts)'
+      result: 'Red: AC-176.4 missing-row title failed by assertion, gated AC-176.5 failed; Green: main 282 tests, 280 expected, 2 unexpected (the accepted capture-picker host rows), AC-176.4 passed (2); gated 6 of 6 expected, primer 2/2, AC-176.5 passed; dell-parity 0 problem(s); row 7 Vitest 67 passed'
+    resolution_path: 'Fixed in Session 107 on 2026-11-28 (plan docs/execution/plans/2026-11-28-runtime-and-app-menu): MEU-176 renders the eSpeak NG guidance as one piece, CopyLinkGuidance.tsx (D-1623), and the missing runtime row shows https://github.com/denoland/deno/releases as selectable text with Copy link; the app opens no URL (D-96)'
     category: MEU-NEW
     priority: P3
     meu_links:

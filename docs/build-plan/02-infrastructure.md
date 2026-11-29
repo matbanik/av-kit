@@ -716,10 +716,10 @@ Do not hit live YouTube or Hugging Face in the default suite.
 | With MEU-175 | The dev guidance of [§Dev JS runtime (residual)](#dev-js-runtime-residual) and this link sit in the same missing row and are planned together. | Local Canon: grouping D-1610 |
 | Tests | Unit: the link and the button show only when the runtime is missing, and Copy link sends the URL to the clipboard. Electron E2E on the real app with no runtime found (through the API seam): the row shows the URL and Copy link copies it. | Local Canon; Mat, 2026-11-16 ("This should be done with framework and scripts!") |
 
-> **Delivered (Session 107); its Electron E2E has not run.**
+> **Delivered (Session 107).**
 > - `COPY_LINK_GUIDANCE`: one piece, `features/settings/CopyLinkGuidance.tsx`, renders the guidance text, the URL as selectable text and Copy link. The eSpeak NG row renders through it with its text, URL and test ids unchanged (D-1623).
 > - `DENO_LINK_WHEN_MISSING`: when no runtime is found, the runtime row shows `https://github.com/denoland/deno/releases` with Copy link (`deps-js-runtime-guidance`, `deps-js-runtime-copy-link-btn`). The app opens no URL (D-96).
-> - The unit tests AC-176.1 to AC-176.3 pass. The Electron E2E specs (AC-176.4, AC-176.5) are written and have not run, because the E2E host refused its Node version precondition (task.md B-6 and B-9). `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK` stays open, and MEU-176 stays `pending` until they pass. A `gui-actions-index.md` row for the Deno Copy link is a residual (D-1627).
+> - The unit tests AC-176.1 to AC-176.3 pass. The Electron E2E ran on DELL-7020 on 2026-11-28 (D-1631 to D-1634): AC-176.4 in the main stage and AC-176.5 in the gated stage failed at Red and pass at `10ca8eb` (run `r20261129T031842Z-10ca8eb`). A `gui-actions-index.md` row for the Deno Copy link is a residual (D-1627).
 > - Plan decisions D-1623 and D-1627, and the execution decisions in the MEU-176 handoff.
 > - Plan `docs/execution/plans/2026-11-28-runtime-and-app-menu/`.
 

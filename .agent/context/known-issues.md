@@ -3,7 +3,7 @@
 > Auto-generated from `known-issues.yaml` by `tools/issue_triage.py render`.
 > Do not edit manually. Run `uv run python tools/issue_triage.py render` to regenerate.
 
-**Total: 175** — Active: 12 | Mitigated: 2 | Resolved: 159
+**Total: 175** — Active: 10 | Mitigated: 2 | Resolved: 161
 
 ## Active Issues
 
@@ -19,8 +19,6 @@
 | 🟢 | `E2E-TRANSCRIPT-SEAM-RELOAD-FLAKE` | The transcript queue E2E's seam reload failed once with ERR_ABORTED und… | ui | ⬜ open | 2026-11-07 |
 | 🟢 | `CAPTURE-TEXT-PLATE-METRICS-RESIDUAL` | The preview text plate differs from the bake by 1 to 2 px in a few cases | ui | ⬜ open | 2026-11-19 |
 | 🟢 | `TOOLING-RUFF-TOOLS-UNCLEAN` | ruff check and ruff format --check fail over tools/ outside CI's lint s… | agent | ⬜ open | 2026-11-20 |
-| 🟢 | `APP-MENU-NO-UPDATE-ENTRY` | The app menu has no Help or About entry to check for updates | ui | ⬜ open | 2026-11-28 |
-| 🟢 | `SETTINGS-JS-RUNTIME-NO-DOWNLOAD-LINK` | The missing JavaScript runtime row in Settings gives no download link,… | ui | ⬜ open | 2026-11-28 |
 
 ## Mitigated / Workaround
 
@@ -29,9 +27,9 @@
 | 🟠 | `MCP-ELICITATION-VSCODE-AUTO-DECLINE` | Claude Code VS Code auto-declines MCP elicitation, so USER_CONFIRM neve… | mcp-server | 🟢 mitigated |
 | 🟡 | `TOOLING-SHARED-REGISTRY-COUPLING` | Framework-adoption tests depend on the shared P:/.agent registry and re… | infrastructure | 🟢 mitigated |
 
-## Resolved (159)
+## Resolved (161)
 
-159 issues resolved. Query with `uv run python tools/issue_triage.py list --status resolved`.
+161 issues resolved. Query with `uv run python tools/issue_triage.py list --status resolved`.
 
 ---
 *Managed by `tools/issue_triage.py`. See `known-issues.yaml` for full details including root cause, blast radius, and verification metadata.*
