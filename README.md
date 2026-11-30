@@ -5,178 +5,190 @@
 <h1 align="center">av-kit</h1>
 
 <p align="center">
-  <b>Keep the talk. Search the transcript. Listen to your notes.</b><br>
-  One friendly Windows app that saves YouTube videos and captions, reads text aloud,
-  shrinks videos and marks up screenshots, all on your own PC.<br>
-  No sign-up and no ads. Downloads, audio and file processing all run on your PC.
+  <b>Save a video. Hear your text. Make a file smaller. Mark a screenshot.</b><br>
+  One Windows app does these jobs on your own PC.<br>
+  No account and no ads.
 </p>
 
 <p align="center">
   <a href="https://github.com/matbanik/av-kit/releases"><b>Download for Windows</b></a> (10 or 11, 64-bit)
-  &nbsp;·&nbsp;
-  <a href="#quick-start">Quick start</a>
-  &nbsp;·&nbsp;
+  ·
+  <a href="#install">Install</a>
+  ·
   <a href="#let-your-ai-assistant-drive-it">Use it from your AI assistant</a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/hero-light.png">
-    <img src="docs/images/readme/hero-dark.png" width="860" alt="The av-kit Downloader: a YouTube link in the URL box next to the Add button, quality set to 360p, and four Blender open movies marked Done in the queue, each with an Open file button">
+    <img src="docs/images/readme/hero-dark.png" width="860" alt="The av-kit Downloader: the URL box with the Add button, quality set to 1080p, and a queue of five Blender open movies. Big Buck Bunny shows Done. Sintel shows 58% complete at 13.0 MB/s. Three more wait in the queue">
   </picture>
 </p>
 
-## Why av-kit?
+You want to keep a talk, hear an article, send a short clip and show a screenshot with an
+arrow. Usually that means a download site with ads, a paid voice service, a converter and a
+screenshot tool.
 
-You found a great talk. You want the video for the train, the transcript for your notes,
-a short clip for a friend and a screenshot with an arrow on it. That usually means a
-downloader site full of ads, a transcript tool, a converter and a screenshot app.
+av-kit does these jobs in one window. Each section below starts with the problem, then
+shows the steps.
 
-av-kit does all of that in one window.
-
-- **Save a whole channel as text.** Point it at a channel or playlist and it saves each
-  video's captions as a searchable text file, plus combined files sized to drop into an
-  AI chat or your notes.
-- **Turn an article into an MP3.** Paste text, pick a voice, press Generate. The voice runs
-  on your PC's processor, so no graphics card is needed.
-- **Let your AI assistant do the clicking.** Claude, Cursor, Codex and other assistant apps
-  can queue downloads, fetch transcripts and make audio for you.
-- **Press F2 from any app.** While av-kit is running, even tucked away in the tray, F2 grabs
-  part of the screen. Add arrows, boxes, highlights or text, pixelate anything private, and save.
-
-## Quick start
+## Install
 
 1. Download **`av-kit-Setup-<version>.exe`** from the [Releases page](https://github.com/matbanik/av-kit/releases).
    It runs on Windows 10 and 11 (64-bit).
-2. Run it. The installer is not code-signed yet, so Windows SmartScreen may ask:
-   choose **More info → Run anyway**.
-3. Open av-kit, paste a YouTube link, click **Add**, then **Start**. When it finishes,
-   click **Open file**.
+2. Run the file. The installer is not code-signed. If Windows SmartScreen shows a warning,
+   click **More info**, then **Run anyway**.
+3. Open av-kit.
 
-FFmpeg comes inside the installer. Text to speech needs a one-time voice model download,
-which you pick and start from inside the app; after that it works offline, apart from the
-update check below.
+FFmpeg is in the installer. Each page has a **How it works** panel. You can change each
+output folder in **Settings** (<kbd>Ctrl</kbd>+<kbd>,</kbd>).
 
-**Updates.** From 0.1.0-rc.6 on, av-kit
-asks GitHub once a week (or once a month, or never: **Settings → Updates**) for the newest
-release of this repository. The request carries no identifier, only
-what any web request shows (your address and a user agent). A newer version downloads in
-the background, and Settings offers **Restart and update** when it is ready. The installer
-is not code-signed, so an update is trusted because its SHA-512 matches the one in the
-release's `latest.yml`, fetched over HTTPS: whoever controls this repository's releases
-controls what installs. Updates start with rc.6, the first release that carries these
-files; rc.5 and earlier need one more install by hand.
+## Downloader
 
-### Your first five minutes
+**The problem.** Download sites show ads and false Download buttons. Command-line tools
+need commands that you must remember.
 
-| I want to… | Do this | Files land in |
-| --- | --- | --- |
-| Save a video | <kbd>Ctrl</kbd>+<kbd>1</kbd>, paste a link, **Add**, **Start** | `Downloads\av-kit` |
-| Get a channel's transcripts | <kbd>Ctrl</kbd>+<kbd>2</kbd>, paste the channel link, **Add**, **Start** | `Documents\Transcripts` |
-| Hear some text | <kbd>Ctrl</kbd>+<kbd>3</kbd>, **Get** and **Load** a voice model once, type, **Generate** | `Documents` |
-| Shrink a video | <kbd>Ctrl</kbd>+<kbd>4</kbd>, drop the file in, pick a preset, **Start** | `Videos\av-kit` |
-| Mark up a screenshot | <kbd>F2</kbd> from any app, drag a region, annotate, **Save** | `Pictures\av-kit` |
+**With av-kit.** You paste a link and click two buttons.
 
-Every folder can be changed in **Settings** (<kbd>Ctrl</kbd>+<kbd>,</kbd>). Each page also has a
-**How it works** panel if you get stuck.
+1. Press <kbd>Ctrl</kbd>+<kbd>1</kbd>.
+2. Paste a YouTube link in the **URL** box and click **Add**.
+3. Select a **Quality**, or select **Audio Only**.
+4. Click **Start**.
+5. When the row shows **Done**, click **Open file**.
 
-## What it looks like
+The queue shows the progress, the speed and the size of each file. The screen is the one at
+the top of this page. Files go to `Downloads\av-kit`.
 
-### Downloader
+**Note:** When YouTube limits the quality, av-kit holds those downloads and tells you why.
+It does not give you a lower quality without a warning.
 
-Paste links, pick a quality and start: that's the screen at the top. The queue shows
-speed, time left and size for every file. When av-kit finds YouTube is limiting quality,
-it holds those downloads and says why, instead of quietly handing you something worse.
+## Text to speech
 
-### Channel transcripts
+**The problem.** Cloud voice services count each character and need an account. Local voice
+tools frequently need a graphics card and a long setup.
 
-Add a channel or playlist and av-kit works through its videos at a gentle pace, so YouTube
-isn't flooded with requests. Each video's captions become a tidy text file you can search,
-quote or hand to an AI.
+**With av-kit.** The voice model runs on the processor of your PC. You do not need an
+account or a graphics card.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/transcript-light.png">
-    <img src="docs/images/readme/transcript-dark.png" width="880" alt="The Transcript page working through the Blender Fundamentals playlist: 18 of 43 transcripts and 16,386 words so far, at one request every six seconds">
-  </picture>
-</p>
-
-Each file links back to its video. The first lines of one:
-
-```text
-So, how do we navigate Blender?
-This may seem intimidating at first, but it's actually pretty simple. Let's start with the 3D Viewport.
-```
-
-### Text to speech
-
-Type or paste text, pick a voice and press **Generate**. A few seconds later there's an
-MP3 waiting, with buttons to open it or its folder.
+1. Press <kbd>Ctrl</kbd>+<kbd>3</kbd>.
+2. The first time, click **Get** to download a voice model. Then click **Load**.
+3. Type or paste your text.
+4. Select a voice and a speed.
+5. Click **Generate**.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/tts-light.png">
-    <img src="docs/images/readme/tts-dark.png" width="880" alt="The Text to speech page: a 50-word paragraph in the text box, the voice model loaded with voice am_eric at 1.0x speed and MP3 output, and the Generate row showing Done with Open file and Open folder buttons">
+    <img src="docs/images/readme/tts-dark.png" width="880" alt="The Text to speech page with a 38-word note in the text box. The ONNX FP32 voice model runs on the CPU. The voice is af_heart at 1.0x speed, and the format is MP3">
   </picture>
 </p>
 
-### Convert
+av-kit saves the audio as an MP3 file in `Documents`.
 
-Shrink a video with a preset (Archival, High quality, Balanced, Sharing, Mobile), cut out
-a section or pull out just the audio. FFmpeg comes in the box.
+**Note:** You download the voice model one time. After that, text to speech works offline.
+
+## Convert
+
+**The problem.** A video is too large to send. FFmpeg can make it smaller, but its commands
+are hard to remember.
+
+**With av-kit.** You select a task and a preset. FFmpeg is in the installer.
+
+1. Press <kbd>Ctrl</kbd>+<kbd>4</kbd>.
+2. Select a task:
+   - **Compress** makes the file smaller.
+   - **Cut** keeps one section.
+   - **Extract** keeps only the audio.
+3. For **Compress**, select a preset: **Archival**, **High Quality**, **Balanced**,
+   **Sharing** or **Mobile**.
+4. Drop the file on the page, then click **Add**.
+5. Click **Start**.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/convert-light.png">
-    <img src="docs/images/readme/convert-dark.png" width="880" alt="The Convert page: Compress mode with the NVIDIA NVENC encoder detected, the five presets, the output folder and a finished compression of Big Buck Bunny">
+    <img src="docs/images/readme/convert-dark.png" width="880" alt="The Convert page with the Compress task, the NVIDIA NVENC encoder and the Sharing preset. The queue has four jobs. A cut of Big Buck Bunny shows Done. A compress job shows 70% complete. An extract job and a second compress job wait">
   </picture>
 </p>
 
-### Capture
+Files go to `Videos\av-kit`. av-kit uses the video encoder of your graphics card when it
+finds one.
 
-Press <kbd>F2</kbd> from any app, drag a region, then mark it up: arrows, boxes,
-highlights, text, and pixelate for anything private.
+**Note:** A preset does not give an exact file size. The presets go from the highest
+quality (**Archival**) to the smallest file (**Mobile**). If the result is too large, use
+the next preset.
+
+## Capture
+
+**The problem.** You want to show a person something on your screen. First you must hide
+the private details and point at the correct button. That frequently needs a second program.
+
+**With av-kit.** One key takes the screenshot, and the editor has the marks that you need.
+
+1. Press <kbd>F2</kbd> in any app. av-kit must be running, but it can stay in the tray.
+2. Drag a region of the screen.
+3. Add arrows, boxes, highlights, text and step numbers.
+4. Cover or pixelate the private details.
+5. Click **Save**.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/capture-light.png">
-    <img src="docs/images/readme/capture-dark.png" width="880" alt="The Capture editor with a screenshot of the download queue marked up: a box around the Sintel row, an arrow pointing to it from a note that says Saved on your PC, a highlight over the Done badges and one title pixelated">
+    <img src="docs/images/readme/capture-dark.png" width="880" alt="The Capture editor with a screenshot of the download queue. Step 1 and the text Paste the link here are in the URL box. Step 2 has an arrow to a box around the Add button. One title has a highlight and a second title has a pixelate mark">
   </picture>
 </p>
 
-### Keyboard first
+Files go to `Pictures\av-kit`.
 
-<kbd>Ctrl</kbd>+<kbd>K</kbd> opens the command palette. <kbd>Ctrl</kbd>+<kbd>1</kbd> to
-<kbd>5</kbd> jump between pages and <kbd>Ctrl</kbd>+<kbd>,</kbd> opens Settings.
+## Channel transcripts
+
+**The problem.** Most transcript tools work on one video at a time, or sell credits. Fast
+requests for many videos can cause YouTube to block your address.
+
+**With av-kit.** You add a channel one time. av-kit saves the captions of each video as a
+text file that you can search. It also makes combined files that you can give to an AI chat.
+
+1. Press <kbd>Ctrl</kbd>+<kbd>2</kbd>.
+2. Paste the channel link and click **Add**.
+3. Click **Start**.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/palette-light.png">
-    <img src="docs/images/readme/palette-dark.png" width="560" alt="The command palette: download commands, then page shortcuts Ctrl+1 to Ctrl+5, Settings Ctrl+comma and Toggle sidebar Ctrl+B">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/transcript-light.png">
+    <img src="docs/images/readme/transcript-dark.png" width="880" alt="The Transcript page with three sample channels. The first shows Done with 24 of 24 transcripts. The second shows Processing at 18 of 43, with one request each 120 seconds. The third shows Pending">
   </picture>
 </p>
 
+Files go to `Documents\Transcripts`. Each file has a link to its video.
+
+**Note:** av-kit is slow on purpose. By default it sends one request each 120 seconds, so
+100 videos take more than three hours. You can change the rate in **Settings**.
+
 ## Let your AI assistant drive it
 
-av-kit includes an [MCP](https://modelcontextprotocol.io) server (MCP is the standard way
-assistant apps plug in tools), so Claude Desktop, Claude Code, Cursor, Codex and others can
-use it:
+**The problem.** An AI assistant cannot watch a video or see your screen.
+
+**With av-kit.** av-kit includes an [MCP](https://modelcontextprotocol.io) server. MCP is
+the standard that connects tools to assistant apps. Claude Desktop, Claude Code, Cursor,
+Codex and other apps can then use av-kit:
 
 > "Download this talk at 720p, then get the transcripts for the whole channel."
 >
 > "Read this paragraph aloud and save it as an MP3."
 
-The easy way: open **Settings → MCP** in av-kit and copy the ready-made setup prompt for
-your assistant. Keep av-kit running while your assistant uses it; sitting in the tray is
-enough.
+1. Open **Settings → MCP** in av-kit.
+2. Copy the setup prompt for your assistant.
+3. Give the prompt to your assistant.
+
+Keep av-kit running while your assistant uses it. It can stay in the tray.
 
 <details>
 <summary>Set it up by hand</summary>
 
-Add this to your assistant's MCP config file, replacing `YOU` with your Windows user name.
-For Claude Desktop that file is `%APPDATA%\Claude\claude_desktop_config.json`; for Cursor
-it's `%USERPROFILE%\.cursor\mcp.json`. Codex uses a different (TOML) format, so use the
-Settings → MCP prompt there.
+Add this to the MCP config file of your assistant. Replace `YOU` with your Windows user name.
+For Claude Desktop, the file is `%APPDATA%\Claude\claude_desktop_config.json`. For Cursor,
+the file is `%USERPROFILE%\.cursor\mcp.json`. Codex uses a different (TOML) format, so use
+the Settings → MCP prompt there.
 
 ```json
 {
@@ -192,9 +204,29 @@ Settings → MCP prompt there.
 
 </details>
 
-av-kit only reads from YouTube. Its assistant tools can't upload, and anything that deletes
-or overwrites files asks you first. What you type to your assistant goes through that
-assistant's own service, under its own privacy terms.
+av-kit only reads from YouTube. Its assistant tools cannot upload. A tool that deletes or
+overwrites files asks you first. The text that you type to your assistant goes through the
+service of that assistant, under its own privacy terms.
+
+## Keyboard
+
+<kbd>Ctrl</kbd>+<kbd>K</kbd> opens **Commands**. <kbd>Ctrl</kbd>+<kbd>1</kbd> to
+<kbd>5</kbd> change the page. <kbd>Ctrl</kbd>+<kbd>,</kbd> opens Settings.
+
+## Updates
+
+From 0.1.0-rc.6, av-kit asks GitHub for the newest release of this repository. It asks one
+time each week. You can change this to one time each month, or to never, in
+**Settings → Updates**.
+
+- The request has no identifier. It shows only what each web request shows: your address
+  and a user agent.
+- A newer version downloads in the background. Then Settings shows **Restart and update**.
+- The installer is not code-signed. av-kit trusts an update when its SHA-512 agrees with
+  the value in the `latest.yml` file of the release. av-kit gets that file through HTTPS.
+  Thus the person who controls the releases of this repository controls what av-kit installs.
+- Releases before rc.6 do not have these files. If you have rc.5 or earlier, install a
+  newer release manually one time.
 
 ## Build from source
 
@@ -222,7 +254,7 @@ that must exist first:
 1. **The backend:** from the repo root, `uv run python tools/package_backend.py` builds
    `packaging\dist\avkit-backend` with PyInstaller.
 2. **FFmpeg:** `tools\fetch_ffmpeg_windows.ps1` downloads the pinned build,
-   `n8.1.3-27-g8dca1586f4`, into `packaging\ffmpeg-win64`. If the pinned link has expired, pass
+   `n8.1.3-27-g8dca1586f4`, into `packaging\ffmpeg-win64`. If the pinned link does not work, pass
    a current [BtbN win64 GPL build](https://github.com/BtbN/FFmpeg-Builds/releases) with `-Url`
    and its `-Sha256`. If you share an installer made with a different build, you need to provide
    that build's source too. `tools\assemble_ffmpeg_source.py` collects the pinned build's.
@@ -244,27 +276,27 @@ Licenses for the bundled components are in [THIRD_PARTY_NOTICES.md](packaging/TH
 
 ## Use it kindly
 
-av-kit is for personal use with content you have the right to save: your own uploads,
-Creative Commons videos, lectures you're allowed to keep offline. Please respect creators and
-YouTube's Terms of Service. av-kit never uploads anything.
+av-kit is for personal use with content that you have the right to save. Examples are your
+own uploads, Creative Commons videos and lectures that you have permission to keep offline.
+Please respect creators and the YouTube Terms of Service. av-kit never uploads anything.
 
 ## Credits
 
-The download queue in the screenshots lists the titles of four Blender Foundation open
-movies, © Blender Foundation, [blender.org](https://www.blender.org): *Big Buck Bunny*,
-*Sintel* and *Tears of Steel*, released under
-[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and *Cosmos Laundromat*,
-released under a Creative Commons Attribution (CC BY) license.
+The queues in the screenshots list the titles of five Blender open movies, © Blender
+Foundation and Blender Studio, [blender.org](https://www.blender.org). *Big Buck Bunny*, *Sintel* and
+*Tears of Steel* have the [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) license.
+*Spring* and *Sprite Fright* have a Creative Commons Attribution (CC BY) license.
 
-The transcript excerpt quotes the opening lines, unchanged, of
-[*Viewport Navigation - Blender 2.80 Fundamentals*](https://www.youtube.com/watch?v=ILqOWe3zAbk)
-by Blender, published on YouTube under a Creative Commons Attribution (CC BY) license.
+The Capture screenshot shows one small frame of *Big Buck Bunny*, © copyright 2008, Blender
+Foundation, [www.bigbuckbunny.org](https://www.bigbuckbunny.org).
+
+The channel names in the Transcript screenshot are samples.
 
 Rottiboo, the pup, is av-kit's mascot.
 
 ## License
 
-av-kit's own code is released under the [MIT License](LICENSE). Bundled components keep
-their own licenses, listed in [THIRD_PARTY_NOTICES.md](packaging/THIRD_PARTY_NOTICES.md). The
-installer's FFmpeg is licensed under the GPL, version 3, and its complete source is attached to
-each release.
+The license of av-kit's own code is the [MIT License](LICENSE). Bundled components keep
+their own licenses. [THIRD_PARTY_NOTICES.md](packaging/THIRD_PARTY_NOTICES.md) lists them. The
+license of the FFmpeg in the installer is the GPL, version 3. Each release includes the
+complete FFmpeg source as an attachment.
